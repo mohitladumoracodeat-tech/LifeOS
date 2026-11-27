@@ -1,0 +1,327 @@
+{
+  "auth": {
+    "status": "PASSED",
+    "currentPath": "/dashboard",
+    "hasAuthToken": true,
+    "userName": "Mohit"
+  },
+  "routes": [
+    {
+      "name": "Dashboard",
+      "path": "/dashboard",
+      "passed": true,
+      "heading": "Good Afternoon, Mohit",
+      "currentPath": "/dashboard",
+      "hasCrash": false
+    },
+    {
+      "name": "Profile",
+      "path": "/profile",
+      "passed": true,
+      "heading": "Operator Profile",
+      "currentPath": "/profile",
+      "hasCrash": false
+    },
+    {
+      "name": "Settings",
+      "path": "/settings",
+      "passed": true,
+      "heading": "System Settings",
+      "currentPath": "/settings",
+      "hasCrash": false
+    },
+    {
+      "name": "Tasks",
+      "path": "/tasks",
+      "passed": true,
+      "heading": "Tasks & Objectives Management",
+      "currentPath": "/tasks",
+      "hasCrash": false
+    },
+    {
+      "name": "Routines",
+      "path": "/routines",
+      "passed": true,
+      "heading": "Circadian Routines",
+      "currentPath": "/routines",
+      "hasCrash": false
+    },
+    {
+      "name": "Habits",
+      "path": "/habits",
+      "passed": true,
+      "heading": "Atomic Habits Matrix",
+      "currentPath": "/habits",
+      "hasCrash": false
+    },
+    {
+      "name": "Goals",
+      "path": "/goals",
+      "passed": true,
+      "heading": "Goals & Milestones",
+      "currentPath": "/goals",
+      "hasCrash": false
+    },
+    {
+      "name": "Calendar",
+      "path": "/calendar",
+      "passed": true,
+      "heading": "Calendar & Schedule",
+      "currentPath": "/calendar",
+      "hasCrash": false
+    },
+    {
+      "name": "Notes",
+      "path": "/notes",
+      "passed": true,
+      "heading": "Second Brain Notes",
+      "currentPath": "/notes",
+      "hasCrash": false
+    },
+    {
+      "name": "Journal",
+      "path": "/journal",
+      "passed": true,
+      "heading": "Cognitive Journal",
+      "currentPath": "/journal",
+      "hasCrash": false
+    },
+    {
+      "name": "Finance Overview",
+      "path": "/finance",
+      "passed": true,
+      "heading": "Financial Overview",
+      "currentPath": "/finance",
+      "hasCrash": false
+    },
+    {
+      "name": "Income",
+      "path": "/finance/income",
+      "passed": true,
+      "heading": "Income Streams",
+      "currentPath": "/finance/income",
+      "hasCrash": false
+    },
+    {
+      "name": "Expenses",
+      "path": "/finance/expenses",
+      "passed": true,
+      "heading": "Operational Expenses",
+      "currentPath": "/finance/expenses",
+      "hasCrash": false
+    },
+    {
+      "name": "Budget",
+      "path": "/finance/budget",
+      "passed": true,
+      "heading": "Envelope Budgets",
+      "currentPath": "/finance/budget",
+      "hasCrash": false
+    },
+    {
+      "name": "Savings",
+      "path": "/finance/savings",
+      "passed": true,
+      "heading": "Vaults & Emergency Savings",
+      "currentPath": "/finance/savings",
+      "hasCrash": false
+    },
+    {
+      "name": "Focus Timer",
+      "path": "/focus",
+      "passed": true,
+      "heading": "Focus Matrix & Telemetry",
+      "currentPath": "/focus",
+      "hasCrash": false
+    },
+    {
+      "name": "Health Overview",
+      "path": "/health",
+      "passed": true,
+      "heading": "Health & Wellness",
+      "currentPath": "/health",
+      "hasCrash": false
+    },
+    {
+      "name": "Water Tracker",
+      "path": "/health/water",
+      "passed": true,
+      "heading": "Health & Wellness",
+      "currentPath": "/health/water",
+      "hasCrash": false
+    },
+    {
+      "name": "Sleep Tracker",
+      "path": "/health/sleep",
+      "passed": true,
+      "heading": "Health & Wellness",
+      "currentPath": "/health/sleep",
+      "hasCrash": false
+    },
+    {
+      "name": "Exercise Tracker",
+      "path": "/health/exercise",
+      "passed": true,
+      "heading": "Health & Wellness",
+      "currentPath": "/health/exercise",
+      "hasCrash": false
+    },
+    {
+      "name": "Shopping List",
+      "path": "/shopping",
+      "passed": true,
+      "heading": "Shopping & Procurement",
+      "currentPath": "/shopping",
+      "hasCrash": false
+    },
+    {
+      "name": "Reminders",
+      "path": "/reminders",
+      "passed": true,
+      "heading": "Reminders & Alarms",
+      "currentPath": "/reminders",
+      "hasCrash": false
+    },
+    {
+      "name": "Notifications",
+      "path": "/notifications",
+      "passed": true,
+      "heading": "System Telemetry & Notifications",
+      "currentPath": "/notifications",
+      "hasCrash": false
+    },
+    {
+      "name": "AI Assistant",
+      "path": "/assistant",
+      "passed": true,
+      "heading": "LifeOS Neural Assistant",
+      "currentPath": "/assistant",
+      "hasCrash": false
+    },
+    {
+      "name": "Analytics",
+      "path": "/analytics",
+      "passed": true,
+      "heading": "Analytics & Performance Velocity",
+      "currentPath": "/analytics",
+      "hasCrash": false
+    },
+    {
+      "name": "Rewards / Gamification",
+      "path": "/rewards",
+      "passed": true,
+      "heading": "Matrix XP & Gamification",
+      "currentPath": "/rewards",
+      "hasCrash": false
+    }
+  ],
+  "crud": [
+    {
+      "module": "Tasks",
+      "taskCreated": true,
+      "modalOpened": true,
+      "searchWorked": true,
+      "totalCheckboxes": 7
+    },
+    {
+      "module": "Goals",
+      "hasCreateGoalButton": true,
+      "cardsCount": 132,
+      "bodyLength": 1454
+    },
+    {
+      "module": "Notes",
+      "persistent": true,
+      "length": 1606
+    },
+    {
+      "module": "Focus",
+      "timerInitial": "25:00",
+      "buttonFound": true,
+      "toggled": true
+    },
+    {
+      "module": "Water",
+      "hasWaterModule": true,
+      "buttonFound": true,
+      "clicked": true
+    }
+  ],
+  "responsiveness": [
+    {
+      "width": 1440,
+      "height": 900,
+      "name": "Desktop (1440px)",
+      "pass": true,
+      "details": {
+        "scrollWidth": 1434,
+        "innerWidth": 1440,
+        "hasHorizontalScroll": false,
+        "overflowDiff": 0,
+        "hasMobileHeaderOrBtn": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "name": "Small Desktop / Tablet Landscape (1024px)",
+      "pass": true,
+      "details": {
+        "scrollWidth": 1018,
+        "innerWidth": 1024,
+        "hasHorizontalScroll": false,
+        "overflowDiff": 0,
+        "hasMobileHeaderOrBtn": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "Tablet Portrait (768px)",
+      "pass": true,
+      "details": {
+        "scrollWidth": 762,
+        "innerWidth": 768,
+        "hasHorizontalScroll": false,
+        "overflowDiff": 0,
+        "hasMobileHeaderOrBtn": true
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "Mobile (375px - iPhone SE/8)",
+      "pass": true,
+      "details": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "hasHorizontalScroll": false,
+        "overflowDiff": 0,
+        "hasMobileHeaderOrBtn": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "Small Mobile (320px)",
+      "pass": true,
+      "details": {
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "hasHorizontalScroll": false,
+        "overflowDiff": 0,
+        "hasMobileHeaderOrBtn": true
+      }
+    }
+  ],
+  "themes": [
+    {
+      "darkToken": "#08090E",
+      "lightToken": "#F8FAFC",
+      "tokensDifferent": true,
+      "themeSwitchingOperational": true
+    }
+  ],
+  "consoleErrors": [],
+  "networkErrors": []
+}
