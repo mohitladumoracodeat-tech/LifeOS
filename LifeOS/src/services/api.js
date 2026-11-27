@@ -1,9 +1,33 @@
 import axios from 'axios'
 import { auth } from './firebase.js'
 
+/**
+ * Resolves and normalizes the backend API base URL:
+ * 1. Primary: VITE_API_URL
+ * 2. Fallback: VITE_API_BASE_URL
+ * 3. Normalizes by stripping any trailing slashes and whitespace
+ * 4. Local development fallback: http://localhost:5000/api/v1 (DEV only)
+ * 5. Production: Fails explicitly with an Error if unconfigured
+ */
+export function getApiBaseUrl() {
+  const raw = import.meta?.env?.VITE_API_URL || import.meta?.env?.VITE_API_BASE_URL
+  if (raw && typeof raw === 'string' && raw.trim() !== '') {
+    return raw.trim().replace(/\/+$/, '')
+  }
+  if (import.meta?.env?.DEV) {
+    return 'http://localhost:5000/api/v1'
+  }
+  throw new Error(
+    '[LifeOS API] Missing required environment variable: VITE_API_URL (or VITE_API_BASE_URL) in production. ' +
+    'Configure VITE_API_URL in your Vercel Project Settings > Environment Variables.'
+  )
+}
+
+export const API_BASE_URL = getApiBaseUrl()
+
 // Frontend API service layer communicating with LifeOS Node.js backend
 export const api = axios.create({
-  baseURL: import.meta?.env?.VITE_API_URL || 'http://localhost:5000/api/v1',
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
