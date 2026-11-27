@@ -3,6 +3,11 @@ node_modules/
 .pnp
 .pnp.js
 
+# Lock files
+package-lock.json
+**/package-lock.json
+**/.package-lock.json
+
 # Environment variables
 .env
 .env.local

@@ -27,3 +27,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Lock files
+package-lock.json
+**/package-lock.json
+**/.package-lock.json
