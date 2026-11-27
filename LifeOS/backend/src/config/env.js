@@ -12,6 +12,9 @@ const rawEnv = {
   NODE_ENV: isTestExecution ? 'test' : (process.env.NODE_ENV || 'development'),
 }
 
+// Production default: 500 requests / 15m. Development/Test default: 2000 requests / 15m.
+const defaultRateLimitMax = rawEnv.NODE_ENV === 'production' ? 500 : 2000
+
 const envSchema = z.object({
   PORT: z.coerce.number().default(5000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
@@ -20,7 +23,7 @@ const envSchema = z.object({
   FIREBASE_SERVICE_ACCOUNT_PATH: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().default(900000), // 15 mins
-  RATE_LIMIT_MAX_REQUESTS: z.coerce.number().default(2000),
+  RATE_LIMIT_MAX_REQUESTS: z.coerce.number().default(defaultRateLimitMax),
 })
 
 const parsedEnv = envSchema.safeParse(rawEnv)

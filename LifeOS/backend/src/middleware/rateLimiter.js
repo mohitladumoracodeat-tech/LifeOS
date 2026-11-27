@@ -6,7 +6,16 @@ export const apiRateLimiter = rateLimit({
   max: env.RATE_LIMIT_MAX_REQUESTS,
   standardHeaders: true,
   legacyHeaders: false,
-  skip: (req) => env.NODE_ENV === 'test' || req.path === '/health',
+  skip: (req) => {
+    // 1. Strict test execution check: Only bypass when NODE_ENV is explicitly 'test'. Never in production.
+    if (env.NODE_ENV === 'test') {
+      return true
+    }
+    // 2. Health check probe bypass: Only bypass the read-only liveness/readiness endpoint /api/v1/health.
+    // Uptime monitors and container orchestrators ping this repeatedly without depleting the user IP quota.
+    const isHealthEndpoint = req.path === '/v1/health' || req.originalUrl === '/api/v1/health'
+    return isHealthEndpoint
+  },
   message: {
     success: false,
     error: {
