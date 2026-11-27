@@ -31,7 +31,8 @@ app.use(
   cors({
     origin: (origin, callback) => {
       // Allow requests with no origin (such as mobile apps or curl/Postman) or matching allowed origins
-      if (!origin || env.ALLOWED_ORIGINS.includes(origin)) {
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : origin
+      if (!origin || env.ALLOWED_ORIGINS.includes(normalizedOrigin)) {
         return callback(null, true)
       }
       return callback(new AppError(`Origin '${origin}' is not permitted by CORS policy.`, 403))

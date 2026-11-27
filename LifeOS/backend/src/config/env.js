@@ -21,6 +21,8 @@ const envSchema = z.object({
   CLIENT_ORIGIN: z.string().default('http://localhost:5173,http://localhost:5180'),
   FIREBASE_PROJECT_ID: z.string().default('life-os-e9fbf'),
   FIREBASE_SERVICE_ACCOUNT_PATH: z.string().optional(),
+  FIREBASE_SERVICE_ACCOUNT_KEY: z.string().optional(),
+  FIREBASE_SERVICE_ACCOUNT_BASE64: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().default(900000), // 15 mins
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().default(defaultRateLimitMax),
@@ -35,7 +37,10 @@ if (!parsedEnv.success) {
 
 export const env = {
   ...parsedEnv.data,
-  ALLOWED_ORIGINS: parsedEnv.data.CLIENT_ORIGIN.split(',').map((o) => o.trim()),
+  ALLOWED_ORIGINS: parsedEnv.data.CLIENT_ORIGIN
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
 }
 
 export default env

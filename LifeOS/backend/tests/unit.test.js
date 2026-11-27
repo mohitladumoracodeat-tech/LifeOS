@@ -99,6 +99,74 @@ export async function runUnitTests() {
     assert.strictEqual(usernameSchema.safeParse('user@domain.com').success, false)
   })
 
+  // 5. Firebase Admin Service Account Parser Unit Tests
+  const { parseServiceAccountCredentials } = await import('../src/config/firebaseAdmin.js')
+  const { env } = await import('../src/config/env.js')
+
+  assertTest('parseServiceAccountCredentials parses valid raw JSON with escaped newlines', () => {
+    const mockJson = JSON.stringify({
+      project_id: env.FIREBASE_PROJECT_ID,
+      client_email: 'firebase-adminsdk@life-os-e9fbf.iam.gserviceaccount.com',
+      private_key: '-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASC\\n-----END PRIVATE KEY-----\\n',
+    })
+    const res = parseServiceAccountCredentials(mockJson)
+    assert.strictEqual(res.success, true)
+    assert.strictEqual(res.credentials.project_id, env.FIREBASE_PROJECT_ID)
+    assert.strictEqual(res.credentials.client_email, 'firebase-adminsdk@life-os-e9fbf.iam.gserviceaccount.com')
+    assert.ok(res.credentials.private_key.includes('\n'), 'Escaped newlines must be normalized to real newlines')
+    assert.ok(!res.credentials.private_key.includes('\\n'), 'Literal \\n must not remain')
+  })
+
+  assertTest('parseServiceAccountCredentials parses valid Base64 encoded service account', () => {
+    const mockJson = JSON.stringify({
+      project_id: env.FIREBASE_PROJECT_ID,
+      client_email: 'service-account@life-os-e9fbf.iam.gserviceaccount.com',
+      private_key: '-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY-----\n',
+    })
+    const base64Str = Buffer.from(mockJson).toString('base64')
+    const res = parseServiceAccountCredentials(base64Str)
+    assert.strictEqual(res.success, true)
+    assert.strictEqual(res.credentials.project_id, env.FIREBASE_PROJECT_ID)
+  })
+
+  assertTest('parseServiceAccountCredentials rejects missing required fields without exposing sensitive data', () => {
+    const missingKeyJson = JSON.stringify({
+      project_id: env.FIREBASE_PROJECT_ID,
+      client_email: 'incomplete@life-os-e9fbf.iam.gserviceaccount.com',
+    })
+    const res = parseServiceAccountCredentials(missingKeyJson)
+    assert.strictEqual(res.success, false)
+    assert.match(res.error, /missing or has invalid required field: private_key/i)
+  })
+
+  assertTest('parseServiceAccountCredentials rejects project_id mismatch safely', () => {
+    const wrongProjectJson = JSON.stringify({
+      project_id: 'wrong-project-id',
+      client_email: 'account@wrong-project.iam.gserviceaccount.com',
+      private_key: '-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY-----\n',
+    })
+    const res = parseServiceAccountCredentials(wrongProjectJson)
+    assert.strictEqual(res.success, false)
+    assert.match(res.error, /does not match expected project/i)
+  })
+
+  assertTest('parseServiceAccountCredentials rejects completely invalid or malformed string', () => {
+    const res = parseServiceAccountCredentials('not-valid-json-nor-valid-base64-json-content-here')
+    assert.strictEqual(res.success, false)
+    assert.match(res.error, /Failed to parse service account credentials/i)
+  })
+
+  // 6. CORS Origin Parsing & Normalization Unit Test
+  assertTest('CORS origin normalization correctly strips trailing slashes', () => {
+    const rawOrigins = 'http://localhost:5173, http://localhost:5180/, https://lifeos-frontend-sigma.vercel.app///'
+    const parsed = rawOrigins.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
+    assert.deepStrictEqual(parsed, [
+      'http://localhost:5173',
+      'http://localhost:5180',
+      'https://lifeos-frontend-sigma.vercel.app',
+    ])
+  })
+
   return { passed, failed }
 }
 
