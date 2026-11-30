@@ -31,17 +31,19 @@ const Button = forwardRef(function Button(
 
   const variantStyles = {
     primary:
-      'bg-gradient-to-r from-brand-600 via-brand-500 to-electric-purple text-white shadow-glow-sm hover:shadow-glow-md hover:brightness-105 border border-brand-400/30',
+      'bg-gradient-to-r from-forest-600 via-brand-600 to-brand-500 dark:from-brand-600 dark:via-brand-500 dark:to-terracotta-600 text-white shadow-glow-sm hover:shadow-glow-md hover:brightness-105 border border-brand-400/30',
     secondary:
-      'bg-slate-100 dark:bg-dark-surface text-slate-800 dark:text-dark-text-primary hover:bg-slate-200 dark:hover:bg-dark-hover border border-slate-200/80 dark:border-dark-border',
+      'bg-ivory-100 dark:bg-dark-surface text-forest-500 dark:text-dark-text-primary hover:bg-ivory-200 dark:hover:bg-dark-hover border border-slate-200/80 dark:border-dark-border',
+    terracotta:
+      'bg-gradient-to-r from-terracotta-600 to-terracotta-500 text-white shadow-sm hover:brightness-105 border border-terracotta-400/30 shadow-glow-terracotta',
     outline:
-      'border border-brand-500/40 text-brand-600 dark:text-brand-300 hover:bg-brand-500/10 dark:hover:bg-brand-500/15',
+      'border border-brand-500/40 text-brand-700 dark:text-brand-300 hover:bg-brand-500/10 dark:hover:bg-brand-500/15',
     ghost:
-      'text-slate-600 dark:text-dark-text-secondary hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-dark-surface',
+      'text-slate-600 dark:text-dark-text-secondary hover:text-forest-500 dark:hover:text-white hover:bg-ivory-100/70 dark:hover:bg-dark-surface',
     danger:
-      'bg-gradient-to-r from-rose-600 to-red-500 text-white shadow-sm hover:brightness-105 border border-rose-400/30',
+      'bg-gradient-to-r from-terracotta-700 to-terracotta-500 text-white shadow-sm hover:brightness-105 border border-terracotta-400/30',
     glow:
-      'bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/30 hover:bg-brand-500/20 shadow-glow-sm',
+      'bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/30 hover:bg-brand-500/20 shadow-glow-sm',
   }
 
   return (

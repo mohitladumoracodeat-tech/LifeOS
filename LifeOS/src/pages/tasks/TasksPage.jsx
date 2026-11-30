@@ -285,21 +285,22 @@ export default function TasksPage({ initialView = 'list' }) {
   return (
     <div className="space-y-6">
       {/* Page Heading & Quick Create Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-brand-950/40 via-dark-card to-dark-surface border border-brand-500/20 shadow-glow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-dark-border shadow-subtle">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Badge variant="neon" size="sm" dot>
-              Productivity Core
-            </Badge>
+            <span className="text-[11px] font-mono uppercase tracking-wider text-sage-600 dark:text-sage-400 font-bold">
+              Productivity
+            </span>
+            <span className="text-slate-300 dark:text-dark-border">•</span>
             <span className="text-xs font-mono text-slate-400">
-              Task Matrix v2.1
+              Execution System
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-dark-text-primary">
-            Tasks & Objectives Management
+            My Tasks
           </h1>
           <p className="text-xs text-slate-500 dark:text-dark-text-muted max-w-xl">
-            Prioritize, track, and execute your high-leverage deliverables across list, kanban, calendar, and priority matrix views.
+            Prioritize, track, and execute your high-leverage deliverables across list, kanban, and calendar views.
           </p>
         </div>
 
@@ -310,7 +311,7 @@ export default function TasksPage({ initialView = 'list' }) {
             icon={Plus}
             className="shadow-glow-sm"
           >
-            Create Task
+            Add Task
           </Button>
           <Link to="/tasks/create">
             <Button size="md" variant="outline" className="hidden sm:inline-flex">
@@ -320,12 +321,12 @@ export default function TasksPage({ initialView = 'list' }) {
         </div>
       </div>
 
-      {/* Derived Live Statistics Cards */}
+      {/* Derived Live Statistics Cards (5 Real Stats) */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <Card variant="glass" className="p-4 space-y-1">
+        <Card variant="default" className="p-4 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Total Tasks</span>
-            <span className="p-1 rounded-lg bg-brand-500/10 text-brand-500">
+            <span className="font-medium">Total Tasks</span>
+            <span className="p-1 rounded-lg bg-slate-500/10 text-slate-600 dark:text-slate-300">
               <CheckCircle2 className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -335,39 +336,39 @@ export default function TasksPage({ initialView = 'list' }) {
           <p className="text-[10px] text-slate-400">Tracked in system</p>
         </Card>
 
-        <Card variant="glass" className="p-4 space-y-1">
+        <Card variant="default" className="p-4 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Completed</span>
-            <span className="p-1 rounded-lg bg-emerald-500/10 text-emerald-500">
+            <span className="font-medium">Completed</span>
+            <span className="p-1 rounded-lg bg-sage-500/10 text-sage-600 dark:text-sage-400">
               <CheckCircle2 className="w-3.5 h-3.5" />
             </span>
           </div>
-          <p className="text-2xl font-bold font-mono text-emerald-500">
+          <p className="text-2xl font-bold font-mono text-sage-600 dark:text-sage-400">
             {stats.completed}
           </p>
-          <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
+          <p className="text-[10px] text-sage-600/80 dark:text-sage-400/80 font-medium">
             Objectives accomplished
           </p>
         </Card>
 
-        <Card variant="glass" className="p-4 space-y-1">
+        <Card variant="default" className="p-4 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Pending & Active</span>
-            <span className="p-1 rounded-lg bg-cyan-500/10 text-cyan-500">
+            <span className="font-medium">Pending Tasks</span>
+            <span className="p-1 rounded-lg bg-slate-500/10 text-slate-500">
               <Clock className="w-3.5 h-3.5" />
             </span>
           </div>
-          <p className="text-2xl font-bold font-mono text-cyan-500">
-            {stats.pending + stats.inProgress}
+          <p className="text-2xl font-bold font-mono text-slate-700 dark:text-slate-200">
+            {stats.pending}
           </p>
           <p className="text-[10px] text-slate-400">
             {stats.inProgress} in execution
           </p>
         </Card>
 
-        <Card variant="glass" className="p-4 space-y-1">
+        <Card variant="default" className="p-4 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Overdue</span>
+            <span className="font-medium">Overdue</span>
             <span className="p-1 rounded-lg bg-rose-500/10 text-rose-500">
               <AlertTriangle className="w-3.5 h-3.5" />
             </span>
@@ -380,18 +381,18 @@ export default function TasksPage({ initialView = 'list' }) {
           </p>
         </Card>
 
-        <Card variant="glass" className="col-span-2 sm:col-span-1 p-4 space-y-1">
+        <Card variant="default" className="col-span-2 sm:col-span-1 p-4 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Completion Rate</span>
-            <span className="text-xs font-mono font-bold text-brand-500">
-              {stats.completionRate}%
+            <span className="font-medium">High Priority</span>
+            <span className="p-1 rounded-lg bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400">
+              <Flame className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="pt-2">
-            <ProgressBar value={stats.completionRate} max={100} size="sm" color="brand" />
-          </div>
-          <p className="text-[10px] text-slate-400 pt-1">
-            {stats.archived > 0 && `+${stats.archived} in archive`}
+          <p className="text-2xl font-bold font-mono text-terracotta-600 dark:text-terracotta-400">
+            {stats.highPriority}
+          </p>
+          <p className="text-[10px] text-terracotta-600/80 dark:text-terracotta-400/80 font-medium">
+            Urgent & high leverage
           </p>
         </Card>
       </div>
@@ -405,8 +406,8 @@ export default function TasksPage({ initialView = 'list' }) {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search objectives by title, tag, or description..."
-            className="w-full bg-slate-50 dark:bg-dark-surface text-xs text-slate-900 dark:text-dark-text-primary pl-9 pr-8 py-2 rounded-xl border border-slate-200/80 dark:border-dark-border outline-none focus:border-brand-500"
+            placeholder="Search tasks by title, tag, or description..."
+            className="w-full bg-slate-50 dark:bg-dark-surface text-xs text-slate-900 dark:text-dark-text-primary pl-9 pr-8 py-2 rounded-xl border border-slate-200/80 dark:border-dark-border outline-none focus:border-sage-500"
           />
           {search && (
             <button
@@ -422,10 +423,11 @@ export default function TasksPage({ initialView = 'list' }) {
         <div className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border shrink-0">
           <button
             type="button"
+            data-view="list"
             onClick={() => setView('list')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               view === 'list'
-                ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
+                ? 'bg-white dark:bg-dark-card text-sage-600 dark:text-sage-400 shadow-sm border border-slate-200/60 dark:border-white/10'
                 : 'text-slate-500 dark:text-dark-text-muted hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -435,10 +437,11 @@ export default function TasksPage({ initialView = 'list' }) {
 
           <button
             type="button"
+            data-view="kanban"
             onClick={() => setView('kanban')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               view === 'kanban'
-                ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
+                ? 'bg-white dark:bg-dark-card text-sage-600 dark:text-sage-400 shadow-sm border border-slate-200/60 dark:border-white/10'
                 : 'text-slate-500 dark:text-dark-text-muted hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -448,10 +451,11 @@ export default function TasksPage({ initialView = 'list' }) {
 
           <button
             type="button"
+            data-view="calendar"
             onClick={() => setView('calendar')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               view === 'calendar'
-                ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
+                ? 'bg-white dark:bg-dark-card text-sage-600 dark:text-sage-400 shadow-sm border border-slate-200/60 dark:border-white/10'
                 : 'text-slate-500 dark:text-dark-text-muted hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -461,10 +465,11 @@ export default function TasksPage({ initialView = 'list' }) {
 
           <button
             type="button"
+            data-view="priority"
             onClick={() => setView('priority')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               view === 'priority'
-                ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
+                ? 'bg-white dark:bg-dark-card text-sage-600 dark:text-sage-400 shadow-sm border border-slate-200/60 dark:border-white/10'
                 : 'text-slate-500 dark:text-dark-text-muted hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -487,12 +492,44 @@ export default function TasksPage({ initialView = 'list' }) {
           <button
             type="button"
             onClick={loadTasks}
-            className="p-2 rounded-xl text-slate-400 hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors"
+            className="p-2 rounded-xl text-slate-400 hover:text-sage-600 hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors"
             title="Refresh Task Telemetry"
           >
             <RotateCw className="w-4 h-4" />
           </button>
         </div>
+      </div>
+
+      {/* Quick Filter Pills Row */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        {[
+          { label: 'All Tasks', status: 'All', dateRange: 'All' },
+          { label: 'Today', status: 'All', dateRange: 'Today' },
+          { label: 'Upcoming', status: 'All', dateRange: 'This Week' },
+          { label: 'Overdue', status: 'All', dateRange: 'Overdue' },
+          { label: 'Completed', status: 'Completed', dateRange: 'All' },
+          { label: 'Pending', status: 'Pending', dateRange: 'All' },
+        ].map((pill) => {
+          const isActive =
+            statusFilter === pill.status && dateRangeFilter === pill.dateRange
+          return (
+            <button
+              key={pill.label}
+              type="button"
+              onClick={() => {
+                setStatusFilter(pill.status)
+                setDateRangeFilter(pill.dateRange)
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
+                isActive
+                  ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                  : 'bg-white dark:bg-dark-card text-slate-600 dark:text-dark-text-secondary border-slate-200/80 dark:border-dark-border hover:border-sage-500/50'
+              }`}
+            >
+              {pill.label}
+            </button>
+          )
+        })}
       </div>
 
       {/* Advanced Collapsible Filter Panel */}

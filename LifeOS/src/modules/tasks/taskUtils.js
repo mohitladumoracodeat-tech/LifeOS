@@ -93,7 +93,7 @@ export function calculateTaskStats(tasks = []) {
   const cancelled = activeTasks.filter((t) => t.status === 'Cancelled').length
   const overdue = activeTasks.filter(isTaskOverdue).length
   const archived = tasks.filter((t) => t.isArchived).length
-
+  const highPriority = activeTasks.filter((t) => t.priority === 'Urgent' || t.priority === 'High').length
   const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0
 
   return {
@@ -104,6 +104,7 @@ export function calculateTaskStats(tasks = []) {
     cancelled,
     overdue,
     archived,
+    highPriority,
     completionRate,
   }
 }
@@ -118,39 +119,39 @@ export function getPriorityBadgeProps(priority) {
       return { variant: 'primary', dot: false }
     case 'Low':
     default:
-      return { variant: 'default', dot: false }
+      return { variant: 'sage', dot: false }
   }
 }
 
 export function getStatusBadgeProps(status) {
   switch (status) {
     case 'Completed':
-      return { variant: 'success', dot: true }
+      return { variant: 'sage', dot: true }
     case 'In Progress':
-      return { variant: 'info', dot: true }
+      return { variant: 'slate', dot: true }
     case 'Cancelled':
       return { variant: 'default', dot: false }
     case 'Pending':
     default:
-      return { variant: 'primary', dot: false }
+      return { variant: 'terracotta', dot: false }
   }
 }
 
 export function getCategoryColor(category) {
   switch (category) {
     case 'Work':
-      return 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20'
+      return 'bg-slate-blue-500/10 text-slate-blue-600 dark:text-slate-blue-400 border-slate-blue-500/20'
     case 'Health':
-      return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
+      return 'bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20'
     case 'Finance':
-      return 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20'
+      return 'bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400 border-terracotta-500/20'
     case 'Learning':
-      return 'bg-purple-500/10 text-purple-500 border-purple-500/20'
+      return 'bg-slate-blue-500/10 text-slate-blue-600 dark:text-slate-blue-400 border-slate-blue-500/20'
     case 'Personal':
-      return 'bg-amber-500/10 text-amber-500 border-amber-500/20'
+      return 'bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400 border-terracotta-500/20'
     case 'System':
     default:
-      return 'bg-slate-500/10 text-slate-500 border-slate-500/20'
+      return 'bg-forest-500/10 text-forest-600 dark:text-dark-text-secondary border-forest-500/20'
   }
 }
 

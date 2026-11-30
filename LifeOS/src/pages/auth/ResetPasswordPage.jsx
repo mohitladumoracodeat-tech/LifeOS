@@ -23,12 +23,12 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="p-8 rounded-3xl bg-white/80 dark:bg-dark-card/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-floating dark:shadow-floating-dark">
+    <div className="p-8 rounded-3xl bg-card/90 text-foreground backdrop-blur-xl border border-border shadow-floating">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-dark-text-primary">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground">
           Establish New Master Password
         </h2>
-        <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-1 leading-relaxed">
+        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
           Enter your recovery token along with your new passphrase.
         </p>
       </div>

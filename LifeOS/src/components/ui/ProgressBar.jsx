@@ -18,11 +18,14 @@ export default function ProgressBar({
   }
 
   const colorGradients = {
-    brand: 'bg-gradient-to-r from-brand-600 to-electric-purple',
-    emerald: 'bg-gradient-to-r from-emerald-500 to-teal-400',
-    amber: 'bg-gradient-to-r from-amber-500 to-orange-400',
-    rose: 'bg-gradient-to-r from-rose-500 to-pink-500',
-    cyan: 'bg-gradient-to-r from-cyan-500 to-blue-500',
+    brand: 'bg-gradient-to-r from-forest-600 via-brand-600 to-terracotta-500',
+    sage: 'bg-gradient-to-r from-brand-600 to-brand-400',
+    terracotta: 'bg-gradient-to-r from-terracotta-600 to-terracotta-400',
+    slate: 'bg-gradient-to-r from-slate-blue-600 to-slate-blue-400',
+    emerald: 'bg-gradient-to-r from-brand-600 to-brand-400',
+    amber: 'bg-gradient-to-r from-terracotta-500 to-terracotta-400',
+    rose: 'bg-gradient-to-r from-terracotta-600 to-terracotta-500',
+    cyan: 'bg-gradient-to-r from-slate-blue-500 to-slate-blue-400',
   }
 
   return (
@@ -36,7 +39,7 @@ export default function ProgressBar({
         </div>
       )}
       <div
-        className={`w-full bg-slate-100 dark:bg-dark-surface rounded-full overflow-hidden border border-slate-200/60 dark:border-dark-border/40 ${
+        className={`w-full bg-ivory-100 dark:bg-dark-surface rounded-full overflow-hidden border border-slate-200/60 dark:border-dark-border/40 ${
           sizeStyles[size] || sizeStyles.md
         }`}
       >

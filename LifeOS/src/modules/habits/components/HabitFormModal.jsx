@@ -176,27 +176,27 @@ export default function HabitFormModal({
         </div>
 
         {/* Frequency & Custom Schedule Days */}
-        <div className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/50 border border-slate-200/80 dark:border-dark-border">
+        <div className="space-y-3 p-4 rounded-xl bg-stone-50/80 dark:bg-forest-900/30 border border-stone-200/80 dark:border-forest-700/60">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary">
+              <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-100">
                 Recurrence Frequency
               </label>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-forest-700/60 dark:text-ivory-200/60 font-mono">
                 Choose daily consistency, weekly quota, or specific active days.
               </p>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-white dark:bg-dark-card p-1 rounded-xl border border-slate-200 dark:border-dark-border">
+            <div className="flex items-center gap-1.5 bg-white dark:bg-forest-900/60 p-1 rounded-xl border border-stone-200 dark:border-forest-700/60">
               {habitFrequencyEnum.map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setFrequency(f)}
-                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
+                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition font-mono ${
                     frequency === f
-                      ? 'bg-brand-500 text-white shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                      ? 'bg-terracotta-500 text-white shadow-xs'
+                      : 'text-forest-700/70 hover:text-forest-900 dark:text-ivory-200/70 dark:hover:text-white'
                   }`}
                 >
                   {f}
@@ -206,8 +206,8 @@ export default function HabitFormModal({
           </div>
 
           {frequency === 'Custom' && (
-            <div className="pt-2 border-t border-slate-200/60 dark:border-dark-border/40">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
+            <div className="pt-2 border-t border-stone-200/60 dark:border-forest-700/40">
+              <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-100 mb-2">
                 Active Weekdays
               </label>
               <div className="flex items-center gap-2 flex-wrap">
@@ -218,10 +218,10 @@ export default function HabitFormModal({
                       key={day.id}
                       type="button"
                       onClick={() => toggleDay(day.id)}
-                      className={`w-9 h-9 rounded-xl text-xs font-bold border transition ${
+                      className={`w-9 h-9 rounded-xl text-xs font-bold border transition font-mono ${
                         isSelected
-                          ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
-                          : 'bg-white dark:bg-dark-card text-slate-500 dark:text-dark-text-muted border-slate-200 dark:border-dark-border hover:border-slate-300'
+                          ? 'bg-terracotta-500 text-white border-terracotta-500 shadow-xs'
+                          : 'bg-white dark:bg-forest-900/60 text-forest-700 dark:text-ivory-200 border-stone-200 dark:border-forest-700 hover:border-stone-300'
                       }`}
                     >
                       {day.label}
@@ -234,10 +234,10 @@ export default function HabitFormModal({
         </div>
 
         {/* Color & Icon Selector */}
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/50 border border-slate-200/80 dark:border-dark-border space-y-4">
+        <div className="p-4 rounded-xl bg-stone-50/80 dark:bg-forest-900/30 border border-stone-200/80 dark:border-forest-700/60 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
-              Color Hue
+            <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-100 mb-2">
+              Color Hue (ALTERRA Palette)
             </label>
             <div className="flex flex-wrap gap-2.5">
               {habitColors.map((c) => (
@@ -247,8 +247,8 @@ export default function HabitFormModal({
                   onClick={() => setSelectedColor(c.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
                     selectedColor === c.id
-                      ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                      : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-600 dark:text-dark-text-muted hover:border-slate-300'
+                      ? 'border-terracotta-500 bg-terracotta-500/15 text-terracotta-700 dark:text-terracotta-300 ring-2 ring-terracotta-500/30'
+                      : 'border-stone-200 dark:border-forest-700 bg-white dark:bg-forest-900/60 text-forest-700 dark:text-ivory-200 hover:border-stone-300'
                   }`}
                 >
                   <span className={`w-2.5 h-2.5 rounded-full ${c.text.replace('text-', 'bg-')}`} />
@@ -259,7 +259,7 @@ export default function HabitFormModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
+            <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-100 mb-2">
               Icon Symbol
             </label>
             <div className="flex flex-wrap gap-2">
@@ -273,8 +273,8 @@ export default function HabitFormModal({
                     onClick={() => setSelectedIcon(iconName)}
                     className={`p-2.5 rounded-xl border transition ${
                       isSelected
-                        ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                        : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                        ? 'border-terracotta-500 bg-terracotta-500/15 text-terracotta-700 dark:text-terracotta-300 ring-2 ring-terracotta-500/30'
+                        : 'border-stone-200 dark:border-forest-700 bg-white dark:bg-forest-900/60 text-forest-700 dark:text-ivory-200 hover:text-forest-900 dark:hover:text-white'
                     }`}
                     title={iconName}
                   >
@@ -291,7 +291,7 @@ export default function HabitFormModal({
         </div>
 
         {/* Modal Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-200/60 dark:border-forest-700/60">
           <Button type="button" variant="ghost" onClick={onClose} disabled={isSubmitting}>
             Cancel
           </Button>

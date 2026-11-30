@@ -15,6 +15,8 @@ import {
   FileText,
   TrendingUp,
   Target,
+  Archive,
+  RotateCcw,
 } from 'lucide-react'
 import Card from '../../components/ui/Card'
 import Button from '../../components/ui/Button'
@@ -73,6 +75,7 @@ export default function HabitDetailsPage() {
   const currentVal = habit.currentValueToday || (habit.completedToday ? targetVal : 0)
   const isCompleted = habit.completedToday || currentVal >= targetVal
   const isPaused = Boolean(habit.isPaused)
+  const isArchived = Boolean(habit.isArchived)
   const progressPct = targetVal > 0 ? Math.min(100, Math.round((currentVal / targetVal) * 100)) : 0
 
   const handleToggleToday = async () => {
@@ -104,6 +107,22 @@ export default function HabitDetailsPage() {
       alertSuccess({
         title: updated.isPaused ? 'Habit Paused' : 'Habit Resumed',
         timer: 1200,
+      })
+    } catch (err) {
+      alertError({ text: err.message })
+    }
+  }
+
+  const handleToggleArchive = async () => {
+    try {
+      const updated = await habitService.toggleArchiveHabit(habit.id)
+      setHabit(updated)
+      alertSuccess({
+        title: updated.isArchived ? 'Habit Archived' : 'Habit Restored',
+        text: updated.isArchived
+          ? 'Moved to archived patterns. Historical completions and streak preserved.'
+          : 'Habit restored to your active matrix.',
+        timer: 1500,
       })
     } catch (err) {
       alertError({ text: err.message })
@@ -220,6 +239,11 @@ export default function HabitDetailsPage() {
                     Paused
                   </Badge>
                 )}
+                {isArchived && (
+                  <Badge variant="default" size="sm" className="bg-forest-500/10 text-forest-600 dark:text-forest-400 border border-forest-500/20">
+                    Archived
+                  </Badge>
+                )}
               </div>
               <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5">
                 {habit.category} • {habit.frequency} Target • Goal: {habit.target}
@@ -233,7 +257,7 @@ export default function HabitDetailsPage() {
           <Button
             variant={isCompleted ? 'secondary' : 'primary'}
             icon={isCompleted ? Check : Flame}
-            disabled={isPaused}
+            disabled={isPaused || isArchived}
             onClick={handleToggleToday}
           >
             {isCompleted ? 'Completed Today! 🔥' : 'Mark as Done Today'}
@@ -258,6 +282,15 @@ export default function HabitDetailsPage() {
 
           <Button
             variant="secondary"
+            icon={isArchived ? RotateCcw : Archive}
+            onClick={handleToggleArchive}
+            title={isArchived ? 'Restore habit pattern' : 'Archive habit pattern'}
+          >
+            {isArchived ? 'Restore' : 'Archive'}
+          </Button>
+
+          <Button
+            variant="secondary"
             icon={isPaused ? Play : Pause}
             onClick={handleTogglePause}
             title={isPaused ? 'Resume habit' : 'Pause habit'}
@@ -277,57 +310,57 @@ export default function HabitDetailsPage() {
 
       {/* Metric Cards Banner */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400 border border-terracotta-500/20 shrink-0">
             <Flame className="w-5 h-5 fill-current" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Active Streak
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-amber-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-terracotta-600 dark:text-terracotta-400">
               {habit.streak || 0} days
             </span>
           </div>
         </Card>
 
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-violet-500/10 text-violet-500 border border-violet-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-blue-500/15 text-slate-blue-600 dark:text-slate-blue-400 border border-slate-blue-500/20 shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Longest Streak
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-violet-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-slate-blue-600 dark:text-slate-blue-400">
               {habit.longestStreak || habit.streak || 0} days
             </span>
           </div>
         </Card>
 
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-brand-500/10 text-brand-500 border border-brand-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-forest-500/10 text-forest-500 dark:text-forest-400 border border-forest-500/20 shrink-0">
             <Target className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Target Quota
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-dark-text-primary">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-forest-500 dark:text-dark-text-primary">
               {targetVal} {habit.unit}
             </span>
           </div>
         </Card>
 
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-sage-500/15 text-sage-600 dark:text-sage-400 border border-sage-500/20 shrink-0">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Total History
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-emerald-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-sage-600 dark:text-sage-400">
               {Object.keys(habit.history || {}).filter((k) => habit.history[k]?.completed).length} completions
             </span>
           </div>

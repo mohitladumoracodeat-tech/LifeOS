@@ -82,12 +82,12 @@ export default function HabitLogModal({
         </div>
 
         {/* Value Controls */}
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/80 dark:border-dark-border space-y-4">
+        <div className="p-4 rounded-xl bg-ivory-100/60 dark:bg-dark-surface/60 border border-forest-500/10 dark:border-dark-border space-y-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-700 dark:text-dark-text-secondary">
+            <span className="font-semibold text-forest-500/80 dark:text-dark-text-secondary">
               Progress Yield
             </span>
-            <span className="font-mono text-brand-500 font-bold">
+            <span className="font-mono text-brand-600 dark:text-brand-400 font-bold">
               {value} / {targetVal} {habit.unit} ({progressPct}%)
             </span>
           </div>
@@ -112,7 +112,7 @@ export default function HabitLogModal({
               max="1000"
               value={value}
               onChange={(e) => setValue(Math.max(0, Number(e.target.value) || 0))}
-              className="w-24 text-center font-mono text-2xl font-bold bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl py-1 text-slate-900 dark:text-white"
+              className="w-24 text-center font-mono text-2xl font-bold bg-white dark:bg-dark-card border border-forest-500/20 dark:border-dark-border rounded-xl py-1 text-forest-500 dark:text-white"
             />
 
             <Button
@@ -136,7 +136,7 @@ export default function HabitLogModal({
             <button
               type="button"
               onClick={handleReset}
-              className="px-2.5 py-1 rounded-lg bg-slate-200/60 dark:bg-dark-card text-slate-600 dark:text-dark-text-muted hover:bg-slate-300 dark:hover:bg-dark-hover transition"
+              className="px-2.5 py-1 rounded-lg bg-forest-500/10 dark:bg-dark-card text-forest-500/70 dark:text-dark-text-muted hover:bg-forest-500/20 dark:hover:bg-dark-hover transition"
             >
               Reset to 0
             </button>

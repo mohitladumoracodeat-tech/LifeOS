@@ -20,6 +20,10 @@ import {
   Layers,
   Image,
   Calendar,
+  Sun,
+  Moon,
+  Laptop,
+  CloudSun,
 } from 'lucide-react'
 import Card from '../../components/ui/Card'
 import Button from '../../components/ui/Button'
@@ -94,7 +98,7 @@ export default function ProfilePage() {
   const [username, setUsername] = useState('')
   const [bio, setBio] = useState('')
   const [avatarUrl, setAvatarUrl] = useState('')
-  const [themePref, setThemePref] = useState('dark')
+  const [themePref, setThemePref] = useState(theme || 'dark')
   const [weekStart, setWeekStart] = useState('monday')
   const [timezone, setTimezone] = useState('UTC')
   const [notificationsEnabled, setNotificationsEnabled] = useState(true)
@@ -205,9 +209,7 @@ export default function ProfilePage() {
       setProfileData(updated)
 
       // Sync with global theme context if theme changed
-      if (themePref !== theme) {
-        setTheme(themePref)
-      }
+      setTheme(themePref)
 
       // Sync local AuthContext
       updateLocalUser?.({
@@ -646,7 +648,7 @@ export default function ProfilePage() {
                 <label className="block text-xs font-semibold tracking-wide text-slate-700 dark:text-dark-text-secondary">
                   Interface Theme
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
                     {
                       id: 'dark',
@@ -663,13 +665,23 @@ export default function ProfilePage() {
                       name: 'System Sync',
                       desc: 'Synchronize with OS display settings',
                     },
+                    {
+                      id: 'weather',
+                      name: 'Weather Auto',
+                      desc: 'Adapts to real weather & time of day',
+                    },
                   ].map((t) => {
                     const isSelected = themePref === t.id
+                    const IconMap = { dark: Moon, light: Sun, system: Laptop, weather: CloudSun }
+                    const TIcon = IconMap[t.id] || Sun
                     return (
                       <button
                         key={t.id}
                         type="button"
-                        onClick={() => setThemePref(t.id)}
+                        onClick={() => {
+                          setThemePref(t.id)
+                          setTheme(t.id)
+                        }}
                         className={`p-4 rounded-xl border text-left transition-all ${
                           isSelected
                             ? 'bg-brand-500/10 border-brand-500 ring-2 ring-brand-500/20 text-brand-600 dark:text-brand-300'
@@ -677,7 +689,10 @@ export default function ProfilePage() {
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold text-sm">{t.name}</span>
+                          <div className="flex items-center gap-2">
+                            <TIcon className="w-4 h-4" />
+                            <span className="font-semibold text-sm">{t.name}</span>
+                          </div>
                           {isSelected && <CheckCircle2 className="w-4 h-4 text-brand-500" />}
                         </div>
                         <p className="text-[11px] text-slate-500 dark:text-dark-text-muted mt-1">

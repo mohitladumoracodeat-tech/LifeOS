@@ -173,18 +173,18 @@ export default function HabitEditPage() {
             />
           </div>
 
-          <div className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/50 border border-slate-200/80 dark:border-dark-border">
+          <div className="space-y-3 p-4 rounded-xl bg-ivory-100/50 dark:bg-dark-surface/50 border border-forest-500/10 dark:border-dark-border">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary">
+                <label className="block text-xs font-semibold text-forest-500 dark:text-dark-text-secondary">
                   Recurrence Frequency
                 </label>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-forest-500/60 dark:text-dark-text-muted">
                   Daily consistency, weekly quota, or specific active days.
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 bg-white dark:bg-dark-card p-1 rounded-xl border border-slate-200 dark:border-dark-border">
+              <div className="flex items-center gap-1.5 bg-white dark:bg-dark-card p-1 rounded-xl border border-forest-500/15 dark:border-dark-border">
                 {habitFrequencyEnum.map((f) => (
                   <button
                     key={f}
@@ -192,8 +192,8 @@ export default function HabitEditPage() {
                     onClick={() => setFrequency(f)}
                     className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                       frequency === f
-                        ? 'bg-brand-500 text-white shadow-xs'
-                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                        ? 'bg-forest-500 text-white shadow-xs'
+                        : 'text-forest-500/70 hover:text-forest-500 dark:text-dark-text-muted dark:hover:text-white'
                     }`}
                   >
                     {f}
@@ -203,8 +203,8 @@ export default function HabitEditPage() {
             </div>
 
             {frequency === 'Custom' && (
-              <div className="pt-2 border-t border-slate-200/60 dark:border-dark-border/40">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
+              <div className="pt-2 border-t border-forest-500/10 dark:border-dark-border/40">
+                <label className="block text-xs font-semibold text-forest-500 dark:text-dark-text-secondary mb-2">
                   Active Weekdays
                 </label>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -217,8 +217,8 @@ export default function HabitEditPage() {
                         onClick={() => toggleDay(day.id)}
                         className={`w-9 h-9 rounded-xl text-xs font-bold border transition ${
                           isSelected
-                            ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
-                            : 'bg-white dark:bg-dark-card text-slate-500 dark:text-dark-text-muted border-slate-200 dark:border-dark-border hover:border-slate-300'
+                            ? 'bg-forest-500 text-white border-forest-500 shadow-xs'
+                            : 'bg-white dark:bg-dark-card text-forest-500/70 dark:text-dark-text-muted border-forest-500/15 dark:border-dark-border hover:border-forest-500/30'
                         }`}
                       >
                         {day.label}
@@ -230,7 +230,7 @@ export default function HabitEditPage() {
             )}
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/50 border border-slate-200/80 dark:border-dark-border space-y-4">
+          <div className="p-4 rounded-xl bg-ivory-100/50 dark:bg-dark-surface/50 border border-forest-500/10 dark:border-dark-border space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
                 Color Accent

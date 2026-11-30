@@ -46,7 +46,7 @@ export default function Dropdown({
 
       {isOpen && (
         <div
-          className={`absolute ${alignStyles[align] || alignStyles.right} mt-2 ${width} bg-white dark:bg-dark-card border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-floating dark:shadow-floating-dark z-50 p-1.5 focus:outline-none animate-in fade-in zoom-in-95 duration-150`}
+          className={`absolute ${alignStyles[align] || alignStyles.right} mt-2 ${width} bg-card text-foreground border border-border rounded-2xl shadow-floating z-50 p-1.5 focus:outline-none animate-in fade-in zoom-in-95 duration-150 backdrop-blur-md`}
         >
           <div onClick={() => setIsOpen(false)}>{children}</div>
         </div>
@@ -69,8 +69,8 @@ export function DropdownItem({
       onClick={onClick}
       className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors text-left ${
         danger
-          ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10'
-          : 'text-slate-700 dark:text-dark-text-primary hover:bg-slate-100 dark:hover:bg-dark-surface'
+          ? 'text-danger hover:bg-danger/10'
+          : 'text-foreground hover:bg-muted'
       } ${className}`}
     >
       <div className="flex items-center gap-2.5 min-w-0">

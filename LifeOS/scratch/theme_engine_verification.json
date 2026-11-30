@@ -1,0 +1,142 @@
+{
+  "passed": [
+    "Dev server reachable at :5173",
+    "ThemeContext: exports ThemeProvider",
+    "ThemeContext: supports weather theme",
+    "ThemeContext: getLiveWeatherTelemetry imported",
+    "ThemeContext: sets data-weather attr",
+    "ThemeContext: sets data-time attr",
+    "ThemeContext: sets data-mode attr",
+    "ThemeContext: 45-min weather poll",
+    "ThemeContext: 60s circadian poll",
+    "ThemeContext: exports weatherData in context",
+    "ThemeSwitcher: Weather Auto item",
+    "ThemeSwitcher: CloudSun import",
+    "ThemeSwitcher: handles weather theme click",
+    "ThemeSwitcher: shows condition subtext",
+    "ThemeSwitcher: 4 theme options (light/dark/system/weather)",
+    "SettingsPage: Weather Auto option",
+    "SettingsPage: grid-cols-4 (all 4 options)",
+    "SettingsPage: CloudSun import",
+    "SettingsPage: no unused Bell import",
+    "ProfilePage: Weather Auto option",
+    "ProfilePage: setTheme called on click",
+    "ProfilePage: Sun/Moon/Laptop/CloudSun icons",
+    "ProfilePage: 4-col grid for themes",
+    "Badge: success semantic class",
+    "Badge: danger semantic class",
+    "Badge: warning semantic class",
+    "Badge: info semantic class",
+    "Alert: reads --bg-main CSS var",
+    "Alert: reads --text-primary CSS var",
+    "Alert: reads --color-success CSS var",
+    "Alert: reads --color-danger CSS var",
+    "Alert: no hardcoded dark bg #16221F",
+    "Alert: no hardcoded #FFFFFF",
+    "WeatherService: open-meteo endpoint",
+    "WeatherService: 45-min cache",
+    "WeatherService: WMO classification",
+    "WeatherService: exports getLiveWeatherTelemetry",
+    "WeatherService: winter condition",
+    "WeatherService: monsoon condition",
+    "WeatherService: sunny/cloudy conditions",
+    "WeatherService: timeOfDay resolution",
+    "WeatherService: night time-of-day",
+    "WeatherService: sunset time-of-day",
+    "index.css: --color-success defined",
+    "index.css: --color-danger defined",
+    "index.css: --color-warning defined",
+    "index.css: --color-info defined",
+    "index.css: --bg-main light theme",
+    "index.css: dark theme bg-main",
+    "index.css: data-weather winter override",
+    "index.css: data-weather monsoon override",
+    "index.css: data-weather sunny override",
+    "index.css: data-time night override",
+    "index.css: data-time sunset override",
+    "Dist directory exists",
+    "index chunk exists",
+    "ThemeContext: weather mode string present",
+    "ThemeContext: data-weather attribute set",
+    "ThemeContext: data-time attribute set",
+    "ThemeContext: data-mode attribute set",
+    "WeatherService: open-meteo API endpoint",
+    "WeatherService: 45-min cache key",
+    "Alert.js: uses --bg-main CSS var",
+    "Alert.js: uses --text-primary CSS var",
+    "Alert.js: no hardcoded #16221F",
+    "ThemeSwitcher: Weather Auto label",
+    "ThemeSwitcher: CloudSun import",
+    "Captured 7 responsive screenshots",
+    "package-lock.json NOT generated"
+  ],
+  "failed": [
+    {
+      "label": "SettingsPage: no unused Database import",
+      "detail": ""
+    },
+    {
+      "label": "index.css: data-time morning override",
+      "detail": ""
+    },
+    {
+      "label": "Badge: success class uses CSS var",
+      "detail": ""
+    },
+    {
+      "label": "Badge: danger class uses CSS var",
+      "detail": ""
+    },
+    {
+      "label": "Badge: warning class uses CSS var",
+      "detail": ""
+    },
+    {
+      "label": "Badge: info class uses CSS var",
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "light_320",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_light_320.png",
+      "bytes": 51050
+    },
+    {
+      "name": "light_375",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_light_375.png",
+      "bytes": 62572
+    },
+    {
+      "name": "light_768",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_light_768.png",
+      "bytes": 135386
+    },
+    {
+      "name": "light_1024",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_light_1024.png",
+      "bytes": 292514
+    },
+    {
+      "name": "light_1440",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_light_1440.png",
+      "bytes": 380306
+    },
+    {
+      "name": "settings_light",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_settings_light.png",
+      "bytes": 380306
+    },
+    {
+      "name": "profile_light",
+      "file": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\theme_profile_light.png",
+      "bytes": 380306
+    }
+  ],
+  "timestamp": "2026-11-30T05:37:27.803Z",
+  "summary": {
+    "total": 75,
+    "passed": 69,
+    "failed": 6
+  }
+}

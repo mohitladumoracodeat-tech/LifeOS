@@ -4,37 +4,407 @@
 
 @layer base {
   :root {
-    --bg-main: #F8FAFC;
-    --bg-surface: #FFFFFF;
-    --bg-surface-elevated: #F1F5F9;
-    --border-color: rgba(0, 0, 0, 0.08);
-    --border-hover: rgba(99, 102, 241, 0.35);
-    --border-focus: #6366F1;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #94A3B8;
-    --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 0 1px 1px rgba(0, 0, 0, 0.03);
-    --sidebar-bg: rgba(255, 255, 255, 0.88);
-    --navbar-bg: rgba(255, 255, 255, 0.85);
-    --accent-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A855F7 100%);
-    --accent-glow: rgba(99, 102, 241, 0.25);
+    /* Alterra Organic Natural Permanent Brand Palette */
+    --forest-green: #1B2A26;
+    --warm-ivory: #E8E2D9;
+    --sage-green: #6B7F6B;
+    --terracotta: #B76E4D;
+    --slate-blue: #3E4A5A;
+    --earth-brown: #A18B70;
+
+    /* Canonical Aliases for Full Compatibility */
+    --color-forest-green: #1B2A26;
+    --color-warm-ivory: #E8E2D9;
+    --color-sage-green: #6B7F6B;
+    --color-terracotta: #B76E4D;
+    --color-slate-blue: #3E4A5A;
+    --color-earth-brown: #A18B70;
+
+    /* Standard Alterra Semantic Colors */
+    --color-success: #66856A;
+    --color-warning: #C18B49;
+    --color-danger: #B85D55;
+    --color-info: #66899A;
+    --color-neutral: #8C9188;
+
+    /* Light Theme (Organic Natural Daylight) */
+    --bg-main: #F5F3ED; /* Organic Natural Canvas */
+    --bg-surface: #FFFDF8; /* Luminous Warm Surface */
+    --bg-surface-elevated: #ECE8DF; /* Warm Elevated Surface */
+    --border-color: rgba(27, 42, 38, 0.10); /* Deep Forest Green subtle border */
+    --border-hover: rgba(107, 127, 107, 0.55);
+    --border-focus: #6B7F6B; /* Sage Green focus */
+    --text-primary: #1B2A26; /* Deep Forest Green primary text */
+    --text-secondary: #3D4E49; /* Forest slate secondary text */
+    --text-muted: #60716B; /* Forest muted text */
+    --color-primary: #6B7F6B; /* Sage Green primary */
+    --color-accent: #B76E4D; /* Terracotta accent */
+    --card-shadow: 0 4px 20px -2px rgba(27, 42, 38, 0.08), 0 0 1px 1px rgba(27, 42, 38, 0.04);
+    --sidebar-bg: rgba(255, 253, 248, 0.94);
+    --navbar-bg: rgba(245, 243, 237, 0.90);
+    --accent-gradient: linear-gradient(135deg, #1B2A26 0%, #6B7F6B 55%, #B76E4D 100%);
+    --accent-glow: rgba(107, 127, 107, 0.35);
+
+    /* Centralized Organic Natural & Hybrid Glassmorphism Tokens (Light) */
+    --header-bg: rgba(245, 243, 237, 0.88);
+    --header-border: rgba(27, 42, 38, 0.08);
+    --nav-slider-bg: rgba(255, 253, 248, 0.85);
+    --nav-slider-border: rgba(27, 42, 38, 0.06);
+    --nav-pill-active-bg: #1B2A26;
+    --nav-pill-active-text: #E8E2D9;
+    --nav-pill-active-border: rgba(27, 42, 38, 0.20);
+    --nav-pill-inactive-text: rgba(27, 42, 38, 0.72);
+    --nav-pill-hover-bg: rgba(27, 42, 38, 0.06);
+    --glass-blur: 16px;
+    --glass-shadow: 0 8px 32px 0 rgba(27, 42, 38, 0.06), 0 1px 2px 0 rgba(27, 42, 38, 0.04);
+    --glass-inner-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.5);
   }
 
   .dark {
-    --bg-main: #08090E;
-    --bg-surface: #0F111B;
-    --bg-surface-elevated: #161926;
-    --border-color: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(139, 92, 246, 0.4);
-    --border-focus: #8B5CF6;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
-    --sidebar-bg: rgba(15, 17, 27, 0.85);
-    --navbar-bg: rgba(8, 9, 14, 0.85);
-    --accent-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #C084FC 100%);
-    --accent-glow: rgba(139, 92, 246, 0.35);
+    /* Dark Theme (Obsidian Matrix) */
+    --bg-main: #111B18; /* Deep Forest Obsidian Canvas */
+    --bg-surface: #1B2A26; /* Alterra Deep Forest Surface */
+    --bg-surface-elevated: #22332E; /* Elevated Dark Surface */
+    --border-color: rgba(232, 226, 217, 0.12); /* Warm Ivory subtle border */
+    --border-hover: rgba(130, 151, 131, 0.60);
+    --border-focus: #829783;
+    --text-primary: #E8E2D9; /* Alterra Warm Ivory primary text */
+    --text-secondary: #C8C0B2; /* Warm Ivory secondary */
+    --text-muted: #968F83; /* Warm Ivory muted */
+    --color-primary: #829783; /* Luminous Sage primary */
+    --color-accent: #C17A59; /* Soft Terracotta accent */
+    --card-shadow: 0 20px 40px -15px rgba(10, 18, 15, 0.8), 0 0 0 1px rgba(232, 226, 217, 0.10);
+    --sidebar-bg: rgba(27, 42, 38, 0.94);
+    --navbar-bg: rgba(17, 27, 24, 0.92);
+    --accent-gradient: linear-gradient(135deg, #6B7F6B 0%, #829783 50%, #C17A59 100%);
+    --accent-glow: rgba(130, 151, 131, 0.40);
+
+    /* Centralized Organic Natural & Hybrid Glassmorphism Tokens (Dark) */
+    --header-bg: rgba(17, 27, 24, 0.90);
+    --header-border: rgba(232, 226, 217, 0.10);
+    --nav-slider-bg: rgba(27, 42, 38, 0.88);
+    --nav-slider-border: rgba(232, 226, 217, 0.08);
+    --nav-pill-active-bg: #263832;
+    --nav-pill-active-text: #E8E2D9;
+    --nav-pill-active-border: rgba(130, 151, 131, 0.50);
+    --nav-pill-inactive-text: rgba(232, 226, 217, 0.70);
+    --nav-pill-hover-bg: rgba(232, 226, 217, 0.08);
+    --glass-blur: 16px;
+    --glass-shadow: 0 8px 32px 0 rgba(10, 18, 15, 0.50), 0 1px 2px 0 rgba(232, 226, 217, 0.05);
+    --glass-inner-glow: inset 0 1px 1px 0 rgba(232, 226, 217, 0.08);
+  }
+
+  /* =========================================================================
+     WEATHER AUTO OVERRIDES (WINTER, MONSOON, SUNNY, CLOUDY)
+  ========================================================================= */
+  /* Winter: Cool ice, fog, crisp silver mist */
+  [data-weather="winter"]:not(.dark) {
+    --bg-main: #EDF1F2;
+    --bg-surface: #F8FAFB;
+    --bg-surface-elevated: #E4EAEC;
+    --color-primary: #5A7678;
+    --color-accent: #9A7565;
+    --border-color: rgba(62, 74, 90, 0.12);
+    --header-bg: rgba(237, 241, 242, 0.90);
+  }
+  [data-weather="winter"].dark,
+  .dark [data-weather="winter"] {
+    --bg-main: #0E1618;
+    --bg-surface: #152225;
+    --bg-surface-elevated: #1D2E32;
+    --color-primary: #769395;
+    --color-accent: #B28370;
+    --border-color: rgba(200, 220, 225, 0.12);
+    --header-bg: rgba(14, 22, 24, 0.92);
+  }
+
+  /* Monsoon: Atmospheric rain, damp earth, slate mist */
+  [data-weather="monsoon"]:not(.dark) {
+    --bg-main: #E9ECEF;
+    --bg-surface: #F4F6F8;
+    --bg-surface-elevated: #DFE3E8;
+    --color-primary: #4C655A;
+    --color-accent: #A26B52;
+    --border-color: rgba(46, 58, 68, 0.14);
+    --header-bg: rgba(233, 236, 239, 0.90);
+  }
+  [data-weather="monsoon"].dark,
+  .dark [data-weather="monsoon"] {
+    --bg-main: #0F171A;
+    --bg-surface: #172227;
+    --bg-surface-elevated: #202F36;
+    --color-primary: #6E8880;
+    --color-accent: #B2765E;
+    --border-color: rgba(180, 205, 215, 0.12);
+    --header-bg: rgba(15, 23, 26, 0.92);
+  }
+
+  /* Sunny: Luminous warm daylight, golden solar radiance */
+  [data-weather="sunny"]:not(.dark) {
+    --bg-main: #F7F4EC;
+    --bg-surface: #FFFDF7;
+    --bg-surface-elevated: #EFE9DC;
+    --color-primary: #688267;
+    --color-accent: #BF724D;
+    --border-color: rgba(27, 42, 38, 0.09);
+    --header-bg: rgba(247, 244, 236, 0.90);
+  }
+  [data-weather="sunny"].dark,
+  .dark [data-weather="sunny"] {
+    --bg-main: #141B16;
+    --bg-surface: #1E2822;
+    --bg-surface-elevated: #27342C;
+    --color-primary: #859B84;
+    --color-accent: #C67E5B;
+    --border-color: rgba(235, 225, 210, 0.12);
+    --header-bg: rgba(20, 27, 22, 0.92);
+  }
+
+  /* Cloudy: Neutral soft stone, diffused overcast illumination */
+  [data-weather="cloudy"]:not(.dark) {
+    --bg-main: #F0EEE9;
+    --bg-surface: #F9F8F5;
+    --bg-surface-elevated: #E6E3DC;
+    --color-primary: #5F7767;
+    --color-accent: #B07052;
+  }
+  [data-weather="cloudy"].dark,
+  .dark [data-weather="cloudy"] {
+    --bg-main: #131A18;
+    --bg-surface: #1A2421;
+    --bg-surface-elevated: #23302C;
+    --color-primary: #7E9685;
+    --color-accent: #BF7857;
+  }
+
+  /* =========================================================================
+     SOLAR CIRCADIAN (TIME-OF-DAY) TINTS
+  ========================================================================= */
+  /* Morning: Crisp dawn, dew-washed clarity */
+  [data-time="morning"]:not(.dark) {
+    --color-primary: #637F68;
+    --header-bg: rgba(246, 244, 238, 0.92);
+  }
+  [data-time="morning"].dark,
+  .dark [data-time="morning"] {
+    --color-primary: #7C9482;
+  }
+
+  /* Afternoon: Peak ambient daylight focus */
+  [data-time="afternoon"]:not(.dark) {
+    --color-primary: #6B7F6B;
+    --color-accent: #B76E4D;
+  }
+  [data-time="afternoon"].dark,
+  .dark [data-time="afternoon"] {
+    --color-primary: #829783;
+    --color-accent: #C17A59;
+  }
+
+  /* Sunset / Golden Hour: Warm Terracotta & Earth Brown radiance */
+  [data-time="sunset"]:not(.dark) {
+    --color-accent: #C46E4A;
+    --accent-glow: rgba(196, 110, 74, 0.35);
+  }
+  [data-time="sunset"].dark,
+  .dark [data-time="sunset"] {
+    --color-accent: #D17C55;
+    --accent-glow: rgba(209, 124, 85, 0.45);
+  }
+
+  /* Night: Starlight Obsidian Deep Focus */
+  [data-time="night"]:not(.dark) {
+    --color-primary: #526B5C;
+    --color-accent: #A56447;
+  }
+  [data-time="night"].dark,
+  .dark [data-time="night"] {
+    --color-primary: #7A9184;
+    --color-accent: #B07458;
+  }
+
+  /* =========================================================================
+     COMPREHENSIVE 12 COMBINED WEATHER x TIME-OF-DAY SPECIFIC PALETTES
+     (Winter/Monsoon/Sunny x Morning/Afternoon/Sunset/Night)
+  ========================================================================= */
+  /* --- 1. WINTER MORNING (Crisp Frosty Dawn) --- */
+  [data-weather="winter"][data-time="morning"]:not(.dark) {
+    --bg-main: #EDF3F5;
+    --bg-surface: #FAFDFE;
+    --color-primary: #55777B;
+    --color-accent: #8E7064;
+  }
+  [data-weather="winter"][data-time="morning"].dark,
+  .dark [data-weather="winter"][data-time="morning"] {
+    --bg-main: #0C1518;
+    --bg-surface: #132125;
+    --color-primary: #6E9195;
+    --color-accent: #A87E6E;
+  }
+
+  /* --- 2. WINTER AFTERNOON (Clear Glacial Light) --- */
+  [data-weather="winter"][data-time="afternoon"]:not(.dark) {
+    --bg-main: #EBF0F2;
+    --bg-surface: #F7FBFC;
+    --color-primary: #5C7A7C;
+    --color-accent: #9A7767;
+  }
+  [data-weather="winter"][data-time="afternoon"].dark,
+  .dark [data-weather="winter"][data-time="afternoon"] {
+    --bg-main: #0E171A;
+    --bg-surface: #162428;
+    --color-primary: #78999C;
+    --color-accent: #B38674;
+  }
+
+  /* --- 3. WINTER SUNSET (Alpine Glow / Dusk Rose) --- */
+  [data-weather="winter"][data-time="sunset"]:not(.dark) {
+    --bg-main: #ECECEE;
+    --bg-surface: #FBF8F8;
+    --color-primary: #637077;
+    --color-accent: #B66B5A;
+  }
+  [data-weather="winter"][data-time="sunset"].dark,
+  .dark [data-weather="winter"][data-time="sunset"] {
+    --bg-main: #14141A;
+    --bg-surface: #1E1B24;
+    --color-primary: #828B96;
+    --color-accent: #C87867;
+  }
+
+  /* --- 4. WINTER NIGHT (Polar Obsidian Silence) --- */
+  [data-weather="winter"][data-time="night"]:not(.dark) {
+    --bg-main: #E2E6E8;
+    --bg-surface: #EFF3F5;
+    --color-primary: #455E61;
+    --color-accent: #826356;
+  }
+  [data-weather="winter"][data-time="night"].dark,
+  .dark [data-weather="winter"][data-time="night"] {
+    --bg-main: #080D0F;
+    --bg-surface: #0F171A;
+    --color-primary: #5B7A7D;
+    --color-accent: #9A6F60;
+  }
+
+  /* --- 5. MONSOON MORNING (Rain-swept Foliage Dawn) --- */
+  [data-weather="monsoon"][data-time="morning"]:not(.dark) {
+    --bg-main: #E5EBE8;
+    --bg-surface: #F2F7F4;
+    --color-primary: #466358;
+    --color-accent: #9E6B54;
+  }
+  [data-weather="monsoon"][data-time="morning"].dark,
+  .dark [data-weather="monsoon"][data-time="morning"] {
+    --bg-main: #0B1614;
+    --bg-surface: #12211D;
+    --color-primary: #688C7E;
+    --color-accent: #B47862;
+  }
+
+  /* --- 6. MONSOON AFTERNOON (Deep Overcast Rainfall) --- */
+  [data-weather="monsoon"][data-time="afternoon"]:not(.dark) {
+    --bg-main: #E7EAEB;
+    --bg-surface: #F3F5F6;
+    --color-primary: #496359;
+    --color-accent: #A26E56;
+  }
+  [data-weather="monsoon"][data-time="afternoon"].dark,
+  .dark [data-weather="monsoon"][data-time="afternoon"] {
+    --bg-main: #0E1618;
+    --bg-surface: #152124;
+    --color-primary: #6D8B81;
+    --color-accent: #B77B64;
+  }
+
+  /* --- 7. MONSOON SUNSET (Storm Twilight Glow) --- */
+  [data-weather="monsoon"][data-time="sunset"]:not(.dark) {
+    --bg-main: #EAE6E2;
+    --bg-surface: #F7F3EE;
+    --color-primary: #58615A;
+    --color-accent: #BD6D4D;
+  }
+  [data-weather="monsoon"][data-time="sunset"].dark,
+  .dark [data-weather="monsoon"][data-time="sunset"] {
+    --bg-main: #171415;
+    --bg-surface: #221D1E;
+    --color-primary: #7C867F;
+    --color-accent: #CC7A59;
+  }
+
+  /* --- 8. MONSOON NIGHT (Midnight Rain & Wet Asphalt) --- */
+  [data-weather="monsoon"][data-time="night"]:not(.dark) {
+    --bg-main: #DDE2E3;
+    --bg-surface: #EBF0F1;
+    --color-primary: #3B524A;
+    --color-accent: #8E5A44;
+  }
+  [data-weather="monsoon"][data-time="night"].dark,
+  .dark [data-weather="monsoon"][data-time="night"] {
+    --bg-main: #070E10;
+    --bg-surface: #0E1719;
+    --color-primary: #59776E;
+    --color-accent: #9E6753;
+  }
+
+  /* --- 9. SUNNY MORNING (Luminous Golden Hour Sunrise) --- */
+  [data-weather="sunny"][data-time="morning"]:not(.dark) {
+    --bg-main: #FAF6ED;
+    --bg-surface: #FFFDF8;
+    --color-primary: #6F8B6E;
+    --color-accent: #C2744E;
+  }
+  [data-weather="sunny"][data-time="morning"].dark,
+  .dark [data-weather="sunny"][data-time="morning"] {
+    --bg-main: #131A14;
+    --bg-surface: #1C271E;
+    --color-primary: #8CA48B;
+    --color-accent: #C98260;
+  }
+
+  /* --- 10. SUNNY AFTERNOON (Vibrant Natural Sunlight) --- */
+  [data-weather="sunny"][data-time="afternoon"]:not(.dark) {
+    --bg-main: #F7F4EB;
+    --bg-surface: #FFFDF6;
+    --color-primary: #6A8569;
+    --color-accent: #BF724D;
+  }
+  [data-weather="sunny"][data-time="afternoon"].dark,
+  .dark [data-weather="sunny"][data-time="afternoon"] {
+    --bg-main: #141C16;
+    --bg-surface: #1E2A22;
+    --color-primary: #879F86;
+    --color-accent: #C7805E;
+  }
+
+  /* --- 11. SUNNY SUNSET (Deep Amber Terracotta Horizon) --- */
+  [data-weather="sunny"][data-time="sunset"]:not(.dark) {
+    --bg-main: #F8F1E7;
+    --bg-surface: #FFF9F0;
+    --color-primary: #756D58;
+    --color-accent: #C9663E;
+  }
+  [data-weather="sunny"][data-time="sunset"].dark,
+  .dark [data-weather="sunny"][data-time="sunset"] {
+    --bg-main: #1C1410;
+    --bg-surface: #281D17;
+    --color-primary: #948B75;
+    --color-accent: #D4754E;
+  }
+
+  /* --- 12. SUNNY NIGHT (Clear Starlit Velvet Canopy) --- */
+  [data-weather="sunny"][data-time="night"]:not(.dark) {
+    --bg-main: #EFECE3;
+    --bg-surface: #FAF8F2;
+    --color-primary: #526B52;
+    --color-accent: #A85F3D;
+  }
+  [data-weather="sunny"][data-time="night"].dark,
+  .dark [data-weather="sunny"][data-time="night"] {
+    --bg-main: #0B110D;
+    --bg-surface: #121A15;
+    --color-primary: #708B70;
+    --color-accent: #B26C4D;
   }
 
   body {
@@ -54,10 +424,12 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
   }
 
   ::selection {
-    background: rgba(99, 102, 241, 0.25);
+    background: rgba(107, 127, 107, 0.35);
     color: inherit;
   }
 }
@@ -91,16 +463,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(107, 127, 107, 0.35);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(232, 226, 217, 0.22);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.6);
+  background: rgba(107, 127, 107, 0.65);
 }
 
 /* Glassmorphism & Gradient Utilities */
@@ -126,6 +498,41 @@
     border-bottom: 1px solid var(--border-color);
   }
 
+  .glass-header {
+    background: var(--header-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-nav-slider {
+    background: var(--nav-slider-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--nav-slider-border);
+  }
+
+  .glass-capsule {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-inner-glow);
+  }
+
+  .dark .glass-capsule {
+    background: rgba(20, 32, 29, 0.65);
+    border-color: rgba(232, 226, 217, 0.12);
+  }
+
+  .organic-pill-active {
+    background-color: var(--nav-pill-active-bg);
+    color: var(--nav-pill-active-text);
+    border: 1px solid var(--nav-pill-active-border);
+    box-shadow: 0 2px 8px -1px rgba(27, 42, 38, 0.25);
+  }
+
   .gradient-text {
     background: var(--accent-gradient);
     -webkit-background-clip: text;
@@ -134,6 +541,15 @@
 
   .neon-glow-primary {
     box-shadow: 0 0 20px -3px var(--accent-glow);
+  }
+
+  /* Hide scrollbar for Chrome, Safari, Opera and Firefox */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
@@ -160,16 +576,22 @@
 }
 
 .swal2-confirm.lifeos-swal-confirm {
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+  background: linear-gradient(135deg, #1B2A26 0%, #6B7F6B 100%) !important;
   border-radius: 0.75rem !important;
   font-weight: 600 !important;
-  box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.4) !important;
+  box-shadow: 0 4px 14px -2px rgba(107, 127, 107, 0.4) !important;
   padding: 0.625rem 1.25rem !important;
   font-size: 0.875rem !important;
+  color: #FFFFFF !important;
+}
+
+.dark .swal2-confirm.lifeos-swal-confirm {
+  background: linear-gradient(135deg, #6B7F6B 0%, #B76E4D 100%) !important;
+  color: #FFFFFF !important;
 }
 
 .swal2-cancel.lifeos-swal-cancel {
-  background: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(107, 127, 107, 0.20) !important;
   color: var(--text-primary) !important;
   border-radius: 0.75rem !important;
   font-weight: 500 !important;

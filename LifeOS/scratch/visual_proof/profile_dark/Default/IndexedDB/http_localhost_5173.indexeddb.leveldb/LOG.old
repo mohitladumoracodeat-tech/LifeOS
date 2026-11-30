@@ -1,0 +1,25 @@
+2026/11/30-11:51:39.168 4100 Reusing MANIFEST D:\MOHIT\life-os\LifeOS\scratch\visual_proof\profile_dark\Default\IndexedDB\http_localhost_5173.indexeddb.leveldb/MANIFEST-000001
+2026/11/30-11:51:39.169 4100 Recovering log #34
+2026/11/30-11:51:39.174 4100 Reusing old log D:\MOHIT\life-os\LifeOS\scratch\visual_proof\profile_dark\Default\IndexedDB\http_localhost_5173.indexeddb.leveldb/000034.log 
+2026/11/30-11:51:39.176 4100 Delete type=2 #33
+2026/11/30-11:51:39.984 4100 Level-0 table #39: started
+2026/11/30-11:51:40.014 4100 Level-0 table #39: 1585 bytes OK
+2026/11/30-11:51:40.018 4100 Delete type=0 #34
+2026/11/30-11:51:40.026 77c Manual compaction at level-0 from '\x00\x10\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at '\x00\x10\x00\x00\x05' @ 582 : 1
+2026/11/30-11:51:40.027 77c Compacting 1@0 + 1@1 files
+2026/11/30-11:51:40.031 77c Generated table #40@0: 72 keys, 2036 bytes
+2026/11/30-11:51:40.031 77c Compacted 1@0 + 1@1 files => 2036 bytes
+2026/11/30-11:51:40.035 77c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/30-11:51:40.035 77c Delete type=2 #39
+2026/11/30-11:51:40.047 77c Manual compaction at level-0 from '\x00\x10\x00\x00\x05' @ 582 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/30-11:51:40.599 1660 Level-0 table #42: started
+2026/11/30-11:51:40.618 1660 Level-0 table #42: 928 bytes OK
+2026/11/30-11:51:40.627 1660 Delete type=2 #36
+2026/11/30-11:51:40.627 1660 Delete type=0 #38
+2026/11/30-11:51:40.629 77c Manual compaction at level-0 from '\x00\x11\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x12\x00\x00\x00' @ 0 : 0; will stop at '\x00\x11\x00\x00\x05' @ 599 : 1
+2026/11/30-11:51:40.630 77c Compacting 1@0 + 1@1 files
+2026/11/30-11:51:40.634 77c Generated table #43@0: 80 keys, 2102 bytes
+2026/11/30-11:51:40.634 77c Compacted 1@0 + 1@1 files => 2102 bytes
+2026/11/30-11:51:40.642 77c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/30-11:51:40.643 77c Delete type=2 #42
+2026/11/30-11:51:40.644 77c Manual compaction at level-0 from '\x00\x11\x00\x00\x05' @ 599 : 1 .. '\x00\x12\x00\x00\x00' @ 0 : 0; will stop at (end)

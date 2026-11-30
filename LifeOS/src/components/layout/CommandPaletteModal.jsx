@@ -16,9 +16,15 @@ import {
 } from 'lucide-react'
 import Modal from '../ui/Modal'
 
-export default function CommandPaletteModal({ isOpen, onClose }) {
-  const [query, setQuery] = useState('')
+export default function CommandPaletteModal({ isOpen, onClose, initialQuery = '' }) {
+  const [query, setQuery] = useState(initialQuery)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (isOpen) {
+      setQuery(initialQuery)
+    }
+  }, [isOpen, initialQuery])
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -34,17 +40,26 @@ export default function CommandPaletteModal({ isOpen, onClose }) {
   }, [isOpen, onClose])
 
   const commands = [
-    { name: 'Dashboard Matrix', path: '/dashboard', category: 'Navigation', icon: Command },
-    { name: 'View Tasks Board', path: '/tasks/board', category: 'Tasks', icon: CheckSquare },
-    { name: 'Create New Task', path: '/tasks/create', category: 'Tasks', icon: CheckSquare },
-    { name: 'Daily Habits & Streaks', path: '/habits', category: 'Habits', icon: Flame },
+    { name: 'Dashboard Matrix', path: '/dashboard', category: 'Overview', icon: Command },
+    { name: 'Tasks & Queue', path: '/tasks', category: 'Productivity', icon: CheckSquare },
+    { name: 'Kanban Tasks Board', path: '/tasks/board', category: 'Productivity', icon: CheckSquare },
+    { name: 'Create New Task', path: '/tasks/create', category: 'Productivity', icon: CheckSquare },
+    { name: 'Daily Habits & Streaks', path: '/habits', category: 'Productivity', icon: Flame },
     { name: 'Routines & Protocols', path: '/routines', category: 'Productivity', icon: Repeat },
     { name: 'Calendar Schedule', path: '/calendar', category: 'Productivity', icon: Calendar },
-    { name: 'Goals & Milestones', path: '/goals', category: 'Productivity', icon: Target },
-    { name: 'Notes & Ideas', path: '/notes', category: 'Personal', icon: FileText },
-    { name: 'Finance Overview', path: '/finance', category: 'Lifestyle', icon: Wallet },
-    { name: 'Health Telemetry', path: '/health', category: 'Lifestyle', icon: Activity },
-    { name: 'Ask Neural AI Assistant', path: '/assistant', category: 'Intelligence', icon: Sparkles },
+    { name: 'Reminders & Alerts', path: '/reminders', category: 'Productivity', icon: Command },
+    { name: 'Goals & Strategic OKRs', path: '/goals', category: 'Productivity', icon: Target },
+    { name: 'Notes & Workspace', path: '/notes', category: 'Personal', icon: FileText },
+    { name: 'Daily Reflection Journal', path: '/journal', category: 'Personal', icon: FileText },
+    { name: 'Shopping & Inventory', path: '/shopping', category: 'Personal', icon: Command },
+    { name: 'Health Telemetry', path: '/health', category: 'Wellness', icon: Activity },
+    { name: 'Focus Matrix & Pomodoro', path: '/focus', category: 'Wellness', icon: Command },
+    { name: 'Finance Core & Ledgers', path: '/finance', category: 'Lifestyle', icon: Wallet },
+    { name: 'Neural AI Assistant', path: '/assistant', category: 'Intelligence', icon: Sparkles },
+    { name: 'Analytics & Insights', path: '/analytics', category: 'Intelligence', icon: Command },
+    { name: 'Rewards & Achievements', path: '/rewards', category: 'Intelligence', icon: Command },
+    { name: 'User Profile & Identity', path: '/profile', category: 'System', icon: Command },
+    { name: 'System Settings', path: '/settings', category: 'System', icon: Command },
   ]
 
   const filtered = commands.filter(

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckSquare, Flame, FileText, Repeat, Wallet } from 'lucide-react'
+import { CheckSquare, Flame, Repeat, FileText, Wallet, Calendar } from 'lucide-react'
 import Modal from '../ui/Modal'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
@@ -10,6 +10,7 @@ import { habitService } from '../../services/habitService'
 import { routineService } from '../../services/routineService'
 import { noteService } from '../../services/noteService'
 import { financeService } from '../../services/financeService'
+import { eventService } from '../../services/eventService'
 import { getLocalDateString } from '../../modules/tasks/taskUtils'
 
 export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) {
@@ -31,7 +32,8 @@ export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) 
     { id: 'task', label: 'Task', icon: CheckSquare },
     { id: 'habit', label: 'Habit', icon: Flame },
     { id: 'routine', label: 'Routine', icon: Repeat },
-    { id: 'note', label: 'Quick Note', icon: FileText },
+    { id: 'event', label: 'Event', icon: Calendar },
+    { id: 'note', label: 'Note', icon: FileText },
     { id: 'expense', label: 'Expense', icon: Wallet },
   ]
 
@@ -59,6 +61,14 @@ export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) 
         await routineService.createRoutine({
           name: title.trim(),
           category: category === 'High' ? 'Deep Work' : 'Execution',
+        })
+      } else if (activeTab === 'event') {
+        await eventService.createEvent({
+          title: title.trim(),
+          time: '11:00 AM',
+          date: 'Today',
+          duration: '45m',
+          type: category === 'High' ? 'Strategy' : 'Work',
         })
       } else if (activeTab === 'note') {
         await noteService.createNote({
@@ -99,7 +109,7 @@ export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) 
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Entity Selector Tabs */}
-        <div className="grid grid-cols-5 gap-1.5 p-1 bg-slate-100 dark:bg-dark-surface rounded-xl">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1 bg-ivory-100 dark:bg-dark-surface rounded-xl border border-forest-500/10 dark:border-white/5">
           {tabs.map((tab) => {
             const Icon = tab.icon
             const isActive = activeTab === tab.id
@@ -110,8 +120,8 @@ export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) 
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg text-[11px] font-semibold transition-all ${
                   isActive
-                    ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-400 shadow-sm border border-slate-200/60 dark:border-white/10'
-                    : 'text-slate-500 dark:text-dark-text-muted hover:text-slate-800 dark:hover:text-white'
+                    ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-400 shadow-sm border border-forest-500/15 dark:border-white/10'
+                    : 'text-forest-500/70 dark:text-dark-text-muted hover:text-forest-600 dark:hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 mb-1" />
@@ -123,7 +133,7 @@ export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) 
 
         <Input
           label={`${activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} Title`}
-          placeholder={`Enter ${activeTab} description or goal...`}
+          placeholder={`Enter ${activeTab} description or title...`}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required

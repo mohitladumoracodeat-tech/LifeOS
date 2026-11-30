@@ -1,0 +1,282 @@
+/**
+* LifeOS Centralized Weather & Solar Circadian Service
+* Integrates with Open-Meteo (open, keyless meteorological API)
+* Features 45-minute caching, WMO classification, solar sunrise/sunset resolution,
+* and zero-leak graceful fallbacks.
+*/
+const CACHE_KEY = "lifeos_weather_cache";
+const CACHE_TTL_MS = 45 * 60 * 1e3;
+// Approximate latitude/longitude coordinates mapped from common standard timezones
+// Used strictly as a fallback when browser geolocation is denied or unavailable
+const TIMEZONE_COORDINATES = {
+	"Asia/Kolkata": {
+		latitude: 22.57,
+		longitude: 88.36
+	},
+	"UTC": {
+		latitude: 51.5,
+		longitude: -.12
+	},
+	"America/New_York": {
+		latitude: 40.71,
+		longitude: -74
+	},
+	"America/Los_Angeles": {
+		latitude: 34.05,
+		longitude: -118.24
+	},
+	"Europe/London": {
+		latitude: 51.5,
+		longitude: -.12
+	},
+	"Europe/Berlin": {
+		latitude: 52.52,
+		longitude: 13.4
+	},
+	"Asia/Tokyo": {
+		latitude: 35.68,
+		longitude: 139.69
+	},
+	"Australia/Sydney": {
+		latitude: -33.86,
+		longitude: 151.2
+	}
+};
+/**
+* Classifies meteorological WMO code and temperature into supported weather families:
+* - 'winter': ice, snow, freezing drizzle, freezing fog, or sub-zero conditions
+* - 'monsoon': rain, showers, heavy drizzle, thunderstorms
+* - 'cloudy': fog, overcast, heavy clouds (distinct from monsoon)
+* - 'sunny': clear, mainly clear, partly cloudy
+*/
+export function classifyWeather(wmoCode, temperatureC = 20) {
+	const code = Number(wmoCode);
+	// Snow / Freezing conditions / Ice Pellets -> Winter family
+	if ([
+		71,
+		73,
+		75,
+		77,
+		85,
+		86,
+		56,
+		57,
+		66,
+		67
+	].includes(code) || code >= 70 && code <= 79) {
+		return "winter";
+	}
+	// Sub-zero temperature with fog or precipitation -> Winter
+	if (temperatureC <= 2 && [
+		45,
+		48,
+		51,
+		53,
+		55,
+		61,
+		63
+	].includes(code)) {
+		return "winter";
+	}
+	// Rain, Drizzle, Showers, Thunderstorms -> Monsoon family
+	// Explicitly excludes non-precipitating cloudy days
+	if ([
+		51,
+		53,
+		55,
+		61,
+		63,
+		65,
+		80,
+		81,
+		82,
+		95,
+		96,
+		99
+	].includes(code)) {
+		return "monsoon";
+	}
+	// Heavy overcast / dense fog without precipitation -> Cloudy family
+	if ([
+		2,
+		3,
+		45,
+		48
+	].includes(code)) {
+		return "cloudy";
+	}
+	// Clear / Mainly clear / Partly cloudy -> Sunny family
+	return "sunny";
+}
+/**
+* Resolves solar time-of-day:
+* - 'morning': sunrise to 11:59
+* - 'afternoon': 12:00 to 16:59
+* - 'sunset': 17:00 to sunset (or ~19:30)
+* - 'night': sunset to sunrise (or 20:00 to 05:59)
+*/
+export function resolveTimeOfDay(sunriseIso, sunsetIso) {
+	const now = new Date();
+	const currentMinutes = now.getHours() * 60 + now.getMinutes();
+	let sunriseMinutes = 6 * 60;
+	let sunsetMinutes = 18 * 60 + 30;
+	if (sunriseIso && sunsetIso) {
+		try {
+			const sunrise = new Date(sunriseIso);
+			const sunset = new Date(sunsetIso);
+			if (!isNaN(sunrise.getTime()) && !isNaN(sunset.getTime())) {
+				sunriseMinutes = sunrise.getHours() * 60 + sunrise.getMinutes();
+				sunsetMinutes = sunset.getHours() * 60 + sunset.getMinutes();
+			}
+		} catch {}
+	}
+	// Night: before sunrise or after sunset + 45m twilight
+	if (currentMinutes < sunriseMinutes || currentMinutes >= sunsetMinutes + 45) {
+		return "night";
+	}
+	// Sunset / Golden Hour: 60 minutes before sunset through twilight
+	if (currentMinutes >= sunsetMinutes - 60 && currentMinutes < sunsetMinutes + 45) {
+		return "sunset";
+	}
+	// Morning: sunrise until 11:59
+	if (currentMinutes < 12 * 60) {
+		return "morning";
+	}
+	// Afternoon: 12:00 until golden hour
+	return "afternoon";
+}
+/**
+* Reads cached weather from localStorage if within 45-minute TTL
+*/
+function getCachedWeather() {
+	try {
+		const raw = localStorage.getItem(CACHE_KEY);
+		if (!raw) return null;
+		const parsed = JSON.parse(raw);
+		const now = Date.now();
+		if (parsed.timestamp && now - parsed.timestamp < CACHE_TTL_MS) {
+			return parsed.data;
+		}
+	} catch {}
+	return null;
+}
+/**
+* Writes weather payload to localStorage with timestamp
+*/
+function setCachedWeather(data) {
+	try {
+		localStorage.setItem(CACHE_KEY, JSON.stringify({
+			timestamp: Date.now(),
+			data
+		}));
+	} catch {}
+}
+/**
+* Resolves current user coordinates safely:
+* 1. Attempts navigator.geolocation.getCurrentPosition (with short 4s timeout)
+* 2. If denied or timed out, falls back to user profile timezone
+* 3. If no timezone matches, falls back to UTC
+*/
+async function resolveCoordinates() {
+	// Check if browser geolocation is permitted and available
+	if (typeof navigator !== "undefined" && "geolocation" in navigator) {
+		try {
+			const position = await new Promise((resolve, reject) => {
+				navigator.geolocation.getCurrentPosition(resolve, reject, {
+					timeout: 4e3,
+					maximumAge: 10 * 60 * 1e3,
+					enableHighAccuracy: false
+				});
+			});
+			if (position?.coords) {
+				return {
+					latitude: Number(position.coords.latitude.toFixed(2)),
+					longitude: Number(position.coords.longitude.toFixed(2)),
+					source: "geolocation"
+				};
+			}
+		} catch {}
+	}
+	// Fallback 1: Resolve from stored user profile or system timezone
+	let userTimezone = "UTC";
+	try {
+		userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+	} catch {
+		userTimezone = "UTC";
+	}
+	const coords = TIMEZONE_COORDINATES[userTimezone] || TIMEZONE_COORDINATES["UTC"];
+	return {
+		...coords,
+		source: "timezone_fallback"
+	};
+}
+/**
+* Fetches live weather telemetry from Open-Meteo (keyless, zero credentials).
+* Returns { weatherCondition, timeOfDay, temperature, isLive, lastUpdated }
+*/
+export async function getLiveWeatherTelemetry() {
+	// 1. Check valid cache
+	const cached = getCachedWeather();
+	if (cached) {
+		// Re-evaluate timeOfDay with current clock even on cached weather
+		const timeOfDay = resolveTimeOfDay(cached.sunrise, cached.sunset);
+		return {
+			...cached,
+			timeOfDay,
+			isLive: true,
+			fromCache: true
+		};
+	}
+	try {
+		const coords = await resolveCoordinates();
+		const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.latitude}&longitude=${coords.longitude}&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&timezone=auto`;
+		const response = await fetch(url, {
+			method: "GET",
+			headers: { Accept: "application/json" }
+		});
+		if (!response.ok) {
+			throw new Error(`Open-Meteo returned status ${response.status}`);
+		}
+		const data = await response.json();
+		const current = data.current || {};
+		const daily = data.daily || {};
+		const sunrise = daily.sunrise?.[0] || null;
+		const sunset = daily.sunset?.[0] || null;
+		const temperature = current.temperature_2m ?? 21;
+		const weatherCode = current.weather_code ?? 0;
+		const weatherCondition = classifyWeather(weatherCode, temperature);
+		const timeOfDay = resolveTimeOfDay(sunrise, sunset);
+		const result = {
+			weatherCondition,
+			timeOfDay,
+			temperature,
+			weatherCode,
+			sunrise,
+			sunset,
+			isLive: true,
+			fromCache: false,
+			lastUpdated: new Date().toISOString()
+		};
+		setCachedWeather(result);
+		return result;
+	} catch (err) {
+		// Graceful offline fallback: Organic Natural solar clock
+		console.warn("[WeatherService] Live weather telemetry unavailable, using Organic Natural solar fallback:", err.message);
+		const timeOfDay = resolveTimeOfDay(null, null);
+		return {
+			weatherCondition: "sunny",
+			timeOfDay,
+			temperature: null,
+			isLive: false,
+			fromCache: false,
+			lastUpdated: new Date().toISOString()
+		};
+	}
+}
+export const weatherService = {
+	classifyWeather,
+	resolveTimeOfDay,
+	getLiveWeatherTelemetry
+};
+
+//# sourceMappingURL=data:application/json;base64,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U0FBUyxhQUFhLE9BQU8sVUFBVTtFQUU3RyxNQUFNLFdBQVcsTUFBTSxNQUFNLEtBQUs7R0FDaEMsUUFBUTtHQUNSLFNBQVMsRUFBRSxRQUFRLG1CQUFtQjtFQUN4QyxDQUFDO0VBRUQsSUFBSSxDQUFDLFNBQVMsSUFBSTtHQUNoQixNQUFNLElBQUksTUFBTSw4QkFBOEIsU0FBUyxRQUFRO0VBQ2pFO0VBRUEsTUFBTSxPQUFPLE1BQU0sU0FBUyxLQUFLO0VBQ2pDLE1BQU0sVUFBVSxLQUFLLFdBQVcsQ0FBQztFQUNqQyxNQUFNLFFBQVEsS0FBSyxTQUFTLENBQUM7RUFFN0IsTUFBTSxVQUFVLE1BQU0sVUFBVSxNQUFNO0VBQ3RDLE1BQU0sU0FBUyxNQUFNLFNBQVMsTUFBTTtFQUNwQyxNQUFNLGNBQWMsUUFBUSxrQkFBa0I7RUFDOUMsTUFBTSxjQUFjLFFBQVEsZ0JBQWdCO0VBRTVDLE1BQU0sbUJBQW1CLGdCQUFnQixhQUFhLFdBQVc7RUFDakUsTUFBTSxZQUFZLGlCQUFpQixTQUFTLE1BQU07RUFFbEQsTUFBTSxTQUFTO0dBQ2I7R0FDQTtHQUNBO0dBQ0E7R0FDQTtHQUNBO0dBQ0EsUUFBUTtHQUNSLFdBQVc7R0FDWCxhQUFhLElBQUksS0FBSyxDQUFDLENBQUMsWUFBWTtFQUN0QztFQUVBLGlCQUFpQixNQUFNO0VBQ3ZCLE9BQU87Q0FDVCxTQUFTLEtBQUs7O0VBRVosUUFBUSxLQUFLLDhGQUE4RixJQUFJLE9BQU87RUFDdEgsTUFBTSxZQUFZLGlCQUFpQixNQUFNLElBQUk7RUFDN0MsT0FBTztHQUNMLGtCQUFrQjtHQUNsQjtHQUNBLGFBQWE7R0FDYixRQUFRO0dBQ1IsV0FBVztHQUNYLGFBQWEsSUFBSSxLQUFLLENBQUMsQ0FBQyxZQUFZO0VBQ3RDO0NBQ0Y7QUFDRjtBQUVBLE9BQU8sTUFBTSxpQkFBaUI7Q0FDNUI7Q0FDQTtDQUNBO0FBQ0YiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsid2VhdGhlclNlcnZpY2UuanMiXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLyoqXG4gKiBMaWZlT1MgQ2VudHJhbGl6ZWQgV2VhdGhlciAmIFNvbGFyIENpcmNhZGlhbiBTZXJ2aWNlXG4gKiBJbnRlZ3JhdGVzIHdpdGggT3Blbi1NZXRlbyAob3Blbiwga2V5bGVzcyBtZXRlb3JvbG9naWNhbCBBUEkpXG4gKiBGZWF0dXJlcyA0NS1taW51dGUgY2FjaGluZywgV01PIGNsYXNzaWZpY2F0aW9uLCBzb2xhciBzdW5yaXNlL3N1bnNldCByZXNvbHV0aW9uLFxuICogYW5kIHplcm8tbGVhayBncmFjZWZ1bCBmYWxsYmFja3MuXG4gKi9cblxuY29uc3QgQ0FDSEVfS0VZID0gJ2xpZmVvc193ZWF0aGVyX2NhY2hlJ1xuY29uc3QgQ0FDSEVfVFRMX01TID0gNDUgKiA2MCAqIDEwMDAgLy8gNDUgbWludXRlc1xuXG4vLyBBcHByb3hpbWF0ZSBsYXRpdHVkZS9sb25naXR1ZGUgY29vcmRpbmF0ZXMgbWFwcGVkIGZyb20gY29tbW9uIHN0YW5kYXJkIHRpbWV6b25lc1xuLy8gVXNlZCBzdHJpY3RseSBhcyBhIGZhbGxiYWNrIHdoZW4gYnJvd3NlciBnZW9sb2NhdGlvbiBpcyBkZW5pZWQgb3IgdW5hdmFpbGFibGVcbmNvbnN0IFRJTUVaT05FX0NPT1JESU5BVEVTID0ge1xuICAnQXNpYS9Lb2xrYXRhJzogeyBsYXRpdHVkZTogMjIuNTcsIGxvbmdpdHVkZTogODguMzYgfSxcbiAgJ1VUQyc6IHsgbGF0aXR1ZGU6IDUxLjUwLCBsb25naXR1ZGU6IC0wLjEyIH0sXG4gICdBbWVyaWNhL05ld19Zb3JrJzogeyBsYXRpdHVkZTogNDAuNzEsIGxvbmdpdHVkZTogLTc0LjAwIH0sXG4gICdBbWVyaWNhL0xvc19BbmdlbGVzJzogeyBsYXRpdHVkZTogMzQuMDUsIGxvbmdpdHVkZTogLTExOC4yNCB9LFxuICAnRXVyb3BlL0xvbmRvbic6IHsgbGF0aXR1ZGU6IDUxLjUwLCBsb25naXR1ZGU6IC0wLjEyIH0sXG4gICdFdXJvcGUvQmVybGluJzogeyBsYXRpdHVkZTogNTIuNTIsIGxvbmdpdHVkZTogMTMuNDAgfSxcbiAgJ0FzaWEvVG9reW8nOiB7IGxhdGl0dWRlOiAzNS42OCwgbG9uZ2l0dWRlOiAxMzkuNjkgfSxcbiAgJ0F1c3RyYWxpYS9TeWRuZXknOiB7IGxhdGl0dWRlOiAtMzMuODYsIGxvbmdpdHVkZTogMTUxLjIwIH0sXG59XG5cbi8qKlxuICogQ2xhc3NpZmllcyBtZXRlb3JvbG9naWNhbCBXTU8gY29kZSBhbmQgdGVtcGVyYXR1cmUgaW50byBzdXBwb3J0ZWQgd2VhdGhlciBmYW1pbGllczpcbiAqIC0gJ3dpbnRlcic6IGljZSwgc25vdywgZnJlZXppbmcgZHJpenpsZSwgZnJlZXppbmcgZm9nLCBvciBzdWItemVybyBjb25kaXRpb25zXG4gKiAtICdtb25zb29uJzogcmFpbiwgc2hvd2VycywgaGVhdnkgZHJpenpsZSwgdGh1bmRlcnN0b3Jtc1xuICogLSAnY2xvdWR5JzogZm9nLCBvdmVyY2FzdCwgaGVhdnkgY2xvdWRzIChkaXN0aW5jdCBmcm9tIG1vbnNvb24pXG4gKiAtICdzdW5ueSc6IGNsZWFyLCBtYWlubHkgY2xlYXIsIHBhcnRseSBjbG91ZHlcbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIGNsYXNzaWZ5V2VhdGhlcih3bW9Db2RlLCB0ZW1wZXJhdHVyZUMgPSAyMCkge1xuICBjb25zdCBjb2RlID0gTnVtYmVyKHdtb0NvZGUpXG5cbiAgLy8gU25vdyAvIEZyZWV6aW5nIGNvbmRpdGlvbnMgLyBJY2UgUGVsbGV0cyAtPiBXaW50ZXIgZmFtaWx5XG4gIGlmIChbNzEsIDczLCA3NSwgNzcsIDg1LCA4NiwgNTYsIDU3LCA2NiwgNjddLmluY2x1ZGVzKGNvZGUpIHx8IChjb2RlID49IDcwICYmIGNvZGUgPD0gNzkpKSB7XG4gICAgcmV0dXJuICd3aW50ZXInXG4gIH1cbiAgLy8gU3ViLXplcm8gdGVtcGVyYXR1cmUgd2l0aCBmb2cgb3IgcHJlY2lwaXRhdGlvbiAtPiBXaW50ZXJcbiAgaWYgKHRlbXBlcmF0dXJlQyA8PSAyICYmIFs0NSwgNDgsIDUxLCA1MywgNTUsIDYxLCA2M10uaW5jbHVkZXMoY29kZSkpIHtcbiAgICByZXR1cm4gJ3dpbnRlcidcbiAgfVxuXG4gIC8vIFJhaW4sIERyaXp6bGUsIFNob3dlcnMsIFRodW5kZXJzdG9ybXMgLT4gTW9uc29vbiBmYW1pbHlcbiAgLy8gRXhwbGljaXRseSBleGNsdWRlcyBub24tcHJlY2lwaXRhdGluZyBjbG91ZHkgZGF5c1xuICBpZiAoWzUxLCA1MywgNTUsIDYxLCA2MywgNjUsIDgwLCA4MSwgODIsIDk1LCA5NiwgOTldLmluY2x1ZGVzKGNvZGUpKSB7XG4gICAgcmV0dXJuICdtb25zb29uJ1xuICB9XG5cbiAgLy8gSGVhdnkgb3ZlcmNhc3QgLyBkZW5zZSBmb2cgd2l0aG91dCBwcmVjaXBpdGF0aW9uIC0+IENsb3VkeSBmYW1pbHlcbiAgaWYgKFsyLCAzLCA0NSwgNDhdLmluY2x1ZGVzKGNvZGUpKSB7XG4gICAgcmV0dXJuICdjbG91ZHknXG4gIH1cblxuICAvLyBDbGVhciAvIE1haW5seSBjbGVhciAvIFBhcnRseSBjbG91ZHkgLT4gU3VubnkgZmFtaWx5XG4gIHJldHVybiAnc3VubnknXG59XG5cbi8qKlxuICogUmVzb2x2ZXMgc29sYXIgdGltZS1vZi1kYXk6XG4gKiAtICdtb3JuaW5nJzogc3VucmlzZSB0byAxMTo1OVxuICogLSAnYWZ0ZXJub29uJzogMTI6MDAgdG8gMTY6NTlcbiAqIC0gJ3N1bnNldCc6IDE3OjAwIHRvIHN1bnNldCAob3IgfjE5OjMwKVxuICogLSAnbmlnaHQnOiBzdW5zZXQgdG8gc3VucmlzZSAob3IgMjA6MDAgdG8gMDU6NTkpXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiByZXNvbHZlVGltZU9mRGF5KHN1bnJpc2VJc28sIHN1bnNldElzbykge1xuICBjb25zdCBub3cgPSBuZXcgRGF0ZSgpXG4gIGNvbnN0IGN1cnJlbnRNaW51dGVzID0gbm93LmdldEhvdXJzKCkgKiA2MCArIG5vdy5nZXRNaW51dGVzKClcblxuICBsZXQgc3VucmlzZU1pbnV0ZXMgPSA2ICogNjAgLy8gRGVmYXVsdCAwNjowMFxuICBsZXQgc3Vuc2V0TWludXRlcyA9IDE4ICogNjAgKyAzMCAvLyBEZWZhdWx0IDE4OjMwXG5cbiAgaWYgKHN1bnJpc2VJc28gJiYgc3Vuc2V0SXNvKSB7XG4gICAgdHJ5IHtcbiAgICAgIGNvbnN0IHN1bnJpc2UgPSBuZXcgRGF0ZShzdW5yaXNlSXNvKVxuICAgICAgY29uc3Qgc3Vuc2V0ID0gbmV3IERhdGUoc3Vuc2V0SXNvKVxuICAgICAgaWYgKCFpc05hTihzdW5yaXNlLmdldFRpbWUoKSkgJiYgIWlzTmFOKHN1bnNldC5nZXRUaW1lKCkpKSB7XG4gICAgICAgIHN1bnJpc2VNaW51dGVzID0gc3VucmlzZS5nZXRIb3VycygpICogNjAgKyBzdW5yaXNlLmdldE1pbnV0ZXMoKVxuICAgICAgICBzdW5zZXRNaW51dGVzID0gc3Vuc2V0LmdldEhvdXJzKCkgKiA2MCArIHN1bnNldC5nZXRNaW51dGVzKClcbiAgICAgIH1cbiAgICB9IGNhdGNoIHtcbiAgICAgIC8vIGZhbGxiYWNrIHRvIGFzdHJvbm9taWNhbCBkZWZhdWx0c1xuICAgIH1cbiAgfVxuXG4gIC8vIE5pZ2h0OiBiZWZvcmUgc3VucmlzZSBvciBhZnRlciBzdW5zZXQgKyA0NW0gdHdpbGlnaHRcbiAgaWYgKGN1cnJlbnRNaW51dGVzIDwgc3VucmlzZU1pbnV0ZXMgfHwgY3VycmVudE1pbnV0ZXMgPj0gc3Vuc2V0TWludXRlcyArIDQ1KSB7XG4gICAgcmV0dXJuICduaWdodCdcbiAgfVxuXG4gIC8vIFN1bnNldCAvIEdvbGRlbiBIb3VyOiA2MCBtaW51dGVzIGJlZm9yZSBzdW5zZXQgdGhyb3VnaCB0d2lsaWdodFxuICBpZiAoY3VycmVudE1pbnV0ZXMgPj0gc3Vuc2V0TWludXRlcyAtIDYwICYmIGN1cnJlbnRNaW51dGVzIDwgc3Vuc2V0TWludXRlcyArIDQ1KSB7XG4gICAgcmV0dXJuICdzdW5zZXQnXG4gIH1cblxuICAvLyBNb3JuaW5nOiBzdW5yaXNlIHVudGlsIDExOjU5XG4gIGlmIChjdXJyZW50TWludXRlcyA8IDEyICogNjApIHtcbiAgICByZXR1cm4gJ21vcm5pbmcnXG4gIH1cblxuICAvLyBBZnRlcm5vb246IDEyOjAwIHVudGlsIGdvbGRlbiBob3VyXG4gIHJldHVybiAnYWZ0ZXJub29uJ1xufVxuXG4vKipcbiAqIFJlYWRzIGNhY2hlZCB3ZWF0aGVyIGZyb20gbG9jYWxTdG9yYWdlIGlmIHdpdGhpbiA0NS1taW51dGUgVFRMXG4gKi9cbmZ1bmN0aW9uIGdldENhY2hlZFdlYXRoZXIoKSB7XG4gIHRyeSB7XG4gICAgY29uc3QgcmF3ID0gbG9jYWxTdG9yYWdlLmdldEl0ZW0oQ0FDSEVfS0VZKVxuICAgIGlmICghcmF3KSByZXR1cm4gbnVsbFxuICAgIGNvbnN0IHBhcnNlZCA9IEpTT04ucGFyc2UocmF3KVxuICAgIGNvbnN0IG5vdyA9IERhdGUubm93KClcbiAgICBpZiAocGFyc2VkLnRpbWVzdGFtcCAmJiBub3cgLSBwYXJzZWQudGltZXN0YW1wIDwgQ0FDSEVfVFRMX01TKSB7XG4gICAgICByZXR1cm4gcGFyc2VkLmRhdGFcbiAgICB9XG4gIH0gY2F0Y2gge1xuICAgIC8vIGlnbm9yZSBwYXJzZSBlcnJvcnNcbiAgfVxuICByZXR1cm4gbnVsbFxufVxuXG4vKipcbiAqIFdyaXRlcyB3ZWF0aGVyIHBheWxvYWQgdG8gbG9jYWxTdG9yYWdlIHdpdGggdGltZXN0YW1wXG4gKi9cbmZ1bmN0aW9uIHNldENhY2hlZFdlYXRoZXIoZGF0YSkge1xuICB0cnkge1xuICAgIGxvY2FsU3RvcmFnZS5zZXRJdGVtKFxuICAgICAgQ0FDSEVfS0VZLFxuICAgICAgSlNPTi5zdHJpbmdpZnkoe1xuICAgICAgICB0aW1lc3RhbXA6IERhdGUubm93KCksXG4gICAgICAgIGRhdGEsXG4gICAgICB9KVxuICAgIClcbiAgfSBjYXRjaCB7XG4gICAgLy8gaWdub3JlIHN0b3JhZ2UgcXVvdGEgZXJyb3JzXG4gIH1cbn1cblxuLyoqXG4gKiBSZXNvbHZlcyBjdXJyZW50IHVzZXIgY29vcmRpbmF0ZXMgc2FmZWx5OlxuICogMS4gQXR0ZW1wdHMgbmF2aWdhdG9yLmdlb2xvY2F0aW9uLmdldEN1cnJlbnRQb3NpdGlvbiAod2l0aCBzaG9ydCA0cyB0aW1lb3V0KVxuICogMi4gSWYgZGVuaWVkIG9yIHRpbWVkIG91dCwgZmFsbHMgYmFjayB0byB1c2VyIHByb2ZpbGUgdGltZXpvbmVcbiAqIDMuIElmIG5vIHRpbWV6b25lIG1hdGNoZXMsIGZhbGxzIGJhY2sgdG8gVVRDXG4gKi9cbmFzeW5jIGZ1bmN0aW9uIHJlc29sdmVDb29yZGluYXRlcygpIHtcbiAgLy8gQ2hlY2sgaWYgYnJvd3NlciBnZW9sb2NhdGlvbiBpcyBwZXJtaXR0ZWQgYW5kIGF2YWlsYWJsZVxuICBpZiAodHlwZW9mIG5hdmlnYXRvciAhPT0gJ3VuZGVmaW5lZCcgJiYgJ2dlb2xvY2F0aW9uJyBpbiBuYXZpZ2F0b3IpIHtcbiAgICB0cnkge1xuICAgICAgY29uc3QgcG9zaXRpb24gPSBhd2FpdCBuZXcgUHJvbWlzZSgocmVzb2x2ZSwgcmVqZWN0KSA9PiB7XG4gICAgICAgIG5hdmlnYXRvci5nZW9sb2NhdGlvbi5nZXRDdXJyZW50UG9zaXRpb24ocmVzb2x2ZSwgcmVqZWN0LCB7XG4gICAgICAgICAgdGltZW91dDogNDAwMCxcbiAgICAgICAgICBtYXhpbXVtQWdlOiAxMCAqIDYwICogMTAwMCxcbiAgICAgICAgICBlbmFibGVIaWdoQWNjdXJhY3k6IGZhbHNlLFxuICAgICAgICB9KVxuICAgICAgfSlcbiAgICAgIGlmIChwb3NpdGlvbj8uY29vcmRzKSB7XG4gICAgICAgIHJldHVybiB7XG4gICAgICAgICAgbGF0aXR1ZGU6IE51bWJlcihwb3NpdGlvbi5jb29yZHMubGF0aXR1ZGUudG9GaXhlZCgyKSksXG4gICAgICAgICAgbG9uZ2l0dWRlOiBOdW1iZXIocG9zaXRpb24uY29vcmRzLmxvbmdpdHVkZS50b0ZpeGVkKDIpKSxcbiAgICAgICAgICBzb3VyY2U6ICdnZW9sb2NhdGlvbicsXG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9IGNhdGNoIHtcbiAgICAgIC8vIEdlb2xvY2F0aW9uIGRlbmllZCwgcHJvbXB0IHRpbWVkIG91dCwgb3IgdW5zZWN1cmUgb3JpZ2luIC0+IHByb2NlZWQgdG8gZmFsbGJhY2tcbiAgICB9XG4gIH1cblxuICAvLyBGYWxsYmFjayAxOiBSZXNvbHZlIGZyb20gc3RvcmVkIHVzZXIgcHJvZmlsZSBvciBzeXN0ZW0gdGltZXpvbmVcbiAgbGV0IHVzZXJUaW1lem9uZSA9ICdVVEMnXG4gIHRyeSB7XG4gICAgdXNlclRpbWV6b25lID0gSW50bC5EYXRlVGltZUZvcm1hdCgpLnJlc29sdmVkT3B0aW9ucygpLnRpbWVab25lIHx8ICdVVEMnXG4gIH0gY2F0Y2gge1xuICAgIHVzZXJUaW1lem9uZSA9ICdVVEMnXG4gIH1cblxuICBjb25zdCBjb29yZHMgPSBUSU1FWk9ORV9DT09SRElOQVRFU1t1c2VyVGltZXpvbmVdIHx8IFRJTUVaT05FX0NPT1JESU5BVEVTWydVVEMnXVxuICByZXR1cm4ge1xuICAgIC4uLmNvb3JkcyxcbiAgICBzb3VyY2U6ICd0aW1lem9uZV9mYWxsYmFjaycsXG4gIH1cbn1cblxuLyoqXG4gKiBGZXRjaGVzIGxpdmUgd2VhdGhlciB0ZWxlbWV0cnkgZnJvbSBPcGVuLU1ldGVvIChrZXlsZXNzLCB6ZXJvIGNyZWRlbnRpYWxzKS5cbiAqIFJldHVybnMgeyB3ZWF0aGVyQ29uZGl0aW9uLCB0aW1lT2ZEYXksIHRlbXBlcmF0dXJlLCBpc0xpdmUsIGxhc3RVcGRhdGVkIH1cbiAqL1xuZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGdldExpdmVXZWF0aGVyVGVsZW1ldHJ5KCkge1xuICAvLyAxLiBDaGVjayB2YWxpZCBjYWNoZVxuICBjb25zdCBjYWNoZWQgPSBnZXRDYWNoZWRXZWF0aGVyKClcbiAgaWYgKGNhY2hlZCkge1xuICAgIC8vIFJlLWV2YWx1YXRlIHRpbWVPZkRheSB3aXRoIGN1cnJlbnQgY2xvY2sgZXZlbiBvbiBjYWNoZWQgd2VhdGhlclxuICAgIGNvbnN0IHRpbWVPZkRheSA9IHJlc29sdmVUaW1lT2ZEYXkoY2FjaGVkLnN1bnJpc2UsIGNhY2hlZC5zdW5zZXQpXG4gICAgcmV0dXJuIHtcbiAgICAgIC4uLmNhY2hlZCxcbiAgICAgIHRpbWVPZkRheSxcbiAgICAgIGlzTGl2ZTogdHJ1ZSxcbiAgICAgIGZyb21DYWNoZTogdHJ1ZSxcbiAgICB9XG4gIH1cblxuICB0cnkge1xuICAgIGNvbnN0IGNvb3JkcyA9IGF3YWl0IHJlc29sdmVDb29yZGluYXRlcygpXG4gICAgY29uc3QgdXJsID0gYGh0dHBzOi8vYXBpLm9wZW4tbWV0ZW8uY29tL3YxL2ZvcmVjYXN0P2xhdGl0dWRlPSR7Y29vcmRzLmxhdGl0dWRlfSZsb25naXR1ZGU9JHtjb29yZHMubG9uZ2l0dWRlfSZjdXJyZW50PXRlbXBlcmF0dXJlXzJtLHdlYXRoZXJfY29kZSxpc19kYXkmZGFpbHk9c3VucmlzZSxzdW5zZXQmdGltZXpvbmU9YXV0b2BcblxuICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2godXJsLCB7XG4gICAgICBtZXRob2Q6ICdHRVQnLFxuICAgICAgaGVhZGVyczogeyBBY2NlcHQ6ICdhcHBsaWNhdGlvbi9qc29uJyB9LFxuICAgIH0pXG5cbiAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICB0aHJvdyBuZXcgRXJyb3IoYE9wZW4tTWV0ZW8gcmV0dXJuZWQgc3RhdHVzICR7cmVzcG9uc2Uuc3RhdHVzfWApXG4gICAgfVxuXG4gICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmpzb24oKVxuICAgIGNvbnN0IGN1cnJlbnQgPSBkYXRhLmN1cnJlbnQgfHwge31cbiAgICBjb25zdCBkYWlseSA9IGRhdGEuZGFpbHkgfHwge31cblxuICAgIGNvbnN0IHN1bnJpc2UgPSBkYWlseS5zdW5yaXNlPy5bMF0gfHwgbnVsbFxuICAgIGNvbnN0IHN1bnNldCA9IGRhaWx5LnN1bnNldD8uWzBdIHx8IG51bGxcbiAgICBjb25zdCB0ZW1wZXJhdHVyZSA9IGN1cnJlbnQudGVtcGVyYXR1cmVfMm0gPz8gMjFcbiAgICBjb25zdCB3ZWF0aGVyQ29kZSA9IGN1cnJlbnQud2VhdGhlcl9jb2RlID8/IDBcblxuICAgIGNvbnN0IHdlYXRoZXJDb25kaXRpb24gPSBjbGFzc2lmeVdlYXRoZXIod2VhdGhlckNvZGUsIHRlbXBlcmF0dXJlKVxuICAgIGNvbnN0IHRpbWVPZkRheSA9IHJlc29sdmVUaW1lT2ZEYXkoc3VucmlzZSwgc3Vuc2V0KVxuXG4gICAgY29uc3QgcmVzdWx0ID0ge1xuICAgICAgd2VhdGhlckNvbmRpdGlvbixcbiAgICAgIHRpbWVPZkRheSxcbiAgICAgIHRlbXBlcmF0dXJlLFxuICAgICAgd2VhdGhlckNvZGUsXG4gICAgICBzdW5yaXNlLFxuICAgICAgc3Vuc2V0LFxuICAgICAgaXNMaXZlOiB0cnVlLFxuICAgICAgZnJvbUNhY2hlOiBmYWxzZSxcbiAgICAgIGxhc3RVcGRhdGVkOiBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCksXG4gICAgfVxuXG4gICAgc2V0Q2FjaGVkV2VhdGhlcihyZXN1bHQpXG4gICAgcmV0dXJuIHJlc3VsdFxuICB9IGNhdGNoIChlcnIpIHtcbiAgICAvLyBHcmFjZWZ1bCBvZmZsaW5lIGZhbGxiYWNrOiBPcmdhbmljIE5hdHVyYWwgc29sYXIgY2xvY2tcbiAgICBjb25zb2xlLndhcm4oJ1tXZWF0aGVyU2VydmljZV0gTGl2ZSB3ZWF0aGVyIHRlbGVtZXRyeSB1bmF2YWlsYWJsZSwgdXNpbmcgT3JnYW5pYyBOYXR1cmFsIHNvbGFyIGZhbGxiYWNrOicsIGVyci5tZXNzYWdlKVxuICAgIGNvbnN0IHRpbWVPZkRheSA9IHJlc29sdmVUaW1lT2ZEYXkobnVsbCwgbnVsbClcbiAgICByZXR1cm4ge1xuICAgICAgd2VhdGhlckNvbmRpdGlvbjogJ3N1bm55JywgLy8gTmF0dXJhbCBkYXlsaWdodCBkZWZhdWx0XG4gICAgICB0aW1lT2ZEYXksXG4gICAgICB0ZW1wZXJhdHVyZTogbnVsbCxcbiAgICAgIGlzTGl2ZTogZmFsc2UsXG4gICAgICBmcm9tQ2FjaGU6IGZhbHNlLFxuICAgICAgbGFzdFVwZGF0ZWQ6IG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKSxcbiAgICB9XG4gIH1cbn1cblxuZXhwb3J0IGNvbnN0IHdlYXRoZXJTZXJ2aWNlID0ge1xuICBjbGFzc2lmeVdlYXRoZXIsXG4gIHJlc29sdmVUaW1lT2ZEYXksXG4gIGdldExpdmVXZWF0aGVyVGVsZW1ldHJ5LFxufVxuIl19

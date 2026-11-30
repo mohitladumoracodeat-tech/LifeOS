@@ -1,13 +1,10 @@
-import { useState } from 'react'
 import {
   Settings as SettingsIcon,
   Moon,
   Sun,
   Laptop,
-  Database,
-  Bell,
+  CloudSun,
   Download,
-  Upload,
   ShieldCheck,
 } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme'
@@ -17,7 +14,6 @@ import { alertSuccess } from '../../utils/alert'
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true)
 
   const handleExportData = () => {
     const data = {
@@ -58,11 +54,12 @@ export default function SettingsPage() {
       <Card className="p-6 bg-card/70 backdrop-blur-sm border-border/60">
         <h3 className="text-base font-bold text-foreground mb-1">Visual Theme Mode</h3>
         <p className="text-xs text-muted-foreground mb-4">Select system appearance theme.</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { id: 'light', label: 'Light', icon: Sun },
             { id: 'dark', label: 'Dark', icon: Moon },
             { id: 'system', label: 'System', icon: Laptop },
+            { id: 'weather', label: 'Weather Auto', icon: CloudSun },
           ].map((t) => {
             const Icon = t.icon
             const isSelected = theme === t.id
@@ -77,7 +74,7 @@ export default function SettingsPage() {
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                <span className="text-xs">{t.label}</span>
+                <span className="text-xs text-center leading-tight">{t.label}</span>
               </button>
             )
           })}

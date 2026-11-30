@@ -33,28 +33,28 @@ export default function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-forest-900/60 dark:bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal Dialog */}
       <div
-        className={`relative w-full ${maxWidth} bg-white dark:bg-dark-card border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-floating dark:shadow-floating-dark z-10 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200 my-auto`}
+        className={`relative w-full ${maxWidth} bg-card text-foreground border border-border rounded-2xl shadow-floating z-10 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200 my-auto`}
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
         {(title || showClose) && (
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-dark-border/60">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-border/60">
             <div className="min-w-0 pr-4">
               {title && (
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-dark-text-primary tracking-tight truncate">
+                <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight truncate">
                   {title}
                 </h3>
               )}
               {subtitle && (
-                <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5 truncate">
+                <p className="text-xs text-muted-foreground mt-0.5 truncate">
                   {subtitle}
                 </p>
               )}
@@ -63,7 +63,7 @@ export default function Modal({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors shrink-0"
+                className="p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />

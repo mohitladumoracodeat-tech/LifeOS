@@ -72,14 +72,14 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="text-sm font-semibold text-slate-900 dark:text-dark-text-primary">
+          <h4 className="text-sm font-semibold text-forest-900 dark:text-ivory-100">
             Ordered Execution Steps ({steps.length})
           </h4>
-          <p className="text-xs text-slate-500 dark:text-dark-text-muted">
-            Configure step sequence, custom durations, and protocols.
+          <p className="text-xs text-forest-700/70 dark:text-ivory-300/70">
+            Configure step sequence, custom durations, and cues.
           </p>
         </div>
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 font-mono text-xs font-semibold">
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sage-500/10 text-sage-700 dark:text-sage-300 font-mono text-xs font-semibold border border-sage-500/20">
           <Clock className="w-3.5 h-3.5" />
           <span>Total: {totalCalculatedMinutes} mins</span>
         </div>
@@ -90,10 +90,10 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
         {steps.map((step, index) => (
           <div
             key={step.id || index}
-            className="p-3.5 rounded-xl bg-white dark:bg-dark-surface/90 border border-slate-200/80 dark:border-dark-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs hover:border-brand-500/30 transition-all"
+            className="p-3.5 rounded-xl bg-white dark:bg-[#1a2824] border border-stone-200/80 dark:border-forest-700/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs hover:border-sage-500/40 transition-all"
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-dark-card border border-slate-200 dark:border-dark-border flex items-center justify-center font-mono text-xs font-bold text-slate-600 dark:text-dark-text-secondary shrink-0">
+              <span className="w-7 h-7 rounded-lg bg-stone-100 dark:bg-forest-800/80 border border-stone-200 dark:border-forest-700/60 flex items-center justify-center font-mono text-xs font-bold text-forest-800 dark:text-ivory-200 shrink-0">
                 {index + 1}
               </span>
 
@@ -103,14 +103,14 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
                   value={step.title}
                   onChange={(e) => handleStepFieldChange(index, 'title', e.target.value)}
                   placeholder="Step title"
-                  className="w-full text-xs font-semibold text-slate-900 dark:text-dark-text-primary bg-transparent focus:outline-none focus:border-b focus:border-brand-500 pb-0.5"
+                  className="w-full text-xs font-semibold text-forest-900 dark:text-ivory-100 bg-transparent focus:outline-none focus:border-b focus:border-sage-500 pb-0.5"
                 />
                 <input
                   type="text"
                   value={step.description || ''}
                   onChange={(e) => handleStepFieldChange(index, 'description', e.target.value)}
                   placeholder="Brief instructions (optional)"
-                  className="w-full text-[11px] text-slate-500 dark:text-dark-text-muted bg-transparent focus:outline-none focus:border-b focus:border-brand-500/60 pb-0.5"
+                  className="w-full text-[11px] text-forest-700/70 dark:text-ivory-300/70 bg-transparent focus:outline-none focus:border-b focus:border-sage-500/60 pb-0.5"
                 />
               </div>
             </div>
@@ -123,19 +123,19 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
                   max="360"
                   value={step.durationMinutes}
                   onChange={(e) => handleStepFieldChange(index, 'durationMinutes', e.target.value)}
-                  className="w-14 px-2 py-1 text-center font-mono text-xs font-semibold rounded-lg bg-slate-50 dark:bg-dark-card border border-slate-200 dark:border-dark-border text-slate-900 dark:text-dark-text-primary"
+                  className="w-14 px-2 py-1 text-center font-mono text-xs font-semibold rounded-lg bg-stone-50 dark:bg-forest-800/80 border border-stone-200 dark:border-forest-700/60 text-forest-900 dark:text-ivory-100"
                   title="Duration in minutes"
                 />
-                <span className="text-[11px] text-slate-400 font-mono">min</span>
+                <span className="text-[11px] text-stone-400 font-mono">min</span>
               </div>
 
               {/* Reorder Buttons */}
-              <div className="flex items-center border border-slate-200 dark:border-dark-border rounded-lg overflow-hidden">
+              <div className="flex items-center border border-stone-200 dark:border-forest-700/60 rounded-lg overflow-hidden">
                 <button
                   type="button"
                   onClick={() => handleMoveUp(index)}
                   disabled={index === 0}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-hover disabled:opacity-30 disabled:pointer-events-none transition"
+                  className="p-1.5 text-stone-400 hover:text-forest-900 dark:hover:text-ivory-100 hover:bg-stone-100 dark:hover:bg-forest-800/60 disabled:opacity-30 disabled:pointer-events-none transition"
                   title="Move Up"
                   aria-label="Move Step Up"
                 >
@@ -145,7 +145,7 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
                   type="button"
                   onClick={() => handleMoveDown(index)}
                   disabled={index === steps.length - 1}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-hover disabled:opacity-30 disabled:pointer-events-none transition border-l border-slate-200 dark:border-dark-border"
+                  className="p-1.5 text-stone-400 hover:text-forest-900 dark:hover:text-ivory-100 hover:bg-stone-100 dark:hover:bg-forest-800/60 disabled:opacity-30 disabled:pointer-events-none transition border-l border-stone-200 dark:border-forest-700/60"
                   title="Move Down"
                   aria-label="Move Step Down"
                 >
@@ -157,7 +157,7 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
               <button
                 type="button"
                 onClick={() => handleRemoveStep(step.id)}
-                className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition"
+                className="p-1.5 text-stone-400 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition"
                 title="Remove Step"
                 aria-label="Remove Step"
               >
@@ -169,9 +169,9 @@ export default function RoutineStepsEditor({ steps = [], onChange }) {
       </div>
 
       {/* Add New Step Form */}
-      <div className="p-3.5 rounded-xl bg-slate-50/70 dark:bg-dark-surface/40 border border-dashed border-slate-300 dark:border-dark-border space-y-3">
-        <span className="text-xs font-semibold text-slate-700 dark:text-dark-text-secondary flex items-center gap-1.5">
-          <Plus className="w-3.5 h-3.5 text-brand-500" /> Append New Protocol Step
+      <div className="p-3.5 rounded-xl bg-stone-50/70 dark:bg-forest-800/40 border border-dashed border-stone-300 dark:border-forest-700/60 space-y-3">
+        <span className="text-xs font-semibold text-forest-800 dark:text-ivory-200 flex items-center gap-1.5">
+          <Plus className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" /> Append New Protocol Step
         </span>
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">

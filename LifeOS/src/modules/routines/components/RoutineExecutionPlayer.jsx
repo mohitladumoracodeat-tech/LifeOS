@@ -63,7 +63,6 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
         setTotalElapsedSeconds((prev) => prev + 1)
         setStepSecondsRemaining((prev) => {
           if (prev <= 1) {
-            // Step timer finished, stay at 0 until user advances
             return 0
           }
           return prev - 1
@@ -89,7 +88,6 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
       setCurrentStepIndex(nextIdx)
       loadStepTimer(nextIdx)
     } else {
-      // Finished all steps!
       finishExecution(updatedCompleted.length, 'Completed')
     }
   }
@@ -158,7 +156,7 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-white/10">
+      <div className="flex items-center justify-between pb-4 border-b border-stone-200/80 dark:border-forest-700/60">
         <div className="flex items-center gap-3">
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center border ${colorClasses.bg} ${colorClasses.text} ${colorClasses.border}`}
@@ -166,28 +164,28 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
             <IconComponent className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-dark-text-primary flex items-center gap-2">
+            <h2 className="text-lg font-bold text-forest-900 dark:text-ivory-100 flex items-center gap-2">
               <span>{routine.name}</span>
-              <span className="text-xs px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-500 border border-brand-500/20 font-mono">
-                Live Protocol
+              <span className="text-xs px-2 py-0.5 rounded-md bg-sage-500/10 text-sage-600 dark:text-sage-400 border border-sage-500/20 font-mono">
+                Live Player
               </span>
             </h2>
-            <p className="text-xs text-slate-500 dark:text-dark-text-muted">
+            <p className="text-xs text-forest-700/70 dark:text-ivory-200/70">
               {routine.category} • {routine.scheduledTime} • Step {currentStepIndex + 1} of {steps.length}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-dark-surface border border-slate-200 dark:border-dark-border text-xs font-mono">
-            <Clock className="w-3.5 h-3.5 text-brand-500" />
-            <span>Total Elapsed: {formatSecondsToTime(totalElapsedSeconds)}</span>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-forest-800/80 border border-stone-200 dark:border-forest-700/60 text-xs font-mono text-forest-900 dark:text-ivory-100">
+            <Clock className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
+            <span>Elapsed: {formatSecondsToTime(totalElapsedSeconds)}</span>
           </div>
 
           <button
             type="button"
             onClick={handleAbort}
-            className="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition"
+            className="p-2 rounded-xl text-stone-400 hover:text-rose-500 hover:bg-rose-500/10 transition"
             title="Abort execution"
             aria-label="Abort execution"
           >
@@ -201,25 +199,25 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Active Step Focus Card (2 cols) */}
           <div className="lg:col-span-2 space-y-6">
-            <Card className="p-6 sm:p-8 space-y-6 relative overflow-hidden" glow>
+            <Card className="p-6 sm:p-8 space-y-6 relative overflow-hidden bg-white dark:bg-[#1a2824] border-stone-200/80 dark:border-forest-700/60" glow>
               {/* Step indicator pill */}
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-300 font-semibold border border-brand-500/20">
+                <span className="px-3 py-1 rounded-full bg-sage-500/10 text-sage-700 dark:text-sage-300 font-semibold border border-sage-500/20">
                   STEP {currentStepIndex + 1} OF {steps.length}
                 </span>
 
-                <span className="text-slate-400">
+                <span className="text-stone-400 dark:text-ivory-300/60">
                   Allocated: {currentStep.durationMinutes || 10}m
                 </span>
               </div>
 
               {/* Title & Description */}
               <div className="space-y-2">
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-dark-text-primary tracking-tight">
+                <h3 className="text-2xl sm:text-3xl font-black text-forest-900 dark:text-ivory-100 tracking-tight">
                   {currentStep.title}
                 </h3>
                 {currentStep.description && (
-                  <p className="text-sm text-slate-600 dark:text-dark-text-secondary leading-relaxed">
+                  <p className="text-sm text-forest-700/80 dark:text-ivory-300/80 leading-relaxed">
                     {currentStep.description}
                   </p>
                 )}
@@ -227,25 +225,25 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
 
               {/* Central Large Countdown Display */}
               <div className="py-6 flex flex-col items-center justify-center">
-                <div className="text-6xl sm:text-7xl font-mono font-extrabold tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
+                <div className="text-6xl sm:text-7xl font-mono font-black tracking-tight text-forest-900 dark:text-ivory-100 drop-shadow-xs">
                   {formatSecondsToTime(stepSecondsRemaining)}
                 </div>
-                <p className="text-xs font-mono text-slate-400 dark:text-dark-text-muted mt-2">
-                  {stepSecondsRemaining === 0 ? 'Step window reached. Advance when ready.' : 'Time remaining for active step'}
+                <p className="text-xs font-mono text-stone-400 dark:text-ivory-300/60 mt-2">
+                  {stepSecondsRemaining === 0 ? 'Step duration reached. Advance when ready.' : 'Time remaining for active step'}
                 </p>
               </div>
 
               {/* Step Progress Bar */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                <div className="flex items-center justify-between text-xs font-mono text-stone-500 dark:text-ivory-300/60">
                   <span>Step Progress</span>
                   <span>{stepProgressPct}%</span>
                 </div>
-                <ProgressBar value={stepProgressPct} color="brand" size="sm" />
+                <ProgressBar value={stepProgressPct} color="sage" size="sm" />
               </div>
 
               {/* Interactive Player Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100 dark:border-forest-700/60">
                 <div className="flex items-center gap-2">
                   <Button
                     size="md"
@@ -282,34 +280,34 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
 
             {/* Next Step Preview Card */}
             {currentStepIndex < steps.length - 1 && (
-              <div className="p-4 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-dark-border flex items-center justify-between gap-4 shadow-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#1a2824] border border-stone-200/80 dark:border-forest-700/60 flex items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-dark-surface text-slate-500">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-stone-100 dark:bg-forest-800/80 text-stone-500 dark:text-ivory-300">
                     NEXT
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-dark-text-primary truncate">
+                    <p className="text-sm font-semibold text-forest-900 dark:text-ivory-100 truncate">
                       {steps[currentStepIndex + 1]?.title}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">
-                      {steps[currentStepIndex + 1]?.durationMinutes || 10} minutes duration
+                    <p className="text-xs text-stone-500 dark:text-ivory-300/60 truncate">
+                      {steps[currentStepIndex + 1]?.durationMinutes || 10} minutes allocated
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" />
+                <ChevronRight className="w-5 h-5 text-stone-400 shrink-0" />
               </div>
             )}
           </div>
 
           {/* Steps Sequence Progress Sidebar (1 col) */}
           <div className="space-y-4">
-            <Card className="p-5 space-y-4">
+            <Card className="p-5 space-y-4 bg-white dark:bg-[#1a2824] border-stone-200/80 dark:border-forest-700/60">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-900 dark:text-dark-text-primary">Protocol Roadmap</span>
-                <span className="font-mono text-brand-500">{totalRoutineProgressPct}%</span>
+                <span className="text-forest-900 dark:text-ivory-100">Protocol Roadmap</span>
+                <span className="font-mono text-sage-600 dark:text-sage-400">{totalRoutineProgressPct}%</span>
               </div>
 
-              <ProgressBar value={totalRoutineProgressPct} color="brand" size="xs" />
+              <ProgressBar value={totalRoutineProgressPct} color="sage" size="xs" />
 
               {/* Step Checklist */}
               <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
@@ -322,21 +320,21 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
                       key={st.id || idx}
                       className={`p-3 rounded-xl border text-xs transition-all flex items-start gap-3 ${
                         isCurrent
-                          ? 'border-brand-500 bg-brand-500/10 dark:bg-brand-500/15 shadow-xs'
+                          ? 'border-sage-500 bg-sage-500/10 dark:bg-sage-500/20 shadow-xs'
                           : isDone
-                          ? 'border-emerald-500/30 bg-emerald-500/5 text-slate-500 dark:text-dark-text-muted'
-                          : 'border-slate-200/80 dark:border-dark-border bg-slate-50/50 dark:bg-dark-surface/30 text-slate-600 dark:text-dark-text-secondary'
+                          ? 'border-sage-500/30 bg-sage-500/5 text-stone-500 dark:text-ivory-300/50'
+                          : 'border-stone-200/80 dark:border-forest-700/60 bg-stone-50/50 dark:bg-forest-900/40 text-forest-800 dark:text-ivory-200'
                       }`}
                     >
                       <div className="mt-0.5">
                         {isDone ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          <CheckCircle2 className="w-4 h-4 text-sage-600 dark:text-sage-400" />
                         ) : isCurrent ? (
-                          <div className="w-4 h-4 rounded-full border-2 border-brand-500 flex items-center justify-center">
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-ping" />
+                          <div className="w-4 h-4 rounded-full border-2 border-sage-500 flex items-center justify-center">
+                            <span className="w-1.5 h-1.5 rounded-full bg-sage-500 animate-ping" />
                           </div>
                         ) : (
-                          <span className="w-4 h-4 rounded-full border border-slate-300 dark:border-dark-border flex items-center justify-center font-mono text-[10px] text-slate-400">
+                          <span className="w-4 h-4 rounded-full border border-stone-300 dark:border-forest-700 flex items-center justify-center font-mono text-[10px] text-stone-400">
                             {idx + 1}
                           </span>
                         )}
@@ -346,15 +344,15 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
                         <p
                           className={`font-semibold truncate ${
                             isCurrent
-                              ? 'text-brand-600 dark:text-brand-300'
+                              ? 'text-sage-700 dark:text-sage-300'
                               : isDone
-                              ? 'line-through text-slate-400'
-                              : 'text-slate-900 dark:text-dark-text-primary'
+                              ? 'line-through text-stone-400 dark:text-ivory-300/40'
+                              : 'text-forest-900 dark:text-ivory-100'
                           }`}
                         >
                           {st.title}
                         </p>
-                        <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                        <p className="text-[10px] text-stone-400 font-mono mt-0.5">
                           {st.durationMinutes} mins
                         </p>
                       </div>
@@ -367,31 +365,31 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
         </div>
       ) : (
         /* Completion Celebration Screen */
-        <Card className="p-8 sm:p-12 text-center space-y-6 max-w-2xl mx-auto" glow>
-          <div className="w-20 h-20 rounded-3xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center justify-center mx-auto shadow-glow-sm">
+        <Card className="p-8 sm:p-12 text-center space-y-6 max-w-2xl mx-auto bg-white dark:bg-[#1a2824] border-stone-200/80 dark:border-forest-700/60" glow>
+          <div className="w-20 h-20 rounded-3xl bg-sage-500/10 text-sage-600 dark:text-sage-400 border border-sage-500/20 flex items-center justify-center mx-auto shadow-xs">
             <Sparkles className="w-10 h-10 animate-bounce" />
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-dark-text-primary tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-black text-forest-900 dark:text-ivory-100 tracking-tight">
               Protocol Sequence Completed!
             </h3>
-            <p className="text-sm text-slate-500 dark:text-dark-text-muted max-w-md mx-auto">
-              You executed <span className="font-semibold text-slate-800 dark:text-white">{completedStepIds.length} of {steps.length} steps</span> in <span className="font-mono font-semibold text-brand-500">{formatSecondsToTime(totalElapsedSeconds)}</span>.
+            <p className="text-sm text-forest-700/70 dark:text-ivory-200/70 max-w-md mx-auto">
+              You executed <span className="font-semibold text-forest-900 dark:text-ivory-100">{completedStepIds.length} of {steps.length} steps</span> in <span className="font-mono font-semibold text-sage-600 dark:text-sage-400">{formatSecondsToTime(totalElapsedSeconds)}</span>.
             </p>
           </div>
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 gap-4 max-w-md mx-auto py-2">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/80 border border-slate-200/80 dark:border-dark-border">
-              <span className="text-xs text-slate-400">Total Duration</span>
-              <p className="text-xl font-mono font-bold text-slate-900 dark:text-white mt-1">
+            <div className="p-4 rounded-xl bg-stone-50 dark:bg-forest-900/60 border border-stone-200/80 dark:border-forest-700/60">
+              <span className="text-xs text-stone-400">Total Duration</span>
+              <p className="text-xl font-mono font-bold text-forest-900 dark:text-ivory-100 mt-1">
                 {formatSecondsToTime(totalElapsedSeconds)}
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/80 border border-slate-200/80 dark:border-dark-border">
-              <span className="text-xs text-slate-400">Completion Yield</span>
-              <p className="text-xl font-mono font-bold text-emerald-500 mt-1">
+            <div className="p-4 rounded-xl bg-stone-50 dark:bg-forest-900/60 border border-stone-200/80 dark:border-forest-700/60">
+              <span className="text-xs text-stone-400">Completion Yield</span>
+              <p className="text-xl font-mono font-bold text-sage-600 dark:text-sage-400 mt-1">
                 {Math.round((completedStepIds.length / steps.length) * 100)}%
               </p>
             </div>
@@ -399,7 +397,7 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
 
           {/* Session Debrief Notes */}
           <div className="text-left space-y-2 max-w-md mx-auto">
-            <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary">
+            <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-200">
               Session Debrief / Cognitive State (Optional)
             </label>
             <textarea
@@ -407,11 +405,11 @@ export default function RoutineExecutionPlayer({ routine, onFinished }) {
               onChange={(e) => setExecutionNotes(e.target.value)}
               placeholder="Record biometric feedback, focus intensity, or environmental calibration notes..."
               rows={3}
-              className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-white dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-900 dark:text-dark-text-primary focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-stone-50 dark:bg-forest-900/50 border border-stone-200/80 dark:border-forest-700/60 text-forest-900 dark:text-ivory-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500/40"
             />
           </div>
 
-          <div className="flex items-center justify-center gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+          <div className="flex items-center justify-center gap-3 pt-4 border-t border-stone-100 dark:border-forest-700/60">
             <Button
               variant="primary"
               size="lg"

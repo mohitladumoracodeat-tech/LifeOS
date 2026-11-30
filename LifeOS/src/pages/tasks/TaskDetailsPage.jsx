@@ -17,6 +17,7 @@ import {
   Shield,
   Activity,
   History,
+  FileText,
 } from 'lucide-react'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
@@ -239,7 +240,7 @@ export default function TaskDetailsPage() {
       </div>
 
       {/* Main Task Header Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-brand-950/40 via-dark-card to-dark-surface border border-brand-500/20 shadow-glow-sm relative overflow-hidden">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-dark-border shadow-subtle relative overflow-hidden">
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-md border ${categoryClasses}`}>
@@ -253,7 +254,7 @@ export default function TaskDetailsPage() {
             </Badge>
             {isOverdue && (
               <Badge size="sm" variant="danger" dot>
-                Overdue Protocol
+                Overdue
               </Badge>
             )}
             {task.isArchived && (
@@ -276,23 +277,23 @@ export default function TaskDetailsPage() {
           {/* Quick Dates Ribbon */}
           <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-slate-400">
             <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-brand-400" />
+              <Calendar className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
               <span>Due: <strong className={isOverdue ? 'text-rose-500' : 'text-slate-800 dark:text-dark-text-primary'}>{task.dueDate}</strong></span>
             </div>
             {task.startTime && (
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
                 <span>Window: {task.startTime} – {task.endTime || 'End of Day'}</span>
               </div>
             )}
             {task.recurrence && task.recurrence !== 'None' && (
-              <div className="flex items-center gap-1.5 text-electric-purple">
+              <div className="flex items-center gap-1.5 text-terracotta-600 dark:text-terracotta-400">
                 <Repeat className="w-3.5 h-3.5" />
                 <span>Repeats {task.recurrence}</span>
               </div>
             )}
             {task.reminder && task.reminder !== 'None' && (
-              <div className="flex items-center gap-1.5 text-amber-400">
+              <div className="flex items-center gap-1.5 text-terracotta-600 dark:text-terracotta-400">
                 <Bell className="w-3.5 h-3.5" />
                 <span>Reminder: {task.reminder}</span>
               </div>

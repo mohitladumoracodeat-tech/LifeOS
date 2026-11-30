@@ -1,0 +1,290 @@
+{
+  "passed": [
+    {
+      "name": "WMO 71 (Slight snow) classifies as winter",
+      "detail": ""
+    },
+    {
+      "name": "WMO 75 (Heavy snow) classifies as winter",
+      "detail": ""
+    },
+    {
+      "name": "WMO 85 (Snow showers) classifies as winter",
+      "detail": ""
+    },
+    {
+      "name": "WMO 67 (Freezing rain) classifies as winter",
+      "detail": ""
+    },
+    {
+      "name": "WMO 45 (Fog) <= 2°C classifies as winter",
+      "detail": ""
+    },
+    {
+      "name": "WMO 61 (Rain) <= 2°C with freezing threshold classifies as winter",
+      "detail": ""
+    },
+    {
+      "name": "WMO 61 (Rain) at warm temp classifies as monsoon",
+      "detail": ""
+    },
+    {
+      "name": "WMO 65 (Heavy rain) classifies as monsoon",
+      "detail": ""
+    },
+    {
+      "name": "WMO 80 (Rain showers) classifies as monsoon",
+      "detail": ""
+    },
+    {
+      "name": "WMO 95 (Thunderstorm) classifies as monsoon",
+      "detail": ""
+    },
+    {
+      "name": "WMO 53 (Moderate drizzle) classifies as monsoon",
+      "detail": ""
+    },
+    {
+      "name": "WMO 3 (Overcast) classifies as cloudy",
+      "detail": ""
+    },
+    {
+      "name": "WMO 2 (Partly cloudy/cloudy) classifies as cloudy",
+      "detail": ""
+    },
+    {
+      "name": "WMO 45 (Fog) at normal temp classifies as cloudy",
+      "detail": ""
+    },
+    {
+      "name": "WMO 0 (Clear sky) classifies as sunny",
+      "detail": ""
+    },
+    {
+      "name": "WMO 1 (Mainly clear) classifies as sunny",
+      "detail": ""
+    },
+    {
+      "name": "resolveTimeOfDay returns valid solar segment",
+      "detail": "night"
+    },
+    {
+      "name": "resolveTimeOfDay fallback handles null timestamps safely",
+      "detail": "morning"
+    },
+    {
+      "name": "getLiveWeatherTelemetry returns valid telemetry object",
+      "detail": ""
+    },
+    {
+      "name": "Weather condition is one of 4 canonical families",
+      "detail": "cloudy"
+    },
+    {
+      "name": "Time of day is one of 4 canonical segments",
+      "detail": "morning"
+    },
+    {
+      "name": "Subsequent call within 45 min correctly uses cache or offline fallback",
+      "detail": ""
+    },
+    {
+      "name": "Corrupted cache safely caught and recovered without throw",
+      "detail": ""
+    },
+    {
+      "name": "Expired cache triggers fresh resolution",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines brand Forest Green #1B2A26",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines brand Warm Ivory #E8E2D9",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines brand Sage Green #6B7F6B",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines brand Terracotta #B76E4D",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines brand Slate Blue #3E4A5A",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines brand Earth Brown #A18B70",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines semantic Success #66856A",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines semantic Warning #C18B49",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines semantic Danger #B85D55",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines semantic Information #66899A",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines semantic Neutral #8C9188",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for winter morning (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for winter afternoon (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for winter sunset (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for winter night (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for monsoon morning (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for monsoon afternoon (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for monsoon sunset (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for monsoon night (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for sunny morning (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for sunny afternoon (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for sunny sunset (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "CSS defines complete palette for sunny night (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "name": "Badge uses semantic success token",
+      "detail": ""
+    },
+    {
+      "name": "Badge uses semantic warning token",
+      "detail": ""
+    },
+    {
+      "name": "Badge uses semantic danger token",
+      "detail": ""
+    },
+    {
+      "name": "Badge uses semantic info token",
+      "detail": ""
+    },
+    {
+      "name": "alert.js reads --bg-main CSS property",
+      "detail": ""
+    },
+    {
+      "name": "alert.js reads --text-primary CSS property",
+      "detail": ""
+    },
+    {
+      "name": "alert.js reads --color-success CSS property",
+      "detail": ""
+    },
+    {
+      "name": "alert.js has eliminated hardcoded legacy #16221F",
+      "detail": ""
+    },
+    {
+      "name": "ThemeSwitcher supports Weather Auto option",
+      "detail": ""
+    },
+    {
+      "name": "ThemeSwitcher imports CloudSun icon",
+      "detail": ""
+    },
+    {
+      "name": "ThemeSwitcher displays active weather condition and time",
+      "detail": ""
+    },
+    {
+      "name": "SettingsPage provides Weather Auto option",
+      "detail": ""
+    },
+    {
+      "name": "SettingsPage uses responsive 4-column layout for themes",
+      "detail": ""
+    },
+    {
+      "name": "ProfilePage provides Weather Auto option",
+      "detail": ""
+    },
+    {
+      "name": "ProfilePage synchronizes theme immediately on selection",
+      "detail": ""
+    },
+    {
+      "name": "Captured responsive screenshots across all 5 standard viewports (320, 375, 768, 1024, 1440px)",
+      "detail": "5/5 viewports captured"
+    }
+  ],
+  "failed": [],
+  "screenshots": [
+    {
+      "name": "theme_audit_320_mobile_xs.png",
+      "size": 50574,
+      "viewport": "320x568"
+    },
+    {
+      "name": "theme_audit_375_mobile_std.png",
+      "size": 62136,
+      "viewport": "375x667"
+    },
+    {
+      "name": "theme_audit_768_tablet.png",
+      "size": 135067,
+      "viewport": "768x1024"
+    },
+    {
+      "name": "theme_audit_1024_desktop_sm.png",
+      "size": 17182,
+      "viewport": "1024x768"
+    },
+    {
+      "name": "theme_audit_1440_desktop_lg.png",
+      "size": 379967,
+      "viewport": "1440x900"
+    }
+  ],
+  "summary": {
+    "total": 63,
+    "passed": 63,
+    "failed": 0,
+    "timestamp": "2026-11-30T06:17:02.399Z"
+  }
+}

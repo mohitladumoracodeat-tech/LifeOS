@@ -143,7 +143,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             path: '/dashboard',
             icon: LayoutDashboard,
             badge: 'Live',
-            badgeVariant: 'emerald',
+            badgeVariant: 'sage',
           },
         ],
       },
@@ -171,7 +171,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             path: '/habits',
             icon: Flame,
             badge: '94%',
-            badgeVariant: 'amber',
+            badgeVariant: 'terracotta',
           },
           {
             name: 'Calendar',
@@ -220,7 +220,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             path: '/health',
             icon: Activity,
             badge: 'Optimal',
-            badgeVariant: 'emerald',
+            badgeVariant: 'sage',
             subItems: [
               { name: 'Telemetry Overview', path: '/health' },
               { name: 'Hydration Intake', path: '/health/water' },
@@ -262,7 +262,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             path: '/assistant',
             icon: Sparkles,
             badge: 'AI',
-            badgeVariant: 'purple',
+            badgeVariant: 'terracotta',
             glow: true,
           },
           {
@@ -275,7 +275,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             path: '/rewards',
             icon: Award,
             badge: 'XP',
-            badgeVariant: 'indigo',
+            badgeVariant: 'slate',
           },
         ],
       },
@@ -318,12 +318,15 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
   const renderBadge = (badge, variant) => {
     if (!badge) return null
     const colorClasses = {
-      emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-      amber: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-      purple: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
-      indigo: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
+      sage: 'bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-500/25',
+      emerald: 'bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-500/25',
+      terracotta: 'bg-terracotta-500/15 text-terracotta-700 dark:text-terracotta-300 border-terracotta-500/25',
+      amber: 'bg-terracotta-500/15 text-terracotta-700 dark:text-terracotta-300 border-terracotta-500/25',
+      slate: 'bg-slate-blue-500/15 text-slate-blue-700 dark:text-slate-blue-300 border-slate-blue-500/25',
+      indigo: 'bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-500/25',
+      purple: 'bg-terracotta-500/15 text-terracotta-700 dark:text-terracotta-300 border-terracotta-500/25',
     }
-    const applied = colorClasses[variant] || 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-transparent'
+    const applied = colorClasses[variant] || 'bg-ivory-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-ivory-200 border-transparent'
 
     return (
       <span
@@ -335,31 +338,31 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
   }
 
   const sidebarContent = (
-    <div className="flex flex-col h-full select-none text-slate-700 dark:text-slate-200">
+    <div className="flex flex-col h-full select-none text-forest-500 dark:text-ivory-200">
       {/* 1. Header & Brand Section */}
-      <div className="flex items-center justify-between px-3.5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
+      <div className="flex items-center justify-between px-3.5 py-3.5 border-b border-forest-500/10 dark:border-white/[0.08] shrink-0">
         <NavLink
           to="/dashboard"
-          className="flex items-center gap-3 group min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl p-1"
+          className="flex items-center gap-3 group min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-xl p-1"
           title="LifeOS Dashboard"
         >
-          {/* Logo Icon Mark */}
-          <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/20 group-hover:shadow-indigo-500/40 transition-all duration-300 shrink-0">
+          {/* Logo Icon Mark (Alterra Deep Forest to Sage to Terracotta Gradient) */}
+          <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-forest-500 via-brand-500 to-terracotta-500 text-white shadow-md shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-all duration-300 shrink-0">
             <Zap className="w-4 h-4 text-white fill-white/20 transition-transform duration-300 group-hover:scale-110" />
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-[#0F111B] rounded-full" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-brand-500 border-2 border-white dark:border-[#16221F] rounded-full" />
           </div>
 
           {!isCollapsed && (
             <div className="min-w-0 transition-opacity duration-200">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold tracking-wide text-sm font-mono text-slate-900 dark:text-white">
+                <span className="font-extrabold tracking-wide text-sm font-mono text-forest-500 dark:text-ivory-200">
                   LifeOS
                 </span>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/25">
                   PRO
                 </span>
               </div>
-              <p className="text-[10.5px] font-medium text-slate-400 dark:text-slate-500 truncate">
+              <p className="text-[10.5px] font-medium text-slate-500 dark:text-ivory-400 truncate">
                 Personal Life System
               </p>
             </div>
@@ -370,7 +373,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
         <button
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+          className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.06] transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50"
           title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           aria-label={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         >
@@ -385,7 +388,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
         <button
           type="button"
           onClick={() => setIsMobileOpen?.(false)}
-          className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors"
+          className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.06] transition-colors"
           aria-label="Close navigation drawer"
         >
           <X className="w-4 h-4" />
@@ -398,7 +401,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
           <div key={group.id} className="space-y-1">
             {/* Group Label */}
             {!isCollapsed ? (
-              <h4 className="px-3 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase font-mono">
+              <h4 className="px-3 text-[10px] font-bold tracking-wider text-slate-500 dark:text-ivory-400 uppercase font-mono">
                 {group.label}
               </h4>
             ) : (
@@ -418,11 +421,11 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                   <button
                     type="button"
                     onClick={item.action}
-                    className={`w-full group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.05] transition-all duration-150 ${
+                    className={`w-full group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-ivory-300 hover:text-forest-500 dark:hover:text-white hover:bg-ivory-100/80 dark:hover:bg-white/[0.05] transition-all duration-150 ${
                       isCollapsed ? 'justify-center px-0' : ''
                     }`}
                   >
-                    <Icon className="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors shrink-0" />
+                    <Icon className="w-4 h-4 text-slate-400 dark:text-ivory-400 group-hover:text-forest-500 dark:group-hover:text-ivory-200 transition-colors shrink-0" />
                     {!isCollapsed && <span className="truncate">{item.name}</span>}
                   </button>
                 )
@@ -443,28 +446,28 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                       to={item.path}
                       className={`w-full group relative flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 ${
                         isActive
-                          ? 'bg-indigo-50/80 dark:bg-indigo-500/[0.12] text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200/60 dark:border-indigo-500/20'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.05] border border-transparent'
+                          ? 'bg-brand-50/90 dark:bg-brand-500/[0.14] text-brand-900 dark:text-brand-300 font-bold border border-brand-200/80 dark:border-brand-500/25'
+                          : 'text-slate-700 dark:text-ivory-300 hover:text-forest-500 dark:hover:text-white hover:bg-ivory-100/80 dark:hover:bg-white/[0.05] border border-transparent'
                       } ${isCollapsed ? 'justify-center px-0' : ''}`}
                     >
                       {/* Active indicator bar */}
                       {isActive && (
-                        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-indigo-500 to-purple-600" />
+                        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-brand-600 to-terracotta-500" />
                       )}
 
                       {/* Icon */}
                       <div
                         className={`relative flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${
                           isActive
-                            ? 'text-indigo-600 dark:text-indigo-400'
+                            ? 'text-brand-700 dark:text-brand-400'
                             : item.glow
-                            ? 'text-purple-500 dark:text-purple-400'
-                            : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300'
+                            ? 'text-terracotta-500 dark:text-terracotta-400'
+                            : 'text-slate-400 dark:text-ivory-400 group-hover:text-forest-500 dark:group-hover:text-ivory-200'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
                         {item.glow && (
-                          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-purple-500 animate-ping opacity-75" />
+                          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-terracotta-500 animate-ping opacity-75" />
                         )}
                       </div>
 
@@ -482,13 +485,13 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                       <button
                         type="button"
                         onClick={(e) => toggleSubmenu(item.path, e)}
-                        className="absolute right-2 p-1 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-white/[0.08] rounded-md transition-colors"
+                        className="absolute right-2 p-1 text-slate-400 hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.08] rounded-md transition-colors"
                         title={isSubmenuOpen ? 'Collapse Submenu' : 'Expand Submenu'}
                         aria-label="Toggle Submenu"
                       >
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            isSubmenuOpen ? 'rotate-180 text-indigo-500' : ''
+                            isSubmenuOpen ? 'rotate-180 text-brand-600 dark:text-brand-400' : ''
                           }`}
                         />
                       </button>
@@ -506,13 +509,13 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                             to={sub.path}
                             className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                               isSubActive
-                                ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/60 dark:bg-indigo-500/10 font-bold'
-                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/50 dark:hover:bg-white/[0.03]'
+                                ? 'text-brand-800 dark:text-brand-300 bg-brand-50/70 dark:bg-brand-500/10 font-bold'
+                                : 'text-slate-600 dark:text-ivory-400 hover:text-forest-500 dark:hover:text-ivory-100 hover:bg-ivory-100/50 dark:hover:bg-white/[0.03]'
                             }`}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                isSubActive ? 'bg-indigo-500' : 'bg-slate-300 dark:bg-slate-600'
+                                isSubActive ? 'bg-brand-500' : 'bg-slate-300 dark:bg-slate-600'
                               }`}
                             />
                             <span className="truncate">{sub.name}</span>
@@ -541,15 +544,15 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
       {/* 3. Floating System Status Pill */}
       {!isCollapsed && (
-        <div className="mx-2.5 mb-2 px-3 py-2 rounded-xl bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between text-[11px]">
+        <div className="mx-2.5 mb-2 px-3 py-2 rounded-xl bg-ivory-100/70 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between text-[11px]">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-500" />
             </span>
-            <span className="font-mono text-slate-600 dark:text-slate-400">System Core</span>
+            <span className="font-mono text-slate-700 dark:text-ivory-400">System Core</span>
           </div>
-          <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 text-[10px]">
+          <span className="font-mono text-brand-700 dark:text-brand-300 font-semibold flex items-center gap-1 text-[10px]">
             <ShieldCheck className="w-3 h-3" /> Online
           </span>
         </div>
@@ -558,7 +561,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
       {/* 4. Bottom User Profile Section */}
       <div className="p-2.5 border-t border-slate-200/80 dark:border-white/[0.08] shrink-0">
         {!isCollapsed ? (
-          <div className="p-2 rounded-xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-2">
+          <div className="p-2 rounded-xl bg-ivory-50/80 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-2">
             <NavLink
               to="/profile"
               className="flex items-center gap-2.5 min-w-0 group flex-1"
@@ -572,18 +575,18 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
                 ) : (
-                  <div className="w-full h-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs font-mono">
+                  <div className="w-full h-full bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold text-xs font-mono">
                     {user?.displayName ? user.displayName.charAt(0).toUpperCase() : 'U'}
                   </div>
                 )}
-                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-white dark:border-[#0F111B]" />
+                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-brand-500 border border-white dark:border-[#16221F]" />
               </div>
 
               <div className="min-w-0 flex-1">
-                <h5 className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <h5 className="text-xs font-bold text-slate-800 dark:text-ivory-200 truncate group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">
                   {user?.displayName || user?.name || 'LifeOS Operator'}
                 </h5>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate font-mono">
+                <p className="text-[10px] text-slate-500 dark:text-ivory-400 truncate font-mono">
                   {user?.email || 'operator@lifeos.internal'}
                 </p>
               </div>
@@ -592,7 +595,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="p-1.5 text-slate-400 hover:text-rose-600 dark:text-slate-500 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors shrink-0"
+              className="p-1.5 text-slate-400 hover:text-terracotta-600 dark:text-ivory-400 dark:hover:text-terracotta-400 hover:bg-terracotta-50 dark:hover:bg-terracotta-500/10 rounded-lg transition-colors shrink-0"
               title="Sign Out"
               aria-label="Sign Out"
             >
@@ -604,7 +607,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             <Tooltip content={user?.displayName || 'User Profile'} position="right">
               <NavLink
                 to="/profile"
-                className="relative block w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-white/10 hover:ring-2 hover:ring-indigo-500 transition-all"
+                className="relative block w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-white/10 hover:ring-2 hover:ring-brand-500 transition-all"
               >
                 {user?.avatar ? (
                   <img
@@ -613,11 +616,11 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs font-mono">
+                  <div className="w-full h-full bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold text-xs font-mono">
                     {user?.displayName ? user.displayName.charAt(0).toUpperCase() : 'U'}
                   </div>
                 )}
-                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-white dark:border-[#0F111B]" />
+                <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-brand-500 border border-white dark:border-[#16221F]" />
               </NavLink>
             </Tooltip>
 
@@ -625,7 +628,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="p-2 text-slate-400 hover:text-rose-600 dark:text-slate-500 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors"
+                className="p-2 text-slate-400 hover:text-terracotta-600 dark:text-ivory-400 dark:hover:text-terracotta-400 hover:bg-terracotta-50 dark:hover:bg-terracotta-500/10 rounded-lg transition-colors"
                 aria-label="Sign Out"
               >
                 <LogOut className="w-4 h-4" />
@@ -639,9 +642,9 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
   return (
     <>
-      {/* Desktop Floating Sidebar Panel */}
+      {/* Desktop Floating Sidebar Panel (Coordinated Light Warm Ivory / Dark Forest Card) */}
       <aside
-        className={`hidden md:flex flex-col sticky top-4 h-[calc(100vh-2rem)] my-4 ml-4 rounded-2xl bg-white/80 dark:bg-[#0F111B]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] transition-all duration-300 ease-in-out z-30 shrink-0 ${
+        className={`hidden md:flex flex-col sticky top-4 h-[calc(100vh-2rem)] my-4 ml-4 rounded-2xl bg-ivory-100/90 dark:bg-dark-card/90 backdrop-blur-xl border border-forest-500/15 dark:border-white/[0.08] shadow-[0_8px_32px_rgba(27,42,38,0.06)] dark:shadow-[0_12px_40px_rgba(10,18,15,0.85)] transition-all duration-300 ease-in-out z-30 shrink-0 ${
           isCollapsed ? 'w-[76px]' : 'w-64'
         }`}
       >
@@ -651,7 +654,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
       {/* Mobile Drawer Overlay Backdrop */}
       {isMobileOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/50 dark:bg-black/70 backdrop-blur-sm z-40 md:hidden animate-in fade-in duration-200"
+          className="fixed inset-0 bg-forest-900/50 dark:bg-black/75 backdrop-blur-sm z-40 md:hidden animate-in fade-in duration-200"
           onClick={() => setIsMobileOpen?.(false)}
           aria-hidden="true"
         />
@@ -659,7 +662,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
       {/* Mobile Drawer Slide-in Panel */}
       <aside
-        className={`fixed inset-y-0 left-0 w-72 sm:w-80 bg-white/95 dark:bg-[#0F111B]/95 backdrop-blur-2xl border-r border-slate-200/80 dark:border-white/[0.08] shadow-2xl z-50 md:hidden transform transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 left-0 w-72 sm:w-80 bg-ivory-100/95 dark:bg-dark-card/95 backdrop-blur-2xl border-r border-forest-500/15 dark:border-white/[0.08] shadow-2xl z-50 md:hidden transform transition-transform duration-300 ease-out ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Mobile Navigation"

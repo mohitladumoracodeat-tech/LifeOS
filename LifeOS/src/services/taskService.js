@@ -326,6 +326,14 @@ export const taskService = {
    * Reads task by ID.
    */
   async getTaskById(id) {
+    // 1. Fast resolve from local cache
+    const localTasks = getStoredTasks()
+    const cachedTask = localTasks.find((t) => t.id === id)
+    if (cachedTask) {
+      return Promise.resolve(cachedTask)
+    }
+
+    // 2. Fallback to Cloud Backend
     const user = getAuthenticatedUser()
     if (user) {
       try {
@@ -338,12 +346,7 @@ export const taskService = {
       }
     }
 
-    const tasks = getStoredTasks()
-    const task = tasks.find((t) => t.id === id)
-    if (!task) {
-      return Promise.reject(new Error(`Task with id "${id}" not found.`))
-    }
-    return Promise.resolve(task)
+    return Promise.reject(new Error(`Task with id "${id}" not found.`))
   },
 
   /**

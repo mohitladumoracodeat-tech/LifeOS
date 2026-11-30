@@ -1,0 +1,25 @@
+2026/11/30-11:50:40.236 1950 Reusing MANIFEST D:\MOHIT\life-os\LifeOS\scratch\visual_proof\profile_light\Default\IndexedDB\http_localhost_5173.indexeddb.leveldb/MANIFEST-000001
+2026/11/30-11:50:40.237 1950 Recovering log #37
+2026/11/30-11:50:40.237 1950 Reusing old log D:\MOHIT\life-os\LifeOS\scratch\visual_proof\profile_light\Default\IndexedDB\http_localhost_5173.indexeddb.leveldb/000037.log 
+2026/11/30-11:50:40.238 1950 Delete type=2 #36
+2026/11/30-11:50:40.432 13c0 Level-0 table #42: started
+2026/11/30-11:50:40.437 13c0 Level-0 table #42: 2048 bytes OK
+2026/11/30-11:50:40.441 13c0 Delete type=0 #37
+2026/11/30-11:50:40.452 1950 Manual compaction at level-0 from '\x00\x10\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at '\x00\x10\x00\x00\x05' @ 583 : 1
+2026/11/30-11:50:40.452 1950 Compacting 1@0 + 1@1 files
+2026/11/30-11:50:40.457 1950 Generated table #43@0: 94 keys, 2234 bytes
+2026/11/30-11:50:40.457 1950 Compacted 1@0 + 1@1 files => 2234 bytes
+2026/11/30-11:50:40.464 1950 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/30-11:50:40.465 1950 Delete type=2 #42
+2026/11/30-11:50:40.467 1950 Manual compaction at level-0 from '\x00\x10\x00\x00\x05' @ 583 : 1 .. '\x00\x11\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/30-11:50:41.198 13c0 Level-0 table #45: started
+2026/11/30-11:50:41.203 13c0 Level-0 table #45: 915 bytes OK
+2026/11/30-11:50:41.206 13c0 Delete type=2 #39
+2026/11/30-11:50:41.206 13c0 Delete type=0 #41
+2026/11/30-11:50:41.214 13c0 Manual compaction at level-0 from '\x00\x11\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x12\x00\x00\x00' @ 0 : 0; will stop at '\x00\x11\x00\x00\x05' @ 600 : 1
+2026/11/30-11:50:41.214 13c0 Compacting 1@0 + 1@1 files
+2026/11/30-11:50:41.222 13c0 Generated table #46@0: 94 keys, 2235 bytes
+2026/11/30-11:50:41.222 13c0 Compacted 1@0 + 1@1 files => 2235 bytes
+2026/11/30-11:50:41.224 13c0 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/30-11:50:41.232 13c0 Delete type=2 #45
+2026/11/30-11:50:41.234 13c0 Manual compaction at level-0 from '\x00\x11\x00\x00\x05' @ 600 : 1 .. '\x00\x12\x00\x00\x00' @ 0 : 0; will stop at (end)

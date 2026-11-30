@@ -1,11 +1,19 @@
 import Swal from 'sweetalert2'
 
-const getThemeClass = () => {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+/** Read a live CSS custom property from :root (resolves theme tokens at call time) */
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || undefined
+}
+
+/** Resolve background and text colors from current active theme via CSS vars */
+function getThemeColors() {
+  const bg = cssVar('--bg-main') || (document.documentElement.classList.contains('dark') ? '#111B18' : '#F5F3ED')
+  const text = cssVar('--text-primary') || (document.documentElement.classList.contains('dark') ? '#E8E2D9' : '#1B2A26')
+  return { bg, text }
 }
 
 export const alertSuccess = ({ title = 'Success!', text = '', timer = 2500 } = {}) => {
-  const isDark = getThemeClass() === 'dark'
+  const { bg, text: color } = getThemeColors()
   return Swal.fire({
     icon: 'success',
     title,
@@ -18,14 +26,14 @@ export const alertSuccess = ({ title = 'Success!', text = '', timer = 2500 } = {
       title: 'lifeos-swal-title',
       htmlContainer: 'lifeos-swal-html',
     },
-    background: isDark ? '#0F111B' : '#FFFFFF',
-    color: isDark ? '#F8FAFC' : '#0F172A',
-    iconColor: '#10B981',
+    background: bg,
+    color,
+    iconColor: cssVar('--color-success') || '#66856A',
   })
 }
 
 export const alertError = ({ title = 'Something went wrong', text = 'Please check your inputs and try again.' } = {}) => {
-  const isDark = getThemeClass() === 'dark'
+  const { bg, text: color } = getThemeColors()
   return Swal.fire({
     icon: 'error',
     title,
@@ -36,10 +44,10 @@ export const alertError = ({ title = 'Something went wrong', text = 'Please chec
       htmlContainer: 'lifeos-swal-html',
       confirmButton: 'lifeos-swal-confirm',
     },
-    background: isDark ? '#0F111B' : '#FFFFFF',
-    color: isDark ? '#F8FAFC' : '#0F172A',
+    background: bg,
+    color,
     confirmButtonText: 'Dismiss',
-    iconColor: '#F43F5E',
+    iconColor: cssVar('--color-danger') || '#B85D55',
   })
 }
 
@@ -50,7 +58,7 @@ export const alertConfirm = async ({
   cancelText = 'Cancel',
   icon = 'warning',
 } = {}) => {
-  const isDark = getThemeClass() === 'dark'
+  const { bg, text: color } = getThemeColors()
   return Swal.fire({
     icon,
     title,
@@ -66,14 +74,14 @@ export const alertConfirm = async ({
       confirmButton: 'lifeos-swal-confirm',
       cancelButton: 'lifeos-swal-cancel',
     },
-    background: isDark ? '#0F111B' : '#FFFFFF',
-    color: isDark ? '#F8FAFC' : '#0F172A',
-    iconColor: '#F59E0B',
+    background: bg,
+    color,
+    iconColor: cssVar('--color-warning') || '#C18B49',
   })
 }
 
 export const alertInfo = ({ title, text, timer = 3000 } = {}) => {
-  const isDark = getThemeClass() === 'dark'
+  const { bg, text: color } = getThemeColors()
   return Swal.fire({
     icon: 'info',
     title,
@@ -86,8 +94,8 @@ export const alertInfo = ({ title, text, timer = 3000 } = {}) => {
       title: 'lifeos-swal-title',
       htmlContainer: 'lifeos-swal-html',
     },
-    background: isDark ? '#0F111B' : '#FFFFFF',
-    color: isDark ? '#F8FAFC' : '#0F172A',
-    iconColor: '#8B5CF6',
+    background: bg,
+    color,
+    iconColor: cssVar('--color-info') || '#66899A',
   })
 }

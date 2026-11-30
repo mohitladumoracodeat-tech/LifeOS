@@ -11,6 +11,8 @@ import {
   Trash2,
   Pause,
   Play,
+  Archive,
+  RotateCcw,
 } from 'lucide-react'
 import Card from '../../../components/ui/Card'
 import Badge from '../../../components/ui/Badge'
@@ -28,6 +30,7 @@ export default function HabitCard({
   onToggleToday,
   onLogProgress,
   onTogglePause,
+  onToggleArchive,
   onDuplicate,
   onDelete,
   onEdit,
@@ -41,15 +44,16 @@ export default function HabitCard({
   const currentVal = habit.currentValueToday || (habit.completedToday ? targetVal : 0)
   const isCompleted = habit.completedToday || currentVal >= targetVal
   const isPaused = Boolean(habit.isPaused)
+  const isArchived = Boolean(habit.isArchived)
   const progressPct = targetVal > 0 ? Math.min(100, Math.round((currentVal / targetVal) * 100)) : 0
   const past7Days = getPast7DaysCompletion(habit)
 
   return (
     <Card
-      className={`p-5 flex flex-col justify-between hover:border-brand-500/40 transition-all duration-200 group relative ${
-        isPaused ? 'opacity-75' : ''
+      className={`p-5 flex flex-col justify-between hover:border-terracotta-500/40 transition-all duration-200 group relative border-stone-200/80 dark:border-forest-700/60 bg-white/80 dark:bg-forest-900/40 ${
+        isArchived ? 'opacity-65 grayscale-[30%]' : isPaused ? 'opacity-75' : ''
       }`}
-      glow={isCompleted}
+      glow={isCompleted && !isArchived}
     >
       {/* Top Header Row */}
       <div className="space-y-3">
@@ -68,16 +72,16 @@ export default function HabitCard({
             <div className="min-w-0">
               <Link
                 to={`/habits/${habit.id}`}
-                className="font-bold text-slate-900 dark:text-dark-text-primary text-base hover:text-brand-500 dark:hover:text-brand-400 transition-colors truncate block"
+                className="font-bold text-forest-900 dark:text-ivory-100 text-base hover:text-terracotta-600 dark:hover:text-terracotta-400 transition-colors truncate block"
               >
                 {habit.name}
               </Link>
-              <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-500 dark:text-dark-text-muted">
-                <span className="font-semibold text-amber-500 flex items-center gap-1">
+              <div className="flex items-center gap-2 mt-0.5 text-xs text-forest-700/70 dark:text-ivory-200/70">
+                <span className="font-semibold text-terracotta-600 dark:text-terracotta-400 flex items-center gap-1 font-mono">
                   <Flame className="w-3.5 h-3.5 fill-current" /> {habit.streak || 0}d streak
                 </span>
                 <span>•</span>
-                <span>Best: {habit.longestStreak || habit.streak || 0}d</span>
+                <span className="font-mono">Best: {habit.longestStreak || habit.streak || 0}d</span>
                 <span>•</span>
                 <span>{habit.frequency || 'Daily'}</span>
               </div>
@@ -85,17 +89,21 @@ export default function HabitCard({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {isPaused && (
+            {isArchived ? (
+              <Badge variant="neutral" size="sm">
+                Archived
+              </Badge>
+            ) : isPaused ? (
               <Badge variant="warning" size="sm">
                 Paused
               </Badge>
-            )}
+            ) : null}
 
             <Dropdown
               trigger={
                 <button
                   type="button"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-surface transition"
+                  className="p-1.5 rounded-lg text-forest-700/60 hover:text-forest-900 dark:text-ivory-200/60 dark:hover:text-ivory-100 hover:bg-stone-100 dark:hover:bg-forest-800 transition"
                   aria-label="Habit Options"
                 >
                   <MoreVertical className="w-4 h-4" />
@@ -108,23 +116,33 @@ export default function HabitCard({
               >
                 View Analytics & Heatmap
               </DropdownItem>
-              <DropdownItem
-                icon={Plus}
-                onClick={() => onOpenLogModal?.(habit)}
-              >
-                Log Custom Value / Notes
-              </DropdownItem>
+              {!isArchived && (
+                <DropdownItem
+                  icon={Plus}
+                  onClick={() => onOpenLogModal?.(habit)}
+                >
+                  Log Custom Value / Notes
+                </DropdownItem>
+              )}
               <DropdownItem icon={Edit} onClick={() => onEdit?.(habit)}>
                 Edit Habit
               </DropdownItem>
               <DropdownItem icon={Copy} onClick={() => onDuplicate?.(habit.id)}>
                 Duplicate Habit
               </DropdownItem>
+              {!isArchived && (
+                <DropdownItem
+                  icon={isPaused ? Play : Pause}
+                  onClick={() => onTogglePause?.(habit.id)}
+                >
+                  {isPaused ? 'Resume Habit' : 'Pause Habit'}
+                </DropdownItem>
+              )}
               <DropdownItem
-                icon={isPaused ? Play : Pause}
-                onClick={() => onTogglePause?.(habit.id)}
+                icon={isArchived ? RotateCcw : Archive}
+                onClick={() => onToggleArchive?.(habit.id)}
               >
-                {isPaused ? 'Resume Habit' : 'Pause Habit'}
+                {isArchived ? 'Restore Habit' : 'Archive Habit'}
               </DropdownItem>
               <DropdownDivider />
               <DropdownItem
@@ -140,24 +158,24 @@ export default function HabitCard({
 
         {/* Description */}
         {habit.description && (
-          <p className="text-xs text-slate-500 dark:text-dark-text-muted line-clamp-2 leading-relaxed">
+          <p className="text-xs text-forest-700/70 dark:text-ivory-200/70 line-clamp-2 leading-relaxed">
             {habit.description}
           </p>
         )}
 
         {/* Target Badge & Category */}
         <div className="flex items-center justify-between text-xs">
-          <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-dark-surface border border-slate-200/60 dark:border-dark-border text-slate-600 dark:text-dark-text-secondary">
+          <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-stone-100 dark:bg-forest-900/60 border border-stone-200/80 dark:border-forest-700/60 text-forest-800 dark:text-ivory-100 font-mono">
             {habit.category}
           </span>
-          <span className="text-xs font-mono font-semibold text-slate-700 dark:text-dark-text-secondary">
+          <span className="text-xs font-mono font-semibold text-forest-700/80 dark:text-ivory-200/80">
             Target: {habit.target || `${targetVal} ${habit.unit || 'times'}`}
           </span>
         </div>
 
         {/* 7-Day Mini Heatmap Dots */}
         <div className="pt-1">
-          <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1.5 font-mono">
+          <div className="flex items-center justify-between text-[10px] text-forest-700/60 dark:text-ivory-200/60 mb-1.5 font-mono">
             <span>7-Day Consistency</span>
             <span>{past7Days.filter((d) => d.completed).length}/7 Completed</span>
           </div>
@@ -172,10 +190,10 @@ export default function HabitCard({
                   className={`w-full h-2 rounded-md transition-all ${
                     d.completed
                       ? `${colorClasses.text.replace('text-', 'bg-')} shadow-xs`
-                      : 'bg-slate-200 dark:bg-dark-surface border border-slate-300/40 dark:border-dark-border'
-                  } ${d.isToday ? 'ring-1 ring-brand-500' : ''}`}
+                      : 'bg-stone-200 dark:bg-forest-800 border border-stone-300/40 dark:border-forest-700/40'
+                  } ${d.isToday ? 'ring-1 ring-terracotta-500' : ''}`}
                 />
-                <span className="text-[9px] font-mono text-slate-400">
+                <span className="text-[9px] font-mono text-forest-700/50 dark:text-ivory-200/50">
                   {d.dayName}
                 </span>
               </div>
@@ -185,14 +203,14 @@ export default function HabitCard({
       </div>
 
       {/* Progress & Quick Log Footer */}
-      <div className="pt-4 mt-4 border-t border-slate-100 dark:border-dark-border/60 space-y-3">
+      <div className="pt-4 mt-4 border-t border-stone-200/60 dark:border-forest-700/60 space-y-3">
         {targetVal > 1 && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-slate-500">
+              <span className="text-forest-700/70 dark:text-ivory-200/70">
                 Today: {currentVal} / {targetVal} {habit.unit}
               </span>
-              <span className="font-bold text-brand-500">{progressPct}%</span>
+              <span className="font-bold text-terracotta-600 dark:text-terracotta-400">{progressPct}%</span>
             </div>
             <ProgressBar
               value={progressPct}
@@ -203,7 +221,20 @@ export default function HabitCard({
         )}
 
         <div className="flex items-center gap-2">
-          {targetVal > 1 ? (
+          {isArchived ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              className="w-full font-semibold text-xs border-stone-300 dark:border-forest-700"
+              icon={RotateCcw}
+              onClick={(e) => {
+                e.stopPropagation()
+                onToggleArchive?.(habit.id)
+              }}
+            >
+              Restore to Active
+            </Button>
+          ) : targetVal > 1 ? (
             /* Multi-value Increment / Decrement Controls */
             <div className="flex items-center justify-between w-full gap-2">
               <div className="flex items-center gap-1">
@@ -212,7 +243,10 @@ export default function HabitCard({
                   variant="secondary"
                   icon={Minus}
                   disabled={currentVal <= 0 || isPaused}
-                  onClick={() => onLogProgress?.(habit.id, -1)}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onLogProgress?.(habit.id, -1)
+                  }}
                   title="Decrement quantity"
                   aria-label="Decrement count"
                 />
@@ -221,7 +255,10 @@ export default function HabitCard({
                   variant="secondary"
                   icon={Plus}
                   disabled={isPaused}
-                  onClick={() => onLogProgress?.(habit.id, 1)}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onLogProgress?.(habit.id, 1)
+                  }}
                   title="Increment quantity"
                   aria-label="Increment count"
                 />
@@ -233,7 +270,8 @@ export default function HabitCard({
                 className="flex-1 font-semibold text-xs"
                 icon={isCompleted ? Check : Plus}
                 disabled={isPaused}
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation()
                   if (isCompleted) {
                     onToggleToday?.(habit.id)
                   } else {
@@ -252,7 +290,10 @@ export default function HabitCard({
               className="w-full font-semibold text-xs"
               icon={isCompleted ? Check : Flame}
               disabled={isPaused}
-              onClick={() => onToggleToday?.(habit.id)}
+              onClick={(e) => {
+                e.stopPropagation()
+                onToggleToday?.(habit.id)
+              }}
             >
               {isCompleted ? 'Completed Today! 🔥' : 'Mark as Done Today'}
             </Button>

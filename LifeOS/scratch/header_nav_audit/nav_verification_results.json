@@ -1,0 +1,325 @@
+{
+  "screenshots": {
+    "header_1440_desktop_light": {
+      "width": 1440,
+      "height": 900,
+      "dark": false,
+      "status": "PASS"
+    },
+    "header_1440_desktop_dark": {
+      "width": 1440,
+      "height": 900,
+      "dark": true,
+      "status": "PASS"
+    },
+    "header_1024_laptop_light": {
+      "width": 1024,
+      "height": 768,
+      "dark": false,
+      "status": "PASS"
+    },
+    "header_768_tablet_light": {
+      "width": 768,
+      "height": 1024,
+      "dark": false,
+      "status": "PASS"
+    },
+    "header_768_tablet_dark": {
+      "width": 768,
+      "height": 1024,
+      "dark": true,
+      "status": "PASS"
+    },
+    "header_375_mobile_light": {
+      "width": 375,
+      "height": 667,
+      "dark": false,
+      "status": "PASS"
+    },
+    "header_375_mobile_dark": {
+      "width": 375,
+      "height": 667,
+      "dark": true,
+      "status": "PASS"
+    },
+    "header_320_compact_light": {
+      "width": 320,
+      "height": 568,
+      "dark": false,
+      "status": "PASS"
+    },
+    "header_320_compact_dark": {
+      "width": 320,
+      "height": 568,
+      "dark": true,
+      "status": "PASS"
+    }
+  },
+  "routes": {
+    "Dashboard": {
+      "path": "/dashboard",
+      "actualPath": "/dashboard",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Tasks": {
+      "path": "/tasks",
+      "actualPath": "/tasks",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Routines": {
+      "path": "/routines",
+      "actualPath": "/routines",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Habits": {
+      "path": "/habits",
+      "actualPath": "/habits",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Calendar": {
+      "path": "/calendar",
+      "actualPath": "/calendar",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Goals": {
+      "path": "/goals",
+      "actualPath": "/goals",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Notes": {
+      "path": "/notes",
+      "actualPath": "/notes",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Journal": {
+      "path": "/journal",
+      "actualPath": "/journal",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Shopping": {
+      "path": "/shopping",
+      "actualPath": "/shopping",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Health": {
+      "path": "/health",
+      "actualPath": "/health",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Focus": {
+      "path": "/focus",
+      "actualPath": "/focus",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Finance": {
+      "path": "/finance",
+      "actualPath": "/finance",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Reminders": {
+      "path": "/reminders",
+      "actualPath": "/reminders",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "AI Assistant": {
+      "path": "/assistant",
+      "actualPath": "/assistant",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Analytics": {
+      "path": "/analytics",
+      "actualPath": "/analytics",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Rewards": {
+      "path": "/rewards",
+      "actualPath": "/rewards",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Settings": {
+      "path": "/settings",
+      "actualPath": "/settings",
+      "isActive": true,
+      "status": "PASS"
+    },
+    "Profile": {
+      "path": "/profile",
+      "actualPath": "/profile",
+      "isActive": true,
+      "status": "PASS"
+    }
+  },
+  "functional": {
+    "layoutMetrics": {
+      "hasBodyHorizontalOverflow": false,
+      "headerHeight": 114,
+      "pillCount": 18,
+      "pillsSummary": [
+        {
+          "name": "Dashboard",
+          "href": "/dashboard",
+          "active": true
+        },
+        {
+          "name": "Tasks",
+          "href": "/tasks",
+          "active": false
+        },
+        {
+          "name": "Routines",
+          "href": "/routines",
+          "active": false
+        },
+        {
+          "name": "Habits",
+          "href": "/habits",
+          "active": false
+        },
+        {
+          "name": "Calendar",
+          "href": "/calendar",
+          "active": false
+        },
+        {
+          "name": "Goals",
+          "href": "/goals",
+          "active": false
+        },
+        {
+          "name": "Notes",
+          "href": "/notes",
+          "active": false
+        },
+        {
+          "name": "Journal",
+          "href": "/journal",
+          "active": false
+        },
+        {
+          "name": "Shopping",
+          "href": "/shopping",
+          "active": false
+        },
+        {
+          "name": "Health",
+          "href": "/health",
+          "active": false
+        },
+        {
+          "name": "Focus",
+          "href": "/focus",
+          "active": false
+        },
+        {
+          "name": "Finance",
+          "href": "/finance",
+          "active": false
+        },
+        {
+          "name": "Reminders",
+          "href": "/reminders",
+          "active": false
+        },
+        {
+          "name": "AI Assistant",
+          "href": "/assistant",
+          "active": false
+        },
+        {
+          "name": "Analytics",
+          "href": "/analytics",
+          "active": false
+        },
+        {
+          "name": "Rewards",
+          "href": "/rewards",
+          "active": false
+        },
+        {
+          "name": "Settings",
+          "href": "/settings",
+          "active": false
+        },
+        {
+          "name": "Profile",
+          "href": "/profile",
+          "active": false
+        }
+      ]
+    },
+    "nestedRouteActive": {
+      "test": "Tasks active on /tasks/create",
+      "actualPath": "/tasks/create",
+      "passed": true,
+      "status": "PASS"
+    },
+    "autoCentering": {
+      "initialScroll": 0,
+      "profileScroll": 517,
+      "passed": true,
+      "status": "PASS"
+    },
+    "scrollControls": {
+      "hasLeftBtn": true,
+      "hasRightBtn": true
+    },
+    "commandPalette": {
+      "opened": true,
+      "status": "PASS"
+    },
+    "quickAdd": {
+      "opened": true,
+      "status": "PASS"
+    },
+    "notifications": {
+      "opened": true,
+      "status": "PASS"
+    },
+    "themeSwitcher": {
+      "darkThemeApplied": true,
+      "storedValue": "dark",
+      "status": "PASS"
+    },
+    "profileDropdown": {
+      "hasProfile": true,
+      "hasSettings": true,
+      "hasSignOut": true,
+      "status": "PASS"
+    }
+  },
+  "consoleErrors": [
+    {
+      "type": "error",
+      "text": "[ProfilePage] Error fetching user profile: {\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"objectId\":\"-3133039222870850871.3.1\",\"preview\":{\"type\":\"object\",\"subtype\":\"error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"overflow\":false,\"properties\":[{\"name\":\"stack\",\"type\":\"string\",\"value\":\"Error: Network Error\\n    at http://localhost:5173/…st:5173/src/pages/profile/ProfilePage.jsx:110:17)\"},{\"name\":\"message\",\"type\":\"string\",\"value\":\"Network Error\"}]}}"
+    },
+    {
+      "type": "error",
+      "text": "[ProfilePage] Error fetching user profile: {\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"objectId\":\"-3133039222870850871.3.2\",\"preview\":{\"type\":\"object\",\"subtype\":\"error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"overflow\":false,\"properties\":[{\"name\":\"stack\",\"type\":\"string\",\"value\":\"Error: Network Error\\n    at http://localhost:5173/…st:5173/src/pages/profile/ProfilePage.jsx:110:17)\"},{\"name\":\"message\",\"type\":\"string\",\"value\":\"Network Error\"}]}}"
+    },
+    {
+      "type": "error",
+      "text": "[ProfilePage] Error fetching user profile: {\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"objectId\":\"-3133039222870850871.5.1\",\"preview\":{\"type\":\"object\",\"subtype\":\"error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"overflow\":false,\"properties\":[{\"name\":\"stack\",\"type\":\"string\",\"value\":\"Error: Network Error\\n    at http://localhost:5173/…st:5173/src/pages/profile/ProfilePage.jsx:110:17)\"},{\"name\":\"message\",\"type\":\"string\",\"value\":\"Network Error\"}]}}"
+    },
+    {
+      "type": "error",
+      "text": "[ProfilePage] Error fetching user profile: {\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"objectId\":\"-3133039222870850871.5.2\",\"preview\":{\"type\":\"object\",\"subtype\":\"error\",\"description\":\"Error: Network Error\\n    at http://localhost:5173/src/services/api.js:54:24\\n    at async Axios$1.request (http://localhost:5173/node_modules/.vite/deps/axios.js?v=68f92f9e:3768:11)\\n    at async Object.getProfile (http://localhost:5173/src/services/userService.js:11:20)\\n    at async fetchProfile (http://localhost:5173/src/pages/profile/ProfilePage.jsx:110:17)\",\"overflow\":false,\"properties\":[{\"name\":\"stack\",\"type\":\"string\",\"value\":\"Error: Network Error\\n    at http://localhost:5173/…st:5173/src/pages/profile/ProfilePage.jsx:110:17)\"},{\"name\":\"message\",\"type\":\"string\",\"value\":\"Network Error\"}]}}"
+    }
+  ],
+  "networkErrors": []
+}

@@ -63,16 +63,31 @@ export class HabitService {
     }
   }
 
-  static async createUserHabit(uid, habitData) {
+  static createUserHabit(uid, habitData) {
     const habitId = habitData.id && typeof habitData.id === 'string' && habitData.id.trim()
       ? habitData.id.trim()
       : `hb-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 7)}`
 
+    const canonicalName = (habitData.name || habitData.title || '').trim()
     const now = new Date().toISOString()
+    const streak = Number(habitData.streak) || 0
+    const longestStreak = Number(habitData.longestStreak) || Number(habitData.bestStreak) || streak
+    const currentValue = Number(habitData.currentValueToday) || Number(habitData.currentValue) || 0
+
     const habitRecord = {
       ...habitData,
       id: habitId,
       uid,
+      name: canonicalName,
+      title: canonicalName,
+      streak,
+      bestStreak: longestStreak,
+      longestStreak,
+      currentValue,
+      currentValueToday: currentValue,
+      isPaused: Boolean(habitData.isPaused),
+      isArchived: Boolean(habitData.isArchived),
+      customDays: Array.isArray(habitData.customDays) ? habitData.customDays : [1, 2, 3, 4, 5, 6, 7],
       history: habitData.history || {},
       notes: Array.isArray(habitData.notes) ? habitData.notes : [],
     }
@@ -86,12 +101,11 @@ export class HabitService {
     try {
       const docRef = db.collection('users').doc(uid).collection('habits').doc(habitId)
       const serverTimestamp = admin.firestore.FieldValue.serverTimestamp()
-      await docRef.set({
+      return docRef.set({
         ...habitRecord,
         createdAt: serverTimestamp,
         updatedAt: serverTimestamp,
-      })
-      return this.getUserHabitById(uid, habitId)
+      }).then(() => this.getUserHabitById(uid, habitId))
     } catch (error) {
       console.error(`[HabitService] Create error for ${uid}:`, error.message)
       throw new AppError('Database write operation failed.', 503)
@@ -104,6 +118,22 @@ export class HabitService {
     delete sanitized.uid
     delete sanitized.id
     delete sanitized.createdAt
+
+    if (sanitized.name || sanitized.title) {
+      const canonical = (sanitized.name || sanitized.title).trim()
+      sanitized.name = canonical
+      sanitized.title = canonical
+    }
+    if (sanitized.longestStreak !== undefined || sanitized.bestStreak !== undefined) {
+      const best = Number(sanitized.longestStreak) || Number(sanitized.bestStreak) || 0
+      sanitized.longestStreak = best
+      sanitized.bestStreak = best
+    }
+    if (sanitized.currentValueToday !== undefined || sanitized.currentValue !== undefined) {
+      const val = Number(sanitized.currentValueToday) || Number(sanitized.currentValue) || 0
+      sanitized.currentValueToday = val
+      sanitized.currentValue = val
+    }
 
     const now = new Date().toISOString()
     if (env.NODE_ENV === 'test' || !isFirebaseInitialized || !db) {
@@ -150,11 +180,29 @@ export class HabitService {
 
     if (env.NODE_ENV === 'test' || !isFirebaseInitialized || !db) {
       for (const h of habits) {
-        if (!h || !h.title) continue
+        if (!h || (!h.title && !h.name)) continue
+        const canonicalName = (h.name || h.title || '').trim()
         const hId = h.id || `hb-migrated-${Math.random().toString(36).substring(2, 7)}`
         const key = `${uid}:${hId}`
         if (!inMemoryHabits.has(key)) {
-          inMemoryHabits.set(key, { ...h, id: hId, uid, createdAt: h.createdAt || new Date().toISOString() })
+          const streak = Number(h.streak) || 0
+          const longest = Number(h.longestStreak) || Number(h.bestStreak) || streak
+          const val = Number(h.currentValueToday) || Number(h.currentValue) || 0
+          inMemoryHabits.set(key, {
+            ...h,
+            id: hId,
+            uid,
+            name: canonicalName,
+            title: canonicalName,
+            streak,
+            bestStreak: longest,
+            longestStreak: longest,
+            currentValue: val,
+            currentValueToday: val,
+            isArchived: Boolean(h.isArchived),
+            isPaused: Boolean(h.isPaused),
+            createdAt: h.createdAt || new Date().toISOString(),
+          })
           migratedCount++
         }
       }
@@ -167,15 +215,28 @@ export class HabitService {
       const serverTimestamp = admin.firestore.FieldValue.serverTimestamp()
 
       for (const h of habits) {
-        if (!h || !h.title) continue
+        if (!h || (!h.title && !h.name)) continue
+        const canonicalName = (h.name || h.title || '').trim()
         const hId = h.id && typeof h.id === 'string' ? h.id.trim() : `hb-migrated-${Math.random().toString(36).substring(2, 7)}`
         const docRef = col.doc(hId)
         const snap = await docRef.get()
         if (!snap.exists) {
+          const streak = Number(h.streak) || 0
+          const longest = Number(h.longestStreak) || Number(h.bestStreak) || streak
+          const val = Number(h.currentValueToday) || Number(h.currentValue) || 0
           batch.set(docRef, {
             ...h,
             id: hId,
             uid,
+            name: canonicalName,
+            title: canonicalName,
+            streak,
+            bestStreak: longest,
+            longestStreak: longest,
+            currentValue: val,
+            currentValueToday: val,
+            isArchived: Boolean(h.isArchived),
+            isPaused: Boolean(h.isPaused),
             history: h.history || {},
             notes: Array.isArray(h.notes) ? h.notes : [],
             createdAt: h.createdAt ? new Date(h.createdAt) : serverTimestamp,

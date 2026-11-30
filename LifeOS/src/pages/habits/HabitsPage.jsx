@@ -34,6 +34,7 @@ export default function HabitsPage() {
   const [categoryFilter, setCategoryFilter] = useState('All')
   const [frequencyFilter, setFrequencyFilter] = useState('All')
   const [statusFilter, setStatusFilter] = useState('All')
+  const [archivedFilter, setArchivedFilter] = useState('Active')
   const [sortBy, setSortBy] = useState('streak_desc')
 
   // Modals
@@ -71,9 +72,10 @@ export default function HabitsPage() {
       category: categoryFilter,
       frequency: frequencyFilter,
       status: statusFilter,
+      archived: archivedFilter,
     })
     return sortHabits(filtered, sortBy)
-  }, [habits, search, categoryFilter, frequencyFilter, statusFilter, sortBy])
+  }, [habits, search, categoryFilter, frequencyFilter, statusFilter, archivedFilter, sortBy])
 
   // Handlers
   const handleToggleToday = async (id) => {
@@ -105,6 +107,22 @@ export default function HabitsPage() {
       alertSuccess({
         title: updated.isPaused ? 'Habit Paused' : 'Habit Resumed',
         timer: 1200,
+      })
+    } catch (err) {
+      alertError({ text: err.message })
+    }
+  }
+
+  const handleToggleArchive = async (id) => {
+    try {
+      const updated = await habitService.toggleArchiveHabit(id)
+      setHabits((prev) => prev.map((h) => (h.id === id ? updated : h)))
+      alertSuccess({
+        title: updated.isArchived ? 'Habit Archived' : 'Habit Restored',
+        text: updated.isArchived
+          ? 'Moved to archived patterns. Streaks and history preserved.'
+          : 'Habit restored to your active matrix.',
+        timer: 1500,
       })
     } catch (err) {
       alertError({ text: err.message })
@@ -218,57 +236,57 @@ export default function HabitsPage() {
 
       {/* Metric Cards Banner */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400 border border-terracotta-500/20 shrink-0">
             <Flame className="w-5 h-5 fill-current" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Active Streak
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-amber-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-terracotta-600 dark:text-terracotta-400">
               {stats.activeStreak}d
             </span>
           </div>
         </Card>
 
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-sage-500/15 text-sage-600 dark:text-sage-400 border border-sage-500/20 shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Completed Today
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-emerald-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-forest-500 dark:text-dark-text-primary">
               {stats.completedToday} / {stats.active}
             </span>
           </div>
         </Card>
 
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-brand-500/10 text-brand-500 border border-brand-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-forest-500/10 text-forest-500 dark:text-forest-400 border border-forest-500/20 shrink-0">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Daily Yield
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-brand-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-forest-500 dark:text-dark-text-primary">
               {stats.completionRate}%
             </span>
           </div>
         </Card>
 
-        <Card className="p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-violet-500/10 text-violet-500 border border-violet-500/20 shrink-0">
+        <Card className="p-4 flex items-center gap-3.5 border-forest-500/10 dark:border-dark-border">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-blue-500/15 text-slate-blue-600 dark:text-slate-blue-400 border border-slate-blue-500/20 shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block truncate">
+            <span className="text-[11px] font-semibold text-forest-500/60 dark:text-dark-text-muted uppercase tracking-wider block truncate">
               Longest Streak
             </span>
-            <span className="text-xl sm:text-2xl font-bold font-mono text-violet-500">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-slate-blue-600 dark:text-slate-blue-400">
               {stats.longestStreak}d
             </span>
           </div>
@@ -276,18 +294,56 @@ export default function HabitsPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <Card className="p-4">
+      <Card className="p-4 border-forest-500/10 dark:border-dark-border">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          {/* Search Box */}
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search habits by title, category, or target..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-900 dark:text-dark-text-primary focus:outline-none focus:ring-2 focus:ring-brand-500/30"
-            />
+          {/* Active / Archived Tabs + Search Box */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+            <div className="flex items-center p-1 rounded-xl bg-ivory-100/80 dark:bg-dark-surface border border-forest-500/10 dark:border-dark-border self-start">
+              <button
+                type="button"
+                onClick={() => setArchivedFilter('Active')}
+                className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
+                  archivedFilter === 'Active'
+                    ? 'bg-forest-500 text-white shadow-xs'
+                    : 'text-forest-500/70 hover:text-forest-500 dark:text-dark-text-muted dark:hover:text-white'
+                }`}
+              >
+                Active ({stats.active})
+              </button>
+              <button
+                type="button"
+                onClick={() => setArchivedFilter('Archived')}
+                className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
+                  archivedFilter === 'Archived'
+                    ? 'bg-forest-500 text-white shadow-xs'
+                    : 'text-forest-500/70 hover:text-forest-500 dark:text-dark-text-muted dark:hover:text-white'
+                }`}
+              >
+                Archived ({stats.archived})
+              </button>
+              <button
+                type="button"
+                onClick={() => setArchivedFilter('All')}
+                className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
+                  archivedFilter === 'All'
+                    ? 'bg-forest-500 text-white shadow-xs'
+                    : 'text-forest-500/70 hover:text-forest-500 dark:text-dark-text-muted dark:hover:text-white'
+                }`}
+              >
+                All ({stats.total})
+              </button>
+            </div>
+
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-forest-500/40 dark:text-dark-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search habits by name, category, or target..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-ivory-100/50 dark:bg-dark-surface border border-forest-500/10 dark:border-dark-border text-forest-500 dark:text-dark-text-primary focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+              />
+            </div>
           </div>
 
           {/* Dropdown Filters */}
@@ -295,7 +351,7 @@ export default function HabitsPage() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-700 dark:text-dark-text-primary font-medium focus:outline-none"
+              className="px-3 py-2 text-xs rounded-xl bg-ivory-100/50 dark:bg-dark-surface border border-forest-500/10 dark:border-dark-border text-forest-500 dark:text-dark-text-primary font-medium focus:outline-none"
             >
               <option value="All">All Categories</option>
               {habitCategoryEnum.map((c) => (
@@ -308,7 +364,7 @@ export default function HabitsPage() {
             <select
               value={frequencyFilter}
               onChange={(e) => setFrequencyFilter(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-700 dark:text-dark-text-primary font-medium focus:outline-none"
+              className="px-3 py-2 text-xs rounded-xl bg-ivory-100/50 dark:bg-dark-surface border border-forest-500/10 dark:border-dark-border text-forest-500 dark:text-dark-text-primary font-medium focus:outline-none"
             >
               <option value="All">All Frequencies</option>
               {habitFrequencyEnum.map((f) => (
@@ -321,7 +377,7 @@ export default function HabitsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-700 dark:text-dark-text-primary font-medium focus:outline-none"
+              className="px-3 py-2 text-xs rounded-xl bg-ivory-100/50 dark:bg-dark-surface border border-forest-500/10 dark:border-dark-border text-forest-500 dark:text-dark-text-primary font-medium focus:outline-none"
             >
               <option value="All">All States</option>
               <option value="Active">Active</option>
@@ -333,7 +389,7 @@ export default function HabitsPage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-700 dark:text-dark-text-primary font-medium focus:outline-none"
+              className="px-3 py-2 text-xs rounded-xl bg-ivory-100/50 dark:bg-dark-surface border border-forest-500/10 dark:border-dark-border text-forest-500 dark:text-dark-text-primary font-medium focus:outline-none"
             >
               <option value="streak_desc">Streak (Highest)</option>
               <option value="streak_asc">Streak (Lowest)</option>
@@ -379,6 +435,7 @@ export default function HabitsPage() {
               onToggleToday={handleToggleToday}
               onLogProgress={handleLogProgress}
               onTogglePause={handleTogglePause}
+              onToggleArchive={handleToggleArchive}
               onDuplicate={handleDuplicate}
               onDelete={handleDelete}
               onEdit={handleOpenEditModal}

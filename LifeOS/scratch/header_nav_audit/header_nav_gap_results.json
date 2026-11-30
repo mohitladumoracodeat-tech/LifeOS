@@ -1,0 +1,47 @@
+{
+  "gap1_dark1024": {
+    "captured": true,
+    "file": "header_1024_laptop_dark.png",
+    "bytes": 143826,
+    "status": "PASS"
+  },
+  "gap2_searchAutocomplete": {
+    "query": "habit",
+    "filteredCount": 1,
+    "itemTexts": [
+      "Daily Habits & Streaks\n\nProductivity"
+    ],
+    "clicked": true,
+    "finalPath": "/habits",
+    "status": "PASS"
+  },
+  "gap3_backForward": {
+    "pathAfterTasks": "/tasks",
+    "pathAfterCal": "/calendar",
+    "pathAfterBack": "/tasks",
+    "isTasksActive": true,
+    "pathAfterForward": "/calendar",
+    "isCalActive": true,
+    "status": "PASS"
+  },
+  "gap4_wheelTouchScroll": {
+    "wheel": {
+      "initial": 0,
+      "afterWheel": 238,
+      "passed": true
+    },
+    "touch": {
+      "beforeTouch": 238,
+      "afterTouch": 358,
+      "passed": true
+    },
+    "status": "PASS"
+  },
+  "gap5_logout": {
+    "dialogDetected": true,
+    "dialogTitle": "Sign Out of LifeOS?",
+    "redirectedToLogin": true,
+    "demoSessionCleared": true,
+    "status": "PASS"
+  }
+}

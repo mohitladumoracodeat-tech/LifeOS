@@ -13,13 +13,13 @@ export default function Card({
 }) {
   const variantStyles = {
     default:
-      'bg-white dark:bg-dark-card border border-slate-200/80 dark:border-dark-border shadow-subtle dark:shadow-floating-dark',
+      'bg-card text-foreground border border-border shadow-card backdrop-blur-sm',
     glass:
-      'bg-white/80 dark:bg-dark-card/75 backdrop-blur-xl border border-slate-200/60 dark:border-white/10 shadow-card dark:shadow-floating-dark',
+      'bg-card/85 dark:bg-card/90 backdrop-blur-xl border border-border/80 shadow-card',
     elevated:
-      'bg-slate-50/90 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border shadow-md',
+      'bg-muted text-foreground border border-border shadow-md',
     gradient:
-      'bg-gradient-to-br from-brand-950/40 via-dark-card to-dark-surface border border-brand-500/20 shadow-glow-sm',
+      'bg-gradient-to-br from-forest-900/40 via-card to-muted border border-brand-500/20 shadow-glow-sm',
   }
 
   return (
@@ -31,22 +31,22 @@ export default function Card({
     >
       {(title || subtitle || action || Icon) && (
         <div
-          className={`flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-dark-border/60 ${headerClassName}`}
+          className={`flex items-center justify-between px-5 py-4 border-b border-border/60 ${headerClassName}`}
         >
           <div className="flex items-center gap-3 min-w-0">
             {Icon && (
-              <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-brand-500/10 text-brand-500 border border-brand-500/20 shrink-0">
+              <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-primary/10 text-primary border border-primary/20 shrink-0">
                 <Icon className="w-4 h-4" />
               </div>
             )}
             <div className="min-w-0">
               {title && (
-                <h3 className="font-semibold text-slate-900 dark:text-dark-text-primary tracking-tight text-sm sm:text-base truncate">
+                <h3 className="font-semibold text-foreground tracking-tight text-sm sm:text-base truncate">
                   {title}
                 </h3>
               )}
               {subtitle && (
-                <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5 truncate">
+                <p className="text-xs text-muted-foreground mt-0.5 truncate">
                   {subtitle}
                 </p>
               )}
@@ -61,4 +61,3 @@ export default function Card({
 }
 
 export { Card }
-

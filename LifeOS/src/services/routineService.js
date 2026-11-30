@@ -220,14 +220,18 @@ function normalizeRoutine(routine) {
     duration: typeof routine.duration === 'string' ? routine.duration : `${durationMinutes}m`,
     durationMinutes,
     period,
+    frequency: routine.frequency || 'Daily',
+    daysOfWeek: Array.isArray(routine.daysOfWeek) ? routine.daysOfWeek : [],
     category: routine.category || 'Productivity',
-    color: routine.color || 'indigo',
+    color: routine.color || 'sage',
     icon: routine.icon || 'Repeat',
     totalSteps,
     completedSteps,
-    status: routine.status || (completedSteps === totalSteps ? 'Completed' : completedSteps > 0 ? 'In Progress' : 'Pending'),
+    status: routine.status || (completedSteps === totalSteps && totalSteps > 0 ? 'Completed' : completedSteps > 0 ? 'In Progress' : 'Pending'),
     startDate: routine.startDate || new Date().toISOString().split('T')[0],
     endDate: routine.endDate || '',
+    streak: Number(routine.streak) || 0,
+    lastExecutedAt: routine.lastExecutedAt || '',
     steps,
     executionHistory: Array.isArray(routine.executionHistory) ? routine.executionHistory : [],
     createdAt: routine.createdAt || new Date().toISOString(),
@@ -304,6 +308,14 @@ function getAuthTokenOrUser() {
     if (token) return { uid: 'token_user', token }
   } catch {}
   return null
+}
+
+function getLocalDateString(date = new Date()) {
+  const d = new Date(date)
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 export const routineService = {
@@ -659,6 +671,74 @@ export const routineService = {
   },
 
   /**
+   * Directly toggle complete / undo completion of a routine.
+   * Prevents duplicate entries on the same day and allows safe undo.
+   */
+  async toggleCompleteRoutine(id) {
+    const routines = getStoredRoutines()
+    const index = routines.findIndex((r) => r.id === id)
+    if (index === -1) {
+      return Promise.reject(new Error(`Routine "${id}" not found.`))
+    }
+
+    const current = routines[index]
+    const total = current.totalSteps || (current.steps ? current.steps.length : 3)
+    const isCurrentlyCompleted = current.status === 'Completed' || (current.completedSteps >= total && total > 0)
+    const todayStr = getLocalDateString(new Date())
+
+    let updated
+    if (isCurrentlyCompleted) {
+      // Undo completion: revert to In Progress / Pending, reset steps completion
+      // Only remove today's completion session; preserve all past historical sessions
+      const history = Array.isArray(current.executionHistory)
+        ? current.executionHistory.filter((session) => {
+            if (!session.executedAt) return true
+            return getLocalDateString(new Date(session.executedAt)) !== todayStr
+          })
+        : []
+
+      updated = {
+        ...current,
+        completedSteps: 0,
+        status: 'Pending',
+        steps: (current.steps || []).map((s) => ({ ...s, completed: false })),
+        executionHistory: history,
+        updatedAt: new Date().toISOString(),
+      }
+    } else {
+      // Mark as Completed: all steps completed and ensure an execution entry exists for today
+      const history = Array.isArray(current.executionHistory) ? [...current.executionHistory] : []
+      const alreadyLoggedToday = history.some((s) => s.executedAt && getLocalDateString(new Date(s.executedAt)) === todayStr)
+
+      if (!alreadyLoggedToday) {
+        history.unshift({
+          id: `ex-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 5)}`,
+          executedAt: new Date().toISOString(),
+          durationSeconds: (current.durationMinutes || 30) * 60,
+          stepsCompleted: total,
+          totalSteps: total,
+          status: 'Completed',
+          notes: 'Routine completed.',
+        })
+      }
+
+      updated = {
+        ...current,
+        completedSteps: total,
+        status: 'Completed',
+        steps: (current.steps || []).map((s) => ({ ...s, completed: true })),
+        executionHistory: history,
+        lastExecutedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }
+    }
+
+    routines[index] = updated
+    saveStoredRoutines(routines)
+    return Promise.resolve(updated)
+  },
+
+  /**
    * Delete a routine.
    */
   async deleteRoutine(id) {
@@ -678,6 +758,7 @@ export const routineService = {
 
   /**
    * Calculate live stats for Routines.
+   * Real metrics only.
    */
   calculateStats(routines = []) {
     const total = routines.length
@@ -685,19 +766,32 @@ export const routineService = {
     const inProgress = routines.filter((r) => r.status === 'In Progress').length
     const pending = routines.filter((r) => r.status === 'Pending').length
     const paused = routines.filter((r) => r.status === 'Paused').length
-    const active = total - paused
-    const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0
+    const inactive = routines.filter((r) => r.status === 'Inactive').length
+    const active = total - paused - inactive
+
+    const completionRate = active > 0 ? Math.round((completed / active) * 100) : 0
     const totalDurationMinutes = routines.reduce((sum, r) => sum + (Number(r.durationMinutes) || 30), 0)
+
+    // Calculate real streaks
+    const streaks = routines.map((r) => {
+      if (typeof r.streak === 'number' && r.streak > 0) return r.streak
+      if (r.status === 'Completed') return 1
+      return 0
+    })
+    const maxStreak = streaks.length > 0 ? Math.max(...streaks) : 0
 
     return {
       total,
       active,
       completed,
+      completedToday: completed,
+      pendingToday: active - completed > 0 ? active - completed : 0,
       inProgress,
       pending,
       paused,
       completionRate,
       totalDurationMinutes,
+      maxStreak,
     }
   },
 }

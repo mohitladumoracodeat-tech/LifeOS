@@ -14,29 +14,39 @@ export default function Badge({
 
   const variantStyles = {
     default:
-      'bg-slate-100 dark:bg-dark-surface text-slate-700 dark:text-dark-text-secondary border border-slate-200/80 dark:border-dark-border',
+      'bg-ivory-100 dark:bg-dark-surface text-forest-500 dark:text-dark-text-secondary border border-slate-200/80 dark:border-dark-border',
     primary:
-      'bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/20',
+      'bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/20',
+    sage:
+      'bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25',
+    terracotta:
+      'bg-terracotta-500/15 text-terracotta-700 dark:text-terracotta-300 border border-terracotta-500/25',
+    slate:
+      'bg-slate-blue-500/15 text-slate-blue-700 dark:text-slate-blue-300 border border-slate-blue-500/25',
+    // ── Semantic variants bound to CSS variable tokens ──────────────────────────
     success:
-      'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20',
+      'bg-success/15 text-success border border-success/25',
     warning:
-      'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20',
+      'bg-warning/15 text-warning border border-warning/25',
     danger:
-      'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20',
+      'bg-danger/15 text-danger border border-danger/25',
     info:
-      'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20',
+      'bg-info/15 text-info border border-info/25',
     neon:
-      'bg-electric-purple/15 text-electric-purple border border-electric-purple/30 shadow-glow-sm',
+      'bg-terracotta-500/15 text-terracotta-600 dark:text-terracotta-400 border border-terracotta-500/30 shadow-glow-terracotta',
   }
 
   const dotColors = {
     default: 'bg-slate-400',
     primary: 'bg-brand-500',
-    success: 'bg-emerald-500 animate-pulse',
-    warning: 'bg-amber-500',
-    danger: 'bg-rose-500',
-    info: 'bg-cyan-500',
-    neon: 'bg-electric-purple animate-ping',
+    sage: 'bg-brand-500',
+    terracotta: 'bg-terracotta-500',
+    slate: 'bg-slate-blue-500',
+    success: 'bg-success animate-pulse',
+    warning: 'bg-warning',
+    danger: 'bg-danger',
+    info: 'bg-info',
+    neon: 'bg-terracotta-500 animate-ping',
   }
 
   return (
@@ -60,4 +70,3 @@ export default function Badge({
 }
 
 export { Badge }
-

@@ -10,6 +10,7 @@ import RoutineStepsEditor from './RoutineStepsEditor'
 import {
   routinePeriodEnum,
   routineCategoryEnum,
+  routineFrequencyEnum,
   routineColors,
   routineIcons,
   routineSchema,
@@ -33,7 +34,7 @@ export default function RoutineFormModal({
       { id: 'st-3', title: 'Debrief & Transition', durationMinutes: 5, description: '', completed: false },
     ]
   )
-  const [selectedColor, setSelectedColor] = useState(initialData?.color || 'indigo')
+  const [selectedColor, setSelectedColor] = useState(initialData?.color || 'sage')
   const [selectedIcon, setSelectedIcon] = useState(initialData?.icon || 'Repeat')
   const [formErrors, setFormErrors] = useState({})
 
@@ -43,6 +44,7 @@ export default function RoutineFormModal({
       description: initialData?.description || '',
       scheduledTime: initialData?.scheduledTime || '07:00 AM',
       period: initialData?.period || 'Morning',
+      frequency: initialData?.frequency || 'Daily',
       category: initialData?.category || 'Productivity',
       startDate: initialData?.startDate || new Date().toISOString().split('T')[0],
       endDate: initialData?.endDate || '',
@@ -56,6 +58,7 @@ export default function RoutineFormModal({
         description: initialData.description || '',
         scheduledTime: initialData.scheduledTime || '07:00 AM',
         period: initialData.period || 'Morning',
+        frequency: initialData.frequency || 'Daily',
         category: initialData.category || 'Productivity',
         startDate: initialData.startDate || new Date().toISOString().split('T')[0],
         endDate: initialData.endDate || '',
@@ -69,7 +72,7 @@ export default function RoutineFormModal({
               { id: 'st-3', title: 'Debrief & Transition', durationMinutes: 5, description: '', completed: false },
             ]
       )
-      setSelectedColor(initialData.color || 'indigo')
+      setSelectedColor(initialData.color || 'sage')
       setSelectedIcon(initialData.icon || 'Repeat')
       setFormErrors({})
     } else {
@@ -78,6 +81,7 @@ export default function RoutineFormModal({
         description: '',
         scheduledTime: '07:00 AM',
         period: 'Morning',
+        frequency: 'Daily',
         category: 'Productivity',
         startDate: new Date().toISOString().split('T')[0],
         endDate: '',
@@ -87,7 +91,7 @@ export default function RoutineFormModal({
         { id: 'st-2', title: 'Core Procedural Action', durationMinutes: 20, description: '', completed: false },
         { id: 'st-3', title: 'Debrief & Transition', durationMinutes: 5, description: '', completed: false },
       ])
-      setSelectedColor('indigo')
+      setSelectedColor('sage')
       setSelectedIcon('Repeat')
       setFormErrors({})
     }
@@ -158,8 +162,8 @@ export default function RoutineFormModal({
           />
         </div>
 
-        {/* Schedule Period, Category & Target Time */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* Schedule Period, Frequency, Category & Target Time */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Input
             label="Target Time *"
             placeholder="e.g. 06:30 AM"
@@ -171,6 +175,12 @@ export default function RoutineFormModal({
             label="Circadian Period *"
             options={routinePeriodEnum.map((p) => ({ value: p, label: p }))}
             {...register('period')}
+          />
+
+          <Select
+            label="Frequency *"
+            options={routineFrequencyEnum.map((f) => ({ value: f, label: f }))}
+            {...register('frequency')}
           />
 
           <Select
@@ -195,10 +205,10 @@ export default function RoutineFormModal({
         </div>
 
         {/* Color & Icon Selector */}
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/50 border border-slate-200/80 dark:border-dark-border space-y-4">
+        <div className="p-4 rounded-xl bg-stone-50 dark:bg-forest-800/40 border border-stone-200/80 dark:border-forest-700/60 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
-              Color Accent
+            <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-200 mb-2">
+              Color Accent (ALTERRA)
             </label>
             <div className="flex flex-wrap gap-2.5">
               {routineColors.map((c) => (
@@ -208,8 +218,8 @@ export default function RoutineFormModal({
                   onClick={() => setSelectedColor(c.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
                     selectedColor === c.id
-                      ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                      : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-600 dark:text-dark-text-muted hover:border-slate-300'
+                      ? 'border-sage-500 bg-sage-500/15 text-sage-700 dark:text-sage-300 ring-2 ring-sage-500/30'
+                      : 'border-stone-200 dark:border-forest-700/60 bg-white dark:bg-[#1a2824] text-forest-700 dark:text-ivory-300 hover:border-stone-300'
                   }`}
                 >
                   <span className={`w-2.5 h-2.5 rounded-full ${c.text.replace('text-', 'bg-')}`} />
@@ -220,8 +230,8 @@ export default function RoutineFormModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
-              Lucide Protocol Icon
+            <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-200 mb-2">
+              Protocol Icon
             </label>
             <div className="flex flex-wrap gap-2">
               {routineIcons.map((iconName) => {
@@ -234,8 +244,8 @@ export default function RoutineFormModal({
                     onClick={() => setSelectedIcon(iconName)}
                     className={`p-2.5 rounded-xl border transition ${
                       isSelected
-                        ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                        : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                        ? 'border-sage-500 bg-sage-500/15 text-sage-700 dark:text-sage-300 ring-2 ring-sage-500/30'
+                        : 'border-stone-200 dark:border-forest-700/60 bg-white dark:bg-[#1a2824] text-stone-500 hover:text-forest-900 dark:hover:text-white'
                     }`}
                     title={iconName}
                   >
@@ -251,7 +261,7 @@ export default function RoutineFormModal({
         <RoutineStepsEditor steps={steps} onChange={setSteps} />
 
         {/* Footer Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-100 dark:border-forest-700/60">
           <Button type="button" variant="ghost" onClick={onClose} disabled={isSubmitting}>
             Cancel
           </Button>

@@ -3,10 +3,10 @@ import { Plus } from 'lucide-react'
 import TaskCard from './TaskCard'
 
 const KANBAN_COLUMNS = [
-  { id: 'Pending', label: 'Pending Queue', color: 'border-brand-500/30 text-brand-500 bg-brand-500/10' },
-  { id: 'In Progress', label: 'In Execution', color: 'border-cyan-500/30 text-cyan-500 bg-cyan-500/10' },
-  { id: 'Completed', label: 'Completed', color: 'border-emerald-500/30 text-emerald-500 bg-emerald-500/10' },
-  { id: 'Cancelled', label: 'Cancelled / Archived', color: 'border-slate-500/30 text-slate-400 bg-slate-500/10' },
+  { id: 'Pending', label: 'To Do', color: 'border-slate-500/30 text-slate-600 dark:text-slate-300 bg-slate-500/10' },
+  { id: 'In Progress', label: 'In Progress', color: 'border-terracotta-500/30 text-terracotta-600 dark:text-terracotta-400 bg-terracotta-500/10' },
+  { id: 'Completed', label: 'Completed', color: 'border-sage-500/30 text-sage-600 dark:text-sage-400 bg-sage-500/10' },
+  { id: 'Cancelled', label: 'Cancelled', color: 'border-stone-500/30 text-stone-500 bg-stone-500/10' },
 ]
 
 export default function TaskKanbanView({

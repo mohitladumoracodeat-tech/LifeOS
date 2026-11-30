@@ -10,22 +10,22 @@ export default function ResponsiveTable({
   className = '',
 }) {
   return (
-    <div className={`w-full overflow-hidden rounded-2xl border border-slate-200/80 dark:border-dark-border bg-white dark:bg-dark-card shadow-subtle ${className}`}>
+    <div className={`w-full overflow-hidden rounded-2xl border border-forest-500/15 dark:border-dark-border bg-white/90 dark:bg-dark-card shadow-subtle ${className}`}>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-slate-200/80 dark:border-dark-border bg-slate-50/70 dark:bg-dark-surface/60">
+            <tr className="border-b border-forest-500/15 dark:border-dark-border bg-ivory-100/70 dark:bg-dark-surface/60">
               {columns.map((col, idx) => (
                 <th
                   key={col.key || idx}
-                  className={`py-3.5 px-4 font-semibold uppercase tracking-wider text-[11px] text-slate-600 dark:text-dark-text-secondary ${col.className || ''}`}
+                  className={`py-3.5 px-4 font-semibold uppercase tracking-wider text-[11px] text-forest-500 dark:text-dark-text-secondary ${col.className || ''}`}
                 >
                   {col.header}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-dark-border/40">
+          <tbody className="divide-y divide-forest-500/10 dark:divide-dark-border/40">
             {isLoading ? (
               Array.from({ length: 4 }).map((_, rIdx) => (
                 <tr key={rIdx} className="animate-pulse">

@@ -43,16 +43,16 @@ const Input = forwardRef(function Input(
           disabled={disabled}
           required={required}
           className={`
-            w-full bg-white dark:bg-dark-surface/90 text-slate-900 dark:text-dark-text-primary 
-            placeholder-slate-400 dark:placeholder-dark-text-muted text-sm rounded-xl 
+            w-full bg-card/90 text-foreground 
+            placeholder-muted-foreground text-sm rounded-xl 
             border transition-all duration-200 
             ${Icon ? 'pl-10' : 'pl-3.5'} 
             ${SuffixIcon ? 'pr-10' : 'pr-3.5'} 
             py-2.5 h-10
             ${
               error
-                ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-                : 'border-slate-200/80 dark:border-dark-border focus:border-brand-500 dark:focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 dark:focus:ring-brand-400/20 shadow-subtle'
+                ? 'border-danger focus:border-danger focus:ring-2 focus:ring-danger/20'
+                : 'border-border focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-subtle'
             }
             disabled:opacity-60 disabled:cursor-not-allowed
             outline-none

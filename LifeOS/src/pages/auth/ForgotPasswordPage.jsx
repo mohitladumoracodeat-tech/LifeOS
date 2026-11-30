@@ -30,19 +30,19 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="p-8 rounded-3xl bg-white/80 dark:bg-dark-card/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-floating dark:shadow-floating-dark">
+    <div className="p-8 rounded-3xl bg-card/90 text-foreground backdrop-blur-xl border border-border shadow-floating">
       <Link
         to="/login"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-brand-500 mb-6 transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary mb-6 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" /> Back to sign in
       </Link>
 
       <div className="mb-6">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-dark-text-primary">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground">
           Recover Master Credentials
         </h2>
-        <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-1 leading-relaxed">
+        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
           Provide your registered email address. We will transmit an ephemeral recovery token.
         </p>
       </div>

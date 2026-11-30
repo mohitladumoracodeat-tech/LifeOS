@@ -14,13 +14,14 @@ export function getApiBaseUrl() {
   if (raw && typeof raw === 'string' && raw.trim() !== '') {
     return raw.trim().replace(/\/+$/, '')
   }
-  if (import.meta?.env?.DEV) {
+  if (import.meta?.env?.DEV || import.meta?.env?.MODE !== 'production' || !import.meta?.env?.PROD) {
     return 'http://localhost:5000/api/v1'
   }
-  throw new Error(
-    '[LifeOS API] Missing required environment variable: VITE_API_URL (or VITE_API_BASE_URL) in production. ' +
-    'Configure VITE_API_URL in your Vercel Project Settings > Environment Variables.'
+  // Production fallback with warning to prevent blank-screen fatal crashes during bootstrapping
+  console.warn(
+    '[LifeOS API] Missing VITE_API_URL in production environment. Falling back to default backend.'
   )
+  return 'https://lifeos-backend-six.vercel.app/api/v1'
 }
 
 export const API_BASE_URL = getApiBaseUrl()

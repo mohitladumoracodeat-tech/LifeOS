@@ -39,11 +39,48 @@ export function getHabitIconComponent(iconName) {
   return habitIconMap[iconName] || Flame
 }
 
-export function getHabitColorClasses(color = 'amber') {
+export function getHabitColorClasses(color = 'terracotta') {
   switch (color) {
+    case 'terracotta':
+      return {
+        bg: 'bg-terracotta-500/10 dark:bg-terracotta-500/20',
+        text: 'text-terracotta-600 dark:text-terracotta-400',
+        border: 'border-terracotta-500/30',
+        badge: 'terracotta',
+        progress: 'terracotta',
+        glow: 'shadow-terracotta-500/20',
+      }
+    case 'forest':
+      return {
+        bg: 'bg-forest-500/10 dark:bg-forest-500/20',
+        text: 'text-forest-600 dark:text-forest-300',
+        border: 'border-forest-500/30',
+        badge: 'forest',
+        progress: 'forest',
+        glow: 'shadow-forest-500/20',
+      }
+    case 'sage':
+      return {
+        bg: 'bg-sage-500/10 dark:bg-sage-500/20',
+        text: 'text-sage-600 dark:text-sage-300',
+        border: 'border-sage-500/30',
+        badge: 'sage',
+        progress: 'sage',
+        glow: 'shadow-sage-500/20',
+      }
+    case 'slate':
+    case 'slate-blue':
+      return {
+        bg: 'bg-slate-blue-500/10 dark:bg-slate-blue-500/20',
+        text: 'text-slate-blue-600 dark:text-slate-blue-300',
+        border: 'border-slate-blue-500/30',
+        badge: 'slate',
+        progress: 'slate',
+        glow: 'shadow-slate-blue-500/20',
+      }
     case 'cyan':
       return {
-        bg: 'bg-cyan-500/10 dark:bg-cyan-500/15',
+        bg: 'bg-cyan-500/10 dark:bg-cyan-500/20',
         text: 'text-cyan-600 dark:text-cyan-400',
         border: 'border-cyan-500/30',
         badge: 'info',
@@ -52,7 +89,7 @@ export function getHabitColorClasses(color = 'amber') {
       }
     case 'emerald':
       return {
-        bg: 'bg-emerald-500/10 dark:bg-emerald-500/15',
+        bg: 'bg-emerald-500/10 dark:bg-emerald-500/20',
         text: 'text-emerald-600 dark:text-emerald-400',
         border: 'border-emerald-500/30',
         badge: 'success',
@@ -61,7 +98,7 @@ export function getHabitColorClasses(color = 'amber') {
       }
     case 'violet':
       return {
-        bg: 'bg-violet-500/10 dark:bg-violet-500/15',
+        bg: 'bg-violet-500/10 dark:bg-violet-500/20',
         text: 'text-violet-600 dark:text-violet-400',
         border: 'border-violet-500/30',
         badge: 'neon',
@@ -70,26 +107,26 @@ export function getHabitColorClasses(color = 'amber') {
       }
     case 'indigo':
       return {
-        bg: 'bg-brand-500/10 dark:bg-brand-500/15',
-        text: 'text-brand-600 dark:text-brand-400',
-        border: 'border-brand-500/30',
+        bg: 'bg-slate-blue-500/10 dark:bg-slate-blue-500/20',
+        text: 'text-slate-blue-600 dark:text-slate-blue-300',
+        border: 'border-slate-blue-500/30',
         badge: 'primary',
         progress: 'brand',
-        glow: 'shadow-brand-500/20',
+        glow: 'shadow-slate-blue-500/20',
       }
     case 'rose':
       return {
-        bg: 'bg-rose-500/10 dark:bg-rose-500/15',
-        text: 'text-rose-600 dark:text-rose-400',
-        border: 'border-rose-500/30',
+        bg: 'bg-terracotta-500/10 dark:bg-terracotta-500/20',
+        text: 'text-terracotta-600 dark:text-terracotta-400',
+        border: 'border-terracotta-500/30',
         badge: 'danger',
         progress: 'rose',
-        glow: 'shadow-rose-500/20',
+        glow: 'shadow-terracotta-500/20',
       }
     case 'amber':
     default:
       return {
-        bg: 'bg-amber-500/10 dark:bg-amber-500/15',
+        bg: 'bg-amber-500/10 dark:bg-amber-500/20',
         text: 'text-amber-600 dark:text-amber-400',
         border: 'border-amber-500/30',
         badge: 'warning',
@@ -99,14 +136,19 @@ export function getHabitColorClasses(color = 'amber') {
   }
 }
 
-export function filterHabits(habits = [], { search = '', category = 'All', frequency = 'All', status = 'All' } = {}) {
-  const todayStr = getLocalDateString(new Date())
-
+export function filterHabits(
+  habits = [],
+  { search = '', category = 'All', frequency = 'All', status = 'All', archived = 'Active' } = {}
+) {
   return habits.filter((habit) => {
+    // Archived filter
+    if (archived === 'Active' && habit.isArchived) return false
+    if (archived === 'Archived' && !habit.isArchived) return false
+
     // Search
     if (search.trim()) {
       const q = search.toLowerCase()
-      const matchName = (habit.name || '').toLowerCase().includes(q)
+      const matchName = (habit.name || habit.title || '').toLowerCase().includes(q)
       const matchDesc = (habit.description || '').toLowerCase().includes(q)
       const matchCategory = (habit.category || '').toLowerCase().includes(q)
       const matchTarget = (habit.target || '').toLowerCase().includes(q)

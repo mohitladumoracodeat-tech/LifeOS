@@ -34,8 +34,41 @@ export function getRoutineIconComponent(iconName) {
   return iconMap[iconName] || Repeat
 }
 
-export function getRoutineColorClasses(color = 'indigo') {
+export function getRoutineColorClasses(color = 'sage') {
   switch (color) {
+    case 'sage':
+      return {
+        bg: 'bg-sage-500/10 dark:bg-sage-500/20',
+        text: 'text-sage-600 dark:text-sage-300',
+        border: 'border-sage-500/30',
+        badge: 'success',
+        progress: 'sage',
+      }
+    case 'terracotta':
+      return {
+        bg: 'bg-terracotta-500/10 dark:bg-terracotta-500/20',
+        text: 'text-terracotta-600 dark:text-terracotta-300',
+        border: 'border-terracotta-500/30',
+        badge: 'warning',
+        progress: 'terracotta',
+      }
+    case 'forest':
+      return {
+        bg: 'bg-forest-500/10 dark:bg-forest-500/20',
+        text: 'text-forest-600 dark:text-forest-300',
+        border: 'border-forest-500/30',
+        badge: 'primary',
+        progress: 'forest',
+      }
+    case 'slate':
+    case 'slate-blue':
+      return {
+        bg: 'bg-slate-blue-500/10 dark:bg-slate-blue-500/20',
+        text: 'text-slate-blue-600 dark:text-slate-blue-300',
+        border: 'border-slate-blue-500/30',
+        badge: 'info',
+        progress: 'slate',
+      }
     case 'amber':
       return {
         bg: 'bg-amber-500/10 dark:bg-amber-500/15',
@@ -104,7 +137,98 @@ export function getStatusBadgeProps(status) {
   }
 }
 
-export function filterRoutines(routines = [], { search = '', status = 'All', period = 'All', category = 'All' } = {}) {
+/**
+ * Format a Date object or timestamp into YYYY-MM-DD using local calendar components.
+ * Prevents UTC day-rollover bugs across timezones.
+ */
+export function getLocalDateString(date = new Date()) {
+  const d = new Date(date)
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+/**
+ * Accurately calculate consecutive days streak from routine execution history.
+ * Never invent numbers. Returns 0 if no qualifying sessions exist.
+ */
+export function calculateRoutineStreak(routine) {
+  if (!routine) return 0
+  if (typeof routine.streak === 'number' && routine.streak > 0 && (!routine.executionHistory || routine.executionHistory.length === 0)) {
+    return routine.streak
+  }
+
+  const history = Array.isArray(routine.executionHistory) ? routine.executionHistory : []
+  const completedSessions = history.filter((s) => s.status === 'Completed' && s.executedAt)
+
+  if (completedSessions.length === 0) {
+    if (routine.status === 'Completed') return 1
+    return 0
+  }
+
+  // Extract unique sorted date strings using local components
+  const dateSet = new Set(
+    completedSessions.map((s) => {
+      try {
+        return getLocalDateString(s.executedAt)
+      } catch {
+        return null
+      }
+    }).filter(Boolean)
+  )
+
+  const todayStr = getLocalDateString(new Date())
+  if (routine.status === 'Completed') {
+    dateSet.add(todayStr)
+  }
+
+  if (dateSet.size === 0) return 0
+
+  const sortedDates = Array.from(dateSet).sort().reverse()
+  const today = new Date()
+  const yesterday = new Date(today)
+  yesterday.setDate(yesterday.getDate() - 1)
+  const yesterdayStr = getLocalDateString(yesterday)
+
+  // If most recent is neither today nor yesterday, streak is broken
+  const mostRecent = sortedDates[0]
+  if (mostRecent !== todayStr && mostRecent !== yesterdayStr) {
+    return 0
+  }
+
+  let streak = 0
+  let expected = new Date(mostRecent.replace(/-/g, '/'))
+
+  for (const dateStr of sortedDates) {
+    const current = new Date(dateStr.replace(/-/g, '/'))
+    const diffDays = Math.round((expected - current) / (1000 * 60 * 60 * 24))
+    if (diffDays === 0) {
+      streak += 1
+      expected.setDate(expected.getDate() - 1)
+    } else {
+      break
+    }
+  }
+
+  return streak
+}
+
+/**
+ * Computes next scheduled occurrence string for routine.
+ */
+export function formatNextOccurrence(routine) {
+  if (!routine || !routine.scheduledTime) return 'Scheduled'
+  if (routine.status === 'Completed') {
+    return `Tomorrow at ${routine.scheduledTime}`
+  }
+  return `Today at ${routine.scheduledTime}`
+}
+
+export function filterRoutines(
+  routines = [],
+  { search = '', status = 'All', period = 'All', category = 'All', frequency = 'All' } = {}
+) {
   return routines.filter((routine) => {
     // Search
     if (search.trim()) {
@@ -135,6 +259,12 @@ export function filterRoutines(routines = [], { search = '', status = 'All', per
       return false
     }
 
+    // Frequency
+    if (frequency !== 'All') {
+      const freq = routine.frequency || 'Daily'
+      if (freq !== frequency) return false
+    }
+
     return true
   })
 }
@@ -162,7 +292,11 @@ export function sortRoutines(routines = [], sortBy = 'time_asc') {
 }
 
 export function formatSecondsToTime(seconds = 0) {
-  const mins = Math.floor(seconds / 60)
+  const hrs = Math.floor(seconds / 3600)
+  const mins = Math.floor((seconds % 3600) / 60)
   const secs = seconds % 60
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+  }
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }

@@ -11,6 +11,7 @@ import RoutineStepsEditor from '../../modules/routines/components/RoutineStepsEd
 import {
   routinePeriodEnum,
   routineCategoryEnum,
+  routineFrequencyEnum,
   routineColors,
   routineIcons,
   routineSchema,
@@ -22,11 +23,11 @@ import { alertSuccess, alertError } from '../../utils/alert'
 export default function RoutineCreatePage() {
   const navigate = useNavigate()
   const [steps, setSteps] = useState([
-    { id: 'st-1', title: 'Preparation & Trigger Cue', durationMinutes: 5, description: '', completed: false },
-    { id: 'st-2', title: 'Core Execution Action', durationMinutes: 20, description: '', completed: false },
+    { id: 'st-1', title: 'Preparation & Prime', durationMinutes: 5, description: '', completed: false },
+    { id: 'st-2', title: 'Core Procedural Action', durationMinutes: 20, description: '', completed: false },
     { id: 'st-3', title: 'Session Debrief & Transition', durationMinutes: 5, description: '', completed: false },
   ])
-  const [selectedColor, setSelectedColor] = useState('indigo')
+  const [selectedColor, setSelectedColor] = useState('sage')
   const [selectedIcon, setSelectedIcon] = useState('Repeat')
   const [formErrors, setFormErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -37,6 +38,7 @@ export default function RoutineCreatePage() {
       description: '',
       scheduledTime: '07:00 AM',
       period: 'Morning',
+      frequency: 'Daily',
       category: 'Productivity',
       startDate: new Date().toISOString().split('T')[0],
       endDate: '',
@@ -89,26 +91,27 @@ export default function RoutineCreatePage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10">
+      <div className="flex items-center justify-between pb-3 border-b border-stone-200/80 dark:border-forest-700/60">
         <div className="flex items-center gap-3">
           <Link
             to="/routines"
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-surface transition"
+            className="p-2 rounded-xl text-stone-500 hover:text-forest-900 dark:hover:text-ivory-100 hover:bg-stone-100 dark:hover:bg-forest-800/60 transition"
+            title="Back to Routines"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-dark-text-primary tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black text-forest-900 dark:text-ivory-100 tracking-tight">
               Create Routine Protocol
             </h1>
-            <p className="text-xs text-slate-500 dark:text-dark-text-muted">
-              Configure scheduled trigger timing, circadian period, and step roadmap.
+            <p className="text-xs text-forest-700/70 dark:text-ivory-300/70">
+              Configure scheduled trigger timing, circadian period, frequency, and step roadmap.
             </p>
           </div>
         </div>
       </div>
 
-      <Card className="p-6 sm:p-8">
+      <Card className="p-6 sm:p-8 bg-white dark:bg-[#1a2824] border-stone-200/80 dark:border-forest-700/60">
         <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-6">
           <div className="space-y-4">
             <Input
@@ -120,14 +123,14 @@ export default function RoutineCreatePage() {
             />
 
             <Textarea
-              label="Protocol Context / Mental Blueprint"
+              label="Protocol Objective / Context"
               placeholder="Describe the cognitive, physiological, or productivity intent behind this routine..."
               rows={2}
               {...register('description')}
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Input
               label="Target Time *"
               placeholder="e.g. 06:30 AM"
@@ -139,6 +142,12 @@ export default function RoutineCreatePage() {
               label="Circadian Period *"
               options={routinePeriodEnum.map((p) => ({ value: p, label: p }))}
               {...register('period')}
+            />
+
+            <Select
+              label="Frequency *"
+              options={routineFrequencyEnum.map((f) => ({ value: f, label: f }))}
+              {...register('frequency')}
             />
 
             <Select
@@ -162,10 +171,10 @@ export default function RoutineCreatePage() {
           </div>
 
           {/* Color & Icon Selector */}
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/50 border border-slate-200/80 dark:border-dark-border space-y-4">
+          <div className="p-4 rounded-xl bg-stone-50 dark:bg-forest-800/40 border border-stone-200/80 dark:border-forest-700/60 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
-                Color Accent
+              <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-200 mb-2">
+                Color Accent (ALTERRA)
               </label>
               <div className="flex flex-wrap gap-2.5">
                 {routineColors.map((c) => (
@@ -175,8 +184,8 @@ export default function RoutineCreatePage() {
                     onClick={() => setSelectedColor(c.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
                       selectedColor === c.id
-                        ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                        : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-600 dark:text-dark-text-muted hover:border-slate-300'
+                        ? 'border-sage-500 bg-sage-500/15 text-sage-700 dark:text-sage-300 ring-2 ring-sage-500/30'
+                        : 'border-stone-200 dark:border-forest-700/60 bg-white dark:bg-[#1a2824] text-forest-700 dark:text-ivory-300 hover:border-stone-300'
                     }`}
                   >
                     <span className={`w-2.5 h-2.5 rounded-full ${c.text.replace('text-', 'bg-')}`} />
@@ -187,8 +196,8 @@ export default function RoutineCreatePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
-                Lucide Protocol Icon
+              <label className="block text-xs font-semibold text-forest-800 dark:text-ivory-200 mb-2">
+                Protocol Icon
               </label>
               <div className="flex flex-wrap gap-2">
                 {routineIcons.map((iconName) => {
@@ -201,8 +210,8 @@ export default function RoutineCreatePage() {
                       onClick={() => setSelectedIcon(iconName)}
                       className={`p-2.5 rounded-xl border transition ${
                         isSelected
-                          ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                          : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                          ? 'border-sage-500 bg-sage-500/15 text-sage-700 dark:text-sage-300 ring-2 ring-sage-500/30'
+                          : 'border-stone-200 dark:border-forest-700/60 bg-white dark:bg-[#1a2824] text-stone-500 hover:text-forest-900 dark:hover:text-white'
                       }`}
                       title={iconName}
                     >
@@ -216,7 +225,7 @@ export default function RoutineCreatePage() {
 
           <RoutineStepsEditor steps={steps} onChange={setSteps} />
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-100 dark:border-forest-700/60">
             <Button type="button" variant="ghost" onClick={() => navigate('/routines')} disabled={isSubmitting}>
               Cancel
             </Button>
