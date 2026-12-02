@@ -46,7 +46,6 @@ const NAV_SECTIONS = [
   { id: 'distractions', label: 'Distractions', icon: AlertTriangle },
   { id: 'history', label: 'Focus History', icon: History },
   { id: 'statistics', label: 'Statistics', icon: BarChart3 },
-  { id: 'settings', label: 'Settings', icon: SettingsIcon },
 ]
 
 const SOUNDSCAPES = [
@@ -81,13 +80,13 @@ export default function FocusPage() {
   const [customMinutes, setCustomMinutes] = useState(45)
   const [customSeconds, setCustomSeconds] = useState(0)
   const [showCustomModal, setShowCustomModal] = useState(false)
-  const [durationMinutes, setDurationMinutes] = useState(() => focusService.getSettings().focusDuration)
+  const [durationMinutes, setDurationMinutes] = useState(15)
   const [status, setStatus] = useState('Ready') // Ready | Running | Paused | Completed
-  const [timeLeftSec, setTimeLeftSec] = useState(() => focusService.getSettings().focusDuration * 60)
+  const [timeLeftSec, setTimeLeftSec] = useState(15 * 60)
 
   // Timestamp refs for accurate background-tab timing (paused time excluded)
   const endTimeMsRef = useRef(null)
-  const remainingMsRef = useRef(focusService.getSettings().focusDuration * 60 * 1000)
+  const remainingMsRef = useRef(15 * 60 * 1000)
   const sessionStartIsoRef = useRef(null)
   const activeRunStartMsRef = useRef(null)
   const accumulatedFocusMsRef = useRef(0)
@@ -194,13 +193,12 @@ export default function FocusPage() {
 
   const getModeDuration = useCallback(
     (targetMode) => {
-      if (targetMode === 'Pomodoro') return settings.focusDuration
-      if (targetMode === 'Deep Sprint') return settings.deepDuration
-      if (targetMode === 'Short Break') return settings.shortBreakDuration
-      if (targetMode === 'Long Break') return settings.longBreakDuration
-      return Math.max(1, Math.min(180, Number(customMinutes) || 30))
+      if (targetMode === 'Pomodoro') return 15
+      if (targetMode === 'Short Break') return 30
+      if (targetMode === 'Long Break') return 60
+      return Math.max(1, (Number(customHours) || 0) * 60 + (Number(customMinutes) || 0))
     },
-    [settings, customMinutes]
+    [customHours, customMinutes]
   )
 
   const persistTimerSnapshot = useCallback(
@@ -395,11 +393,12 @@ export default function FocusPage() {
       (status === 'Running' && activeRunStartMsRef.current ? Date.now() - activeRunStartMsRef.current : 0)
 
     if (elapsedMs >= 15000 || distractions.length > 0 || sessionNotes.trim()) {
-      const confirmed = await alertConfirm(
-        'Stop Focus Session?',
-        'Stopping now will discard this uncompleted session.'
-      )
-      if (!confirmed) return
+      const result = await alertConfirm({
+        title: 'Stop Focus Session?',
+        text: 'Stopping now will discard this uncompleted session.',
+        confirmText: 'Yes, stop',
+      })
+      if (!result?.isConfirmed) return
     }
 
     endTimeMsRef.current = null
@@ -571,7 +570,7 @@ export default function FocusPage() {
     status === 'Running' ? 'success' : status === 'Paused' ? 'warning' : status === 'Completed' ? 'primary' : 'default'
 
   return (
-    <div className="space-y-6 animate-fade-in max-w-6xl mx-auto pb-10">
+    <div className="space-y-6 animate-fade-in max-w-6xl mx-auto">
       {/* Header */}
       {!focusMode && (
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/40 pb-5">
@@ -655,8 +654,8 @@ export default function FocusPage() {
                 type="button"
                 onClick={() => setActiveSection(sec.id)}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${active
-                    ? 'bg-primary text-primary-foreground shadow-sm'
-                    : 'bg-card border border-border/60 text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'bg-card border border-border/60 text-muted-foreground hover:text-foreground hover:bg-muted/50'
                   }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -671,10 +670,10 @@ export default function FocusPage() {
       {(focusMode || activeSection === 'dashboard' || activeSection === 'timer') && (
         <div
           className={`grid grid-cols-1 ${focusMode
-              ? 'max-w-xl mx-auto'
-              : activeSection === 'timer'
-                ? 'max-w-2xl mx-auto'
-                : 'md:grid-cols-2 lg:grid-cols-12'
+            ? 'max-w-xl mx-auto'
+            : activeSection === 'timer'
+              ? 'max-w-2xl mx-auto'
+              : 'md:grid-cols-2 lg:grid-cols-12'
             } gap-6 items-stretch`}
         >
           {/* LEFT COLUMN: Circular Timer + Focus History */}
@@ -782,8 +781,8 @@ export default function FocusPage() {
                     disabled={status === 'Running' || status === 'Paused'}
                     onClick={() => handleSelectMode(m.id)}
                     className={`px-2 py-1 rounded-full text-[10.5px] font-semibold whitespace-nowrap transition-all disabled:opacity-50 ${mode === m.id
-                        ? 'bg-primary/25 text-foreground shadow-sm'
-                        : 'text-muted-foreground hover:text-foreground'
+                      ? 'bg-primary/25 text-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
                       }`}
                   >
                     {m.label}
@@ -842,9 +841,9 @@ export default function FocusPage() {
           {!focusMode && activeSection === 'dashboard' && (
             <div className="md:col-span-1 lg:col-span-4 flex flex-col gap-6 h-full">
               {/* Goal / Task Integration & Focus Sessions */}
-              <Card className="p-5 bg-card/85 backdrop-blur-md border-border/60 space-y-4">
+              <Card className=" bg-card/85 backdrop-blur-md border-border/60 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-foreground">Goal / Task Integration</h2>
+                  <h2 className="text-sm font-bold text-foreground pb-2">Goal / Task Integration</h2>
                   <span className="px-2 py-0.5 rounded-md bg-muted/60 text-xs font-mono text-foreground">
                     {stats.sessionCount}
                   </span>
@@ -884,7 +883,7 @@ export default function FocusPage() {
                     className="w-full px-3 py-2 rounded-xl border border-border bg-background text-xs text-foreground"
                   />
                 </div>
-                <div className="pt-2 border-t border-border/40 space-y-1.5">
+                <div className="pt-3 border-border/40 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">Daily Target</span>
                     <span className="font-semibold text-foreground">
@@ -902,7 +901,7 @@ export default function FocusPage() {
 
               {/* Focus Calendar & Streak */}
               <Card
-                className="p-5 bg-card/85 backdrop-blur-md border-border/60 flex-1"
+                className="bg-card/85 backdrop-blur-md border-border/60 flex-1"
                 bodyClassName="h-full flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
@@ -913,45 +912,51 @@ export default function FocusPage() {
                     {nowDate.toLocaleString(undefined, { month: 'short', year: 'numeric' })}
                   </span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center flex-1">
-                  <div className="sm:col-span-5 space-y-2">
-                    <div className="text-2xl font-extrabold leading-tight text-foreground">
-                      {stats.streak} DAYS
-                      <br />
-                      STREAK 🔥
+
+                {/* Calendar - Top */}
+                <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] text-muted-foreground font-mono flex-1">
+                  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                    <div key={`${d}-${i}`} className="py-1 font-semibold">
+                      {d}
                     </div>
-                    <div className="text-xs text-muted-foreground">
-                      This Month: {stats.monthlyMinutes}m
-                    </div>
-                  </div>
-                  <div className="sm:col-span-7 grid grid-cols-7 gap-1.5 text-center text-[11px] text-muted-foreground font-mono">
-                    {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-                      <div key={`${d}-${i}`} className="py-1 font-semibold">
-                        {d}
+                  ))}
+
+                  {Array.from({ length: firstDay }).map((_, idx) => (
+                    <div key={`dash-empty-${idx}`} />
+                  ))}
+
+                  {Array.from({ length: daysInMonth }).map((_, idx) => {
+                    const day = idx + 1
+                    const key = `${monthPrefix}-${String(day).padStart(2, '0')}`
+                    const entry = stats.calendarMap[key]
+
+                    return (
+                      <div
+                        key={key}
+                        title={entry ? `${entry.sessions} session(s), ${entry.minutes}m` : 'No sessions'}
+                        className={`py-1.5 rounded-full text-xs font-semibold ${entry
+                            ? 'bg-[#c5944f]/30 text-[#e8c992] border border-[#c5944f]/60'
+                            : 'text-muted-foreground'
+                          }`}
+                      >
+                        {day}
                       </div>
-                    ))}
-                    {Array.from({ length: firstDay }).map((_, idx) => (
-                      <div key={`dash-empty-${idx}`} />
-                    ))}
-                    {Array.from({ length: daysInMonth }).map((_, idx) => {
-                      const day = idx + 1
-                      const key = `${monthPrefix}-${String(day).padStart(2, '0')}`
-                      const entry = stats.calendarMap[key]
-                      return (
-                        <div
-                          key={key}
-                          title={entry ? `${entry.sessions} session(s), ${entry.minutes}m` : 'No sessions'}
-                          className={`py-1.5 rounded-full text-xs font-semibold ${entry
-                              ? 'bg-[#c5944f]/30 text-[#e8c992] border border-[#c5944f]/60'
-                              : 'text-muted-foreground'
-                            }`}
-                        >
-                          {day}
-                        </div>
-                      )
-                    })}
+                    )
+                  })}
+                </div>
+
+                {/* Streak - Bottom, Single Line */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-2xl font-extrabold leading-tight text-foreground">
+                    {stats.streak} DAYS STREAK 🔥
+                  </div>
+
+                  <div className="text-xs text-muted-foreground whitespace-nowrap">
+                    This Month: {stats.monthlyMinutes}m
                   </div>
                 </div>
+
+                {/* Footer */}
                 <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs text-muted-foreground">
                   <span>Active days: {Object.keys(stats.calendarMap).length}</span>
                   <span>Total: {stats.sessionCount} sessions</span>
@@ -1010,30 +1015,27 @@ export default function FocusPage() {
                     </button>
                   </div>
                   <form onSubmit={handleAddDistraction} className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={distractionInput}
-                    onChange={(e) => setDistractionInput(e.target.value)}
-                    placeholder="Log Distraction..."
-                    className="flex-1 px-3 py-1.5 rounded-xl border border-border bg-background text-xs text-foreground"
-                  />
-                  <Button type="submit" variant="outline" size="sm">
-                    Add
-                  </Button>
-                </form>
+                    <input
+                      type="text"
+                      value={distractionInput}
+                      onChange={(e) => setDistractionInput(e.target.value)}
+                      placeholder="Log Distraction..."
+                      className="flex-1 px-3 py-1.5 rounded-xl border border-border bg-background text-xs text-foreground"
+                    />
+                    <Button type="submit" variant="outline" size="sm">
+                      Add
+                    </Button>
+                  </form>
                 </div>
               </Card>
 
               {/* Focus Sounds */}
-              <Card className="p-5 bg-card/85 backdrop-blur-md border-border/60 space-y-4">
+              <Card className="bg-card/85 backdrop-blur-md border-border/60 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-sm font-bold text-foreground">Focus Sounds</h2>
-                    <p className="text-[11px] text-muted-foreground">
-                      Synthesized soundscapes (Web Audio API)
-                    </p>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -1063,7 +1065,7 @@ export default function FocusPage() {
                   </p>
                 ) : (
                   <>
-                    <div className="grid grid-cols-4 gap-2.5">
+                    <div className="grid grid-cols-4 gap-3 py-4">
                       {SOUNDSCAPES.map((s) => {
                         const playing = activeSound === s.id && isSoundPlaying
                         const Icon = s.icon
@@ -1077,8 +1079,8 @@ export default function FocusPage() {
                           >
                             <div
                               className={`w-full aspect-[4/3] rounded-xl bg-gradient-to-br ${s.bg} flex items-center justify-center border transition-all ${playing
-                                  ? 'border-[#e8c992] ring-2 ring-[#e8c992]/40 scale-[1.02]'
-                                  : 'border-border/50 group-hover:border-border'
+                                ? 'border-[#e8c992] ring-2 ring-[#e8c992]/40 scale-[1.02]'
+                                : 'border-border/50 group-hover:border-border'
                                 }`}
                             >
                               <Icon className="w-5 h-5 text-white/90 drop-shadow" />
@@ -1093,7 +1095,7 @@ export default function FocusPage() {
                         )
                       })}
                     </div>
-                    <div className="flex items-center gap-2.5 pt-1">
+                    <div className="flex items-center gap-2.5">
                       <Volume2 className="w-4 h-4 text-muted-foreground shrink-0" />
                       <input
                         aria-label="Sound volume"
@@ -1110,18 +1112,18 @@ export default function FocusPage() {
                 )}
               </Card>
 
-              {/* Telemetry Summary */}
-              <Card className="p-5 bg-card/85 backdrop-blur-md border-border/60 flex-1 flex flex-col justify-center">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between py-1.5 border-b border-border/40">
+              {/* Telemetry Summary */} 
+              <Card className="bg-card/85 backdrop-blur-md border-border/60 flex-1 flex flex-col justify-center">
+                <div>
+                  <div className="flex items-center justify-between py-2 border-b border-border/40">
                     <span className="text-xs text-muted-foreground">Daily Focus Time</span>
                     <span className="text-sm font-bold text-foreground">{stats.dailyMinutes}m</span>
                   </div>
-                  <div className="flex items-center justify-between py-1.5 border-b border-border/40">
+                  <div className="flex items-center justify-between py-2 border-b border-border/40">
                     <span className="text-xs text-muted-foreground">Focus Streak</span>
                     <span className="text-sm font-bold text-foreground">{stats.streak} days</span>
                   </div>
-                  <div className="flex items-center justify-between py-1.5">
+                  <div className="flex items-center justify-between py-2">
                     <span className="text-xs text-muted-foreground">Completed Blocks</span>
                     <span className="text-sm font-bold text-foreground">{stats.sessionCount}</span>
                   </div>
@@ -1362,8 +1364,8 @@ export default function FocusPage() {
                     key={key}
                     title={entry ? `${entry.sessions} session(s), ${entry.minutes}m` : 'No sessions'}
                     className={`py-2 rounded-lg text-xs font-semibold border ${entry
-                        ? 'bg-primary/20 border-primary/50 text-primary'
-                        : 'bg-muted/20 border-border/40 text-muted-foreground'
+                      ? 'bg-primary/20 border-primary/50 text-primary'
+                      : 'bg-muted/20 border-border/40 text-muted-foreground'
                       }`}
                   >
                     {day}
