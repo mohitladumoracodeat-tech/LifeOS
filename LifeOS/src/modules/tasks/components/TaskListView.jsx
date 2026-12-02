@@ -108,7 +108,7 @@ export default function TaskListView({
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-white px-2 py-1"
+              className="text-xs text-muted-foreground hover:text-muted-foreground dark:hover:text-white px-2 py-1"
             >
               Clear
             </button>
@@ -117,17 +117,17 @@ export default function TaskListView({
       )}
 
       {/* Tasks Table List */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-dark-border bg-white dark:bg-dark-card shadow-subtle">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-subtle">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-200/80 dark:border-dark-border bg-slate-50/70 dark:bg-dark-surface/60 text-slate-500 dark:text-dark-text-secondary">
+              <tr className="border-b border-border bg-muted/70 text-muted-foreground">
                 <th className="py-3 px-4 w-10">
                   <input
                     type="checkbox"
                     checked={isAllSelected}
                     onChange={handleSelectAll}
-                    className="w-4 h-4 rounded text-brand-500 border-slate-300 focus:ring-brand-500 cursor-pointer"
+                    className="w-4 h-4 rounded text-brand-500 border-border focus:ring-brand-500 cursor-pointer"
                   />
                 </th>
                 <th className="py-3 px-4 font-semibold uppercase tracking-wider">Objective</th>
@@ -155,7 +155,7 @@ export default function TaskListView({
                     className={`transition-colors ${
                       isSelected
                         ? 'bg-brand-500/5 dark:bg-brand-500/10'
-                        : 'hover:bg-slate-50/60 dark:hover:bg-dark-surface/40'
+                        : 'hover:bg-muted/60 dark:hover:bg-dark-surface/40'
                     }`}
                   >
                     {/* Checkbox */}
@@ -164,7 +164,7 @@ export default function TaskListView({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => handleToggleSelect(task.id)}
-                        className="w-4 h-4 rounded text-brand-500 border-slate-300 focus:ring-brand-500 cursor-pointer"
+                        className="w-4 h-4 rounded text-brand-500 border-border focus:ring-brand-500 cursor-pointer"
                       />
                     </td>
 
@@ -177,7 +177,7 @@ export default function TaskListView({
                           className={`w-4 h-4 rounded-md flex items-center justify-center border transition-colors shrink-0 ${
                             task.status === 'Completed'
                               ? 'bg-emerald-500 border-emerald-500 text-white'
-                              : 'border-slate-300 dark:border-dark-border hover:border-brand-500'
+                              : 'border-border hover:border-brand-500'
                           }`}
                         >
                           {task.status === 'Completed' && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -188,14 +188,14 @@ export default function TaskListView({
                             to={`/tasks/${task.id}`}
                             className={`font-semibold hover:text-brand-500 transition-colors block truncate max-w-sm ${
                               task.status === 'Completed'
-                                ? 'line-through text-slate-400 dark:text-dark-text-muted'
-                                : 'text-slate-900 dark:text-dark-text-primary'
+                                ? 'line-through text-muted-foreground'
+                                : 'text-foreground'
                             }`}
                           >
                             {task.title}
                           </Link>
                           {task.description && (
-                            <p className="text-[10px] text-slate-400 truncate max-w-xs mt-0.5">
+                            <p className="text-[10px] text-muted-foreground truncate max-w-xs mt-0.5">
                               {task.description}
                             </p>
                           )}
@@ -227,8 +227,8 @@ export default function TaskListView({
                     {/* Due Date */}
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-1.5 font-mono text-[11px]">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                        <span className={isOverdue ? 'text-rose-500 font-bold' : 'text-slate-600 dark:text-dark-text-secondary'}>
+                        <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
+                        <span className={isOverdue ? 'text-rose-500 font-bold' : 'text-muted-foreground'}>
                           {task.dueDate}
                         </span>
                       </div>
@@ -237,7 +237,7 @@ export default function TaskListView({
                     {/* Subtasks */}
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       {totalSubs > 0 ? (
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+                        <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
                           <ListTodo className="w-3.5 h-3.5 text-brand-500" />
                           <span>
                             {completedSubs}/{totalSubs}
@@ -256,7 +256,7 @@ export default function TaskListView({
                         trigger={
                           <button
                             type="button"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors"
+                            className="p-1.5 rounded-lg text-muted-foreground hover:text-slate-700 dark:hover:text-white hover:bg-muted/60 dark:hover:bg-dark-surface transition-colors"
                           >
                             <MoreVertical className="w-4 h-4" />
                           </button>

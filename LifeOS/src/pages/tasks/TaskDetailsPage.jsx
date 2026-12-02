@@ -196,10 +196,10 @@ export default function TaskDetailsPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Navigation & Action Controls Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-white/70 dark:bg-dark-card/70 border border-slate-200/80 dark:border-dark-border shadow-subtle backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-card/70 border border-border shadow-subtle backdrop-blur-md">
         <Link
           to="/tasks"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-brand-500 dark:text-dark-text-muted dark:hover:text-brand-400 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-brand-500 dark:text-dark-text-muted dark:hover:text-brand-400 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Tasks Matrix
         </Link>
@@ -240,7 +240,7 @@ export default function TaskDetailsPage() {
       </div>
 
       {/* Main Task Header Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/80 dark:border-dark-border shadow-subtle relative overflow-hidden">
+      <div className="p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-subtle relative overflow-hidden">
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-md border ${categoryClasses}`}>
@@ -264,25 +264,25 @@ export default function TaskDetailsPage() {
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-dark-text-primary">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
             {task.title}
           </h1>
 
           {task.description && (
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-dark-text-secondary max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
               {task.description}
             </p>
           )}
 
           {/* Quick Dates Ribbon */}
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-muted-foreground">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-sage-600 dark:text-sage-400" />
-              <span>Due: <strong className={isOverdue ? 'text-rose-500' : 'text-slate-800 dark:text-dark-text-primary'}>{task.dueDate}</strong></span>
+              <span>Due: <strong className={isOverdue ? 'text-rose-500' : 'text-foreground'}>{task.dueDate}</strong></span>
             </div>
             {task.startTime && (
               <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <Clock className="w-3.5 h-3.5 text-muted-foreground" />
                 <span>Window: {task.startTime} – {task.endTime || 'End of Day'}</span>
               </div>
             )}
@@ -322,7 +322,7 @@ export default function TaskDetailsPage() {
 
               {/* Subtask items */}
               {totalSubtasks === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-4">
+                <p className="text-xs text-muted-foreground text-center py-4">
                   No subtasks defined for this task.
                 </p>
               ) : (
@@ -333,21 +333,21 @@ export default function TaskDetailsPage() {
                       onClick={() => handleToggleSubtask(st.id)}
                       className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                         st.completed
-                          ? 'bg-slate-50/50 dark:bg-dark-surface/40 border-slate-100 dark:border-dark-border/40'
-                          : 'bg-white dark:bg-dark-surface/80 border-slate-200/80 dark:border-dark-border hover:border-brand-500/40'
+                          ? 'bg-muted/70 border-border'
+                          : 'bg-card border-border hover:border-brand-500/40'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={st.completed}
                         onChange={() => {}}
-                        className="w-4 h-4 rounded text-brand-500 border-slate-300 focus:ring-brand-500 cursor-pointer"
+                        className="w-4 h-4 rounded text-brand-500 border-border focus:ring-brand-500 cursor-pointer"
                       />
                       <span
                         className={`text-xs font-medium flex-1 ${
                           st.completed
-                            ? 'line-through text-slate-400 dark:text-dark-text-muted'
-                            : 'text-slate-800 dark:text-dark-text-primary'
+                            ? 'line-through text-muted-foreground'
+                            : 'text-foreground'
                         }`}
                       >
                         {st.title}
@@ -364,7 +364,7 @@ export default function TaskDetailsPage() {
                   value={newSubtaskTitle}
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
                   placeholder="Add another checkpoint milestone..."
-                  className="flex-1 bg-slate-50 dark:bg-dark-surface text-xs text-slate-900 dark:text-dark-text-primary px-3 py-2.5 rounded-xl border border-slate-200 dark:border-dark-border outline-none focus:border-brand-500"
+                  className="flex-1 bg-muted/70 text-xs text-foreground px-3 py-2.5 rounded-xl border border-border outline-none focus:border-brand-500"
                 />
                 <Button type="submit" size="sm" icon={Plus}>
                   Add
@@ -380,11 +380,11 @@ export default function TaskDetailsPage() {
             icon={FileText}
           >
             {task.notes ? (
-              <div className="p-4 rounded-xl bg-slate-50/70 dark:bg-dark-surface/50 border border-slate-100 dark:border-dark-border/60 text-xs text-slate-700 dark:text-dark-text-secondary leading-relaxed whitespace-pre-wrap font-sans">
+              <div className="p-4 rounded-xl bg-muted/70 border border-border text-xs text-foreground/90 leading-relaxed whitespace-pre-wrap font-sans">
                 {task.notes}
               </div>
             ) : (
-              <p className="text-xs text-slate-400 italic">No notes logged for this task.</p>
+              <p className="text-xs text-muted-foreground italic">No notes logged for this task.</p>
             )}
           </Card>
         </div>
@@ -409,10 +409,10 @@ export default function TaskDetailsPage() {
                       <Activity className="w-2.5 h-2.5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-medium text-slate-800 dark:text-dark-text-primary">
+                      <p className="text-xs font-medium text-foreground">
                         {act.description}
                       </p>
-                      <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <p className="text-[10px] text-muted-foreground font-mono mt-0.5">
                         {formattedDate} at {formattedTime}
                       </p>
                     </div>
@@ -425,31 +425,31 @@ export default function TaskDetailsPage() {
           {/* Metadata Card */}
           <Card title="Task Metadata" icon={Shield}>
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-dark-border/50">
-                <span className="text-slate-400">Node Identifier</span>
+              <div className="flex items-center justify-between pb-2 border-b border-border">
+                <span className="text-muted-foreground">Node Identifier</span>
                 <span className="font-mono text-[11px] font-semibold text-brand-500">{task.id}</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-dark-border/50">
-                <span className="text-slate-400">Created At</span>
-                <span className="font-mono text-[11px] text-slate-700 dark:text-dark-text-secondary">
+              <div className="flex items-center justify-between pb-2 border-b border-border">
+                <span className="text-muted-foreground">Created At</span>
+                <span className="font-mono text-[11px] text-foreground/90">
                   {new Date(task.createdAt).toLocaleDateString()}
                 </span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-dark-border/50">
-                <span className="text-slate-400">Last Modified</span>
-                <span className="font-mono text-[11px] text-slate-700 dark:text-dark-text-secondary">
+              <div className="flex items-center justify-between pb-2 border-b border-border">
+                <span className="text-muted-foreground">Last Modified</span>
+                <span className="font-mono text-[11px] text-foreground/90">
                   {new Date(task.updatedAt).toLocaleDateString()}
                 </span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-dark-border/50">
-                <span className="text-slate-400">Data Persistence</span>
+              <div className="flex items-center justify-between pb-2 border-b border-border">
+                <span className="text-muted-foreground">Data Persistence</span>
                 <Badge size="sm" variant="neon">Local Matrix DB</Badge>
               </div>
 
               {/* Tags */}
               {task.tags && task.tags.length > 0 && (
                 <div className="pt-2">
-                  <span className="text-[11px] text-slate-400 block mb-1.5 flex items-center gap-1">
+                  <span className="text-[11px] text-muted-foreground block mb-1.5 flex items-center gap-1">
                     <Tag className="w-3 h-3" /> Associated Tags:
                   </span>
                   <div className="flex flex-wrap gap-1">

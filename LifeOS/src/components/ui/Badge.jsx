@@ -14,7 +14,7 @@ export default function Badge({
 
   const variantStyles = {
     default:
-      'bg-ivory-100 dark:bg-dark-surface text-forest-500 dark:text-dark-text-secondary border border-slate-200/80 dark:border-dark-border',
+      'bg-ivory-100 dark:bg-dark-surface text-forest-500 dark:text-dark-text-secondary border border-border',
     primary:
       'bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/20',
     sage:

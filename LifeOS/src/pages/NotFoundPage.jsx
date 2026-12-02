@@ -16,10 +16,10 @@ export default function NotFoundPage() {
         404 • ROUTE_NOT_LOCATED
       </span>
 
-      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-dark-text-primary mb-2">
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground mb-2">
         Coordinates Unreachable
       </h1>
-      <p className="text-xs sm:text-sm text-slate-500 dark:text-dark-text-muted max-w-md leading-relaxed mb-6">
+      <p className="text-xs sm:text-sm text-muted-foreground max-w-md leading-relaxed mb-6">
         The requested matrix vector does not correspond to an existing LifeOS node. Please verify your destination path.
       </p>
 

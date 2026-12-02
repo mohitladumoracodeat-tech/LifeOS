@@ -79,7 +79,7 @@ export default function Modal({
 
         {/* Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 px-6 py-4 bg-slate-50/70 dark:bg-dark-surface/60 border-t border-slate-100 dark:border-dark-border/60">
+          <div className="flex items-center justify-end gap-3 px-6 py-4 bg-muted/70 border-t border-border">
             {footer}
           </div>
         )}

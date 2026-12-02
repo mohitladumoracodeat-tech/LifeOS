@@ -48,26 +48,18 @@ export default function Navbar() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // 18 Core Navigation Modules mapped directly to real application routes
+  // 10 Primary Navigation Modules mapped directly to real application routes
   const navModules = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { name: 'Tasks', path: '/tasks', icon: CheckSquare },
-    { name: 'Routines', path: '/routines', icon: Repeat },
-    { name: 'Habits', path: '/habits', icon: Flame },
+    { name: 'Habits & Routines', path: '/habits', icon: Flame },
     { name: 'Calendar', path: '/calendar', icon: Calendar },
     { name: 'Goals', path: '/goals', icon: Target },
     { name: 'Notes', path: '/notes', icon: FileText },
-    { name: 'Journal', path: '/journal', icon: BookOpen },
-    { name: 'Shopping', path: '/shopping', icon: ShoppingBag },
-    { name: 'Health', path: '/health', icon: Activity },
     { name: 'Focus', path: '/focus', icon: Compass },
-    { name: 'Finance', path: '/finance', icon: Wallet },
-    { name: 'Reminders', path: '/reminders', icon: BellRing },
     { name: 'AI Assistant', path: '/assistant', icon: Sparkles },
     { name: 'Analytics', path: '/analytics', icon: TrendingUp },
-    { name: 'Rewards', path: '/rewards', icon: Award },
-    { name: 'Settings', path: '/settings', icon: Settings },
-    { name: 'Profile', path: '/profile', icon: User },
+    { name: 'Settings & Profile', path: '/settings', icon: Settings },
   ]
 
   // Load real notifications from localStorage or fallback to clean empty state
@@ -217,22 +209,22 @@ export default function Navbar() {
           </Link>
 
           {/* Center: Global Search Input / Command Palette Trigger */}
-          <div className="flex-1 max-w-xl mx-2 sm:mx-6">
-            <form onSubmit={handleSearchSubmit} className="relative w-full">
+          <div className="flex-1 min-w-0 max-w-xl mx-1 sm:mx-6 overflow-hidden">
+            <form onSubmit={handleSearchSubmit} className="relative w-full min-w-0">
               <div
                 onClick={() => setIsSearchOpen(true)}
-                className="w-full flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-forest-500/15 dark:border-white/10 bg-white/70 dark:bg-dark-surface/70 text-forest-500 dark:text-dark-text-primary hover:border-brand-500/50 hover:bg-white dark:hover:bg-dark-surface cursor-pointer transition-all duration-200 shadow-subtle group"
+                className="w-full min-w-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-card/70 text-foreground hover:border-primary/50 hover:bg-card cursor-pointer transition-all duration-200 shadow-subtle group"
                 role="search"
                 aria-label="Search LifeOS modules, tasks, and telemetry"
               >
-                <Search className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
+                <Search className="w-4 h-4 text-primary shrink-0 group-hover:scale-110 transition-transform duration-200" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setIsSearchOpen(true)}
-                  placeholder="Search modules, tasks, telemetry..."
-                  className="w-full bg-transparent text-xs sm:text-sm text-forest-900 dark:text-dark-text-primary placeholder:text-forest-500/50 dark:placeholder:text-dark-text-muted outline-none cursor-pointer"
+                  placeholder="Search..."
+                  className="w-full min-w-0 bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none cursor-pointer"
                   readOnly
                 />
                 <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-ivory-100 dark:bg-dark-card border border-forest-500/15 dark:border-dark-border text-[10px] font-mono text-forest-700 dark:text-dark-text-muted shadow-xs shrink-0 tracking-wider">
@@ -271,7 +263,7 @@ export default function Navbar() {
               trigger={
                 <button
                   type="button"
-                  className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-forest-500/15 dark:border-white/10 bg-white/70 dark:bg-dark-surface/70 text-forest-700 dark:text-dark-text-secondary hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-500/40 transition-all duration-200 active:scale-95"
+                  className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-forest-500/15 dark:border-white/10 bg-card/70 text-forest-700 dark:text-dark-text-secondary hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-500/40 transition-all duration-200 active:scale-95"
                   aria-label="View system notifications"
                 >
                   <Bell className="w-4 h-4" />
@@ -400,7 +392,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => scrollNav('left')}
-                className="pointer-events-auto w-7 h-7 rounded-full bg-white/90 dark:bg-dark-card/90 border border-forest-500/15 dark:border-white/10 flex items-center justify-center text-forest-800 dark:text-dark-text-primary shadow-subtle hover:bg-brand-500/15 hover:border-brand-500/50 hover:scale-105 active:scale-95 transition-all duration-150"
+                className="pointer-events-auto w-7 h-7 rounded-full bg-card/90 border border-forest-500/15 dark:border-white/10 flex items-center justify-center text-forest-800 dark:text-dark-text-primary shadow-subtle hover:bg-brand-500/15 hover:border-brand-500/50 hover:scale-105 active:scale-95 transition-all duration-150"
                 aria-label="Scroll modules left"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -455,7 +447,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => scrollNav('right')}
-                className="pointer-events-auto w-7 h-7 rounded-full bg-white/90 dark:bg-dark-card/90 border border-forest-500/15 dark:border-white/10 flex items-center justify-center text-forest-800 dark:text-dark-text-primary shadow-subtle hover:bg-brand-500/15 hover:border-brand-500/50 hover:scale-105 active:scale-95 transition-all duration-150"
+                className="pointer-events-auto w-7 h-7 rounded-full bg-card/90 border border-forest-500/15 dark:border-white/10 flex items-center justify-center text-forest-800 dark:text-dark-text-primary shadow-subtle hover:bg-brand-500/15 hover:border-brand-500/50 hover:scale-105 active:scale-95 transition-all duration-150"
                 aria-label="Scroll modules right"
               >
                 <ChevronRight className="w-4 h-4" />

@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
           <p className="text-xs font-semibold text-brand-600 dark:text-brand-400">
             Check your transmission inbox
           </p>
-          <p className="text-xs text-slate-500 dark:text-dark-text-muted">
+          <p className="text-xs text-muted-foreground">
             Follow the link in your email or proceed to the reset verification terminal.
           </p>
           <Link to="/reset-password">

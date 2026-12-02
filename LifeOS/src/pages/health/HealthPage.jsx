@@ -117,10 +117,10 @@ export default function HealthPage() {
         <Card className="p-6 bg-card/70 backdrop-blur-sm border-border/60">
           <div className="flex items-center justify-between mb-4">
             <span className="font-bold text-foreground flex items-center gap-2">
-              <Moon className="w-5 h-5 text-indigo-400" />
+              <Moon className="w-5 h-5 text-primary" />
               Sleep Quality
             </span>
-            <span className="font-mono text-xs text-indigo-400 font-bold">{data.sleepQuality}</span>
+            <span className="font-mono text-xs text-primary font-bold">{data.sleepQuality}</span>
           </div>
           <div className="text-3xl font-black font-mono text-foreground mb-1">
             {data.sleepHours} hrs

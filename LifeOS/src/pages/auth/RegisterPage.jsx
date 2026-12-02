@@ -106,7 +106,7 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <div className="mt-6 pt-5 border-t border-slate-100 dark:border-dark-border text-center text-xs text-slate-500 dark:text-dark-text-muted">
+      <div className="mt-6 pt-5 border-t border-border text-center text-xs text-muted-foreground">
         Already registered?{' '}
         <Link to="/login" className="font-semibold text-brand-500 hover:text-brand-600">
           Sign In

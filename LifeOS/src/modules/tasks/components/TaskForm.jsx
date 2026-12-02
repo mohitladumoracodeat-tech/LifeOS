@@ -236,14 +236,14 @@ export default function TaskForm({
       </div>
 
       {/* Subtasks Checklist Builder */}
-      <div className="space-y-3 p-4 rounded-2xl bg-slate-50/70 dark:bg-dark-surface/60 border border-slate-200/80 dark:border-dark-border">
+      <div className="space-y-3 p-4 rounded-2xl bg-muted/70 border border-border">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-semibold text-slate-700 dark:text-dark-text-secondary flex items-center gap-1.5">
+          <label className="text-xs font-semibold text-foreground/90 flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-brand-500" />
             <span>Subtask Milestones ({subtasks.length})</span>
           </label>
           {subtasks.length > 0 && (
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-muted-foreground">
               {subtasks.filter((s) => s.completed).length} of {subtasks.length} Completed
             </span>
           )}
@@ -255,20 +255,20 @@ export default function TaskForm({
             {subtasks.map((st) => (
               <div
                 key={st.id}
-                className="flex items-center justify-between gap-3 p-2 rounded-xl bg-white dark:bg-dark-card border border-slate-200/60 dark:border-dark-border/60 group"
+                className="flex items-center justify-between gap-3 p-2 rounded-xl bg-card border border-border group"
               >
                 <label className="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={st.completed}
                     onChange={() => handleToggleSubtask(st.id)}
-                    className="w-4 h-4 rounded text-brand-500 border-slate-300 focus:ring-brand-500"
+                    className="w-4 h-4 rounded text-brand-500 border-border focus:ring-brand-500"
                   />
                   <span
                     className={`text-xs truncate ${
                       st.completed
-                        ? 'line-through text-slate-400 dark:text-dark-text-muted'
-                        : 'text-slate-800 dark:text-dark-text-primary'
+                        ? 'line-through text-muted-foreground'
+                        : 'text-foreground'
                     }`}
                   >
                     {st.title}
@@ -277,7 +277,7 @@ export default function TaskForm({
                 <button
                   type="button"
                   onClick={() => handleRemoveSubtask(st.id)}
-                  className="text-slate-400 hover:text-rose-500 transition-colors p-1"
+                  className="text-muted-foreground hover:text-rose-500 transition-colors p-1"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -299,7 +299,7 @@ export default function TaskForm({
               }
             }}
             placeholder="Add subtask checkpoint and press Enter..."
-            className="flex-1 bg-white dark:bg-dark-card text-xs text-slate-900 dark:text-dark-text-primary px-3 py-2 rounded-xl border border-slate-200 dark:border-dark-border outline-none focus:border-brand-500"
+            className="flex-1 bg-card text-xs text-foreground px-3 py-2 rounded-xl border border-border outline-none focus:border-brand-500"
           />
           <Button
             type="button"
@@ -315,11 +315,11 @@ export default function TaskForm({
 
       {/* Tags Input */}
       <div className="space-y-2">
-        <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary flex items-center gap-1.5">
+        <label className="block text-xs font-semibold text-foreground/90 flex items-center gap-1.5">
           <Tag className="w-3.5 h-3.5 text-brand-500" />
           <span>Tags & Labels (Press Enter or comma)</span>
         </label>
-        <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-white dark:bg-dark-surface/90 border border-slate-200 dark:border-dark-border min-h-[42px]">
+        <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-card border border-border min-h-[42px]">
           {tags.map((tag) => (
             <Badge key={tag} variant="primary" size="sm" className="gap-1">
               <span>#{tag}</span>
@@ -338,7 +338,7 @@ export default function TaskForm({
             onChange={(e) => setTagInput(e.target.value)}
             onKeyDown={handleAddTag}
             placeholder={tags.length === 0 ? 'Type tag name (e.g. Focus, Backend)...' : ''}
-            className="flex-1 min-w-[120px] bg-transparent text-xs text-slate-900 dark:text-dark-text-primary outline-none py-1"
+            className="flex-1 min-w-[120px] bg-transparent text-xs text-foreground outline-none py-1"
           />
         </div>
       </div>
@@ -353,7 +353,7 @@ export default function TaskForm({
       />
 
       {/* Form Action Controls */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200/60 dark:border-white/10">
+      <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
         {onCancel && (
           <Button type="button" variant="ghost" size="md" onClick={onCancel} disabled={isSubmitting}>
             Cancel

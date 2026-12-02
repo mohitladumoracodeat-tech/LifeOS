@@ -37,14 +37,14 @@ export default function ModulePlaceholder({ title, group = 'Productivity', descr
             <Badge variant="neon" size="sm" dot>
               {group}
             </Badge>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-muted-foreground">
               Route: <code className="text-brand-400">{location.pathname}</code>
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-dark-text-primary">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             {displayTitle}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-dark-text-muted max-w-xl">
+          <p className="text-xs text-muted-foreground max-w-xl">
             {description ||
               `Manage your ${displayTitle.toLowerCase()} workflows, historical logs, and predictive metrics seamlessly in LifeOS.`}
           </p>
@@ -63,44 +63,44 @@ export default function ModulePlaceholder({ title, group = 'Productivity', descr
       {/* Grid of Telemetry Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card variant="glass" className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>Module Health</span>
             <Zap className="w-4 h-4 text-emerald-400" />
           </div>
-          <p className="text-2xl font-extrabold font-mono text-slate-900 dark:text-dark-text-primary">
+          <p className="text-2xl font-extrabold font-mono text-foreground">
             100%
           </p>
           <p className="text-[11px] text-emerald-500 font-medium">Optimal System State</p>
         </Card>
 
         <Card variant="glass" className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>Logged Records</span>
             <Layers className="w-4 h-4 text-brand-400" />
           </div>
-          <p className="text-2xl font-extrabold font-mono text-slate-900 dark:text-dark-text-primary">
+          <p className="text-2xl font-extrabold font-mono text-foreground">
             24 Items
           </p>
           <p className="text-[11px] text-brand-400 font-medium">Synced with Local Cache</p>
         </Card>
 
         <Card variant="glass" className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>System Pipeline</span>
             <Sparkles className="w-4 h-4 text-electric-purple" />
           </div>
-          <p className="text-2xl font-extrabold font-mono text-slate-900 dark:text-dark-text-primary">
+          <p className="text-2xl font-extrabold font-mono text-foreground">
             Phase 1
           </p>
           <p className="text-[11px] text-electric-purple font-medium">Foundation Online</p>
         </Card>
 
         <Card variant="glass" className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>Sync Latency</span>
             <Compass className="w-4 h-4 text-cyan-400" />
           </div>
-          <p className="text-2xl font-extrabold font-mono text-slate-900 dark:text-dark-text-primary">
+          <p className="text-2xl font-extrabold font-mono text-foreground">
             4ms
           </p>
           <p className="text-[11px] text-cyan-400 font-medium">Sub-millisecond Pipeline</p>
@@ -122,10 +122,10 @@ export default function ModulePlaceholder({ title, group = 'Productivity', descr
             <Layers className="w-7 h-7" />
           </div>
           <div className="max-w-md mx-auto space-y-1.5">
-            <h3 className="text-base font-bold text-slate-900 dark:text-dark-text-primary">
+            <h3 className="text-base font-bold text-foreground">
               {displayTitle} Navigation & Interface Active
             </h3>
-            <p className="text-xs text-slate-500 dark:text-dark-text-muted leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               This module's routes, design system tokens, responsive layout, and theme compliance are fully calibrated. Specialized business logic and persistent state managers will be activated in upcoming modules.
             </p>
           </div>

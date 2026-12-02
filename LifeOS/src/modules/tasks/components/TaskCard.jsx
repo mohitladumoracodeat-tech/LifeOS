@@ -43,7 +43,7 @@ export default function TaskCard({
       onDragStart={(e) => onDragStart?.(e, task)}
       className={`
         relative group rounded-2xl p-4 transition-all duration-200
-        bg-white dark:bg-dark-card border border-slate-200/80 dark:border-dark-border
+        bg-card border border-border
         shadow-subtle hover:shadow-glow-sm hover:border-brand-500/40
         ${isDraggable ? 'cursor-grab active:cursor-grabbing' : ''}
         ${task.status === 'Completed' ? 'opacity-75' : ''}
@@ -73,7 +73,7 @@ export default function TaskCard({
           trigger={
             <button
               type="button"
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
+              className="p-1 rounded-lg text-muted-foreground hover:text-slate-700 dark:hover:text-white transition-colors"
               onClick={(e) => e.stopPropagation()}
             >
               <MoreVertical className="w-4 h-4" />
@@ -99,7 +99,7 @@ export default function TaskCard({
             {onStatusChange && (
               <>
                 <DropdownDivider />
-                <div className="px-3 py-1 text-[9px] font-bold text-slate-400 dark:text-dark-text-muted uppercase tracking-wider">
+                <div className="px-3 py-1 text-[9px] font-bold text-muted-foreground uppercase tracking-wider">
                   Move Column
                 </div>
                 {['Pending', 'In Progress', 'Completed', 'Cancelled']
@@ -127,7 +127,7 @@ export default function TaskCard({
           className={`mt-0.5 w-4 h-4 rounded-md flex items-center justify-center border transition-colors shrink-0 ${
             task.status === 'Completed'
               ? 'bg-emerald-500 border-emerald-500 text-white'
-              : 'border-slate-300 dark:border-dark-border hover:border-brand-500'
+              : 'border-border hover:border-brand-500'
           }`}
           title={task.status === 'Completed' ? 'Mark Incomplete' : 'Mark Completed'}
         >
@@ -138,8 +138,8 @@ export default function TaskCard({
           to={`/tasks/${task.id}`}
           className={`text-xs font-bold leading-snug hover:text-brand-500 transition-colors line-clamp-2 ${
             task.status === 'Completed'
-              ? 'line-through text-slate-400 dark:text-dark-text-muted'
-              : 'text-slate-900 dark:text-dark-text-primary'
+              ? 'line-through text-muted-foreground'
+              : 'text-foreground'
           }`}
         >
           {task.title}
@@ -148,7 +148,7 @@ export default function TaskCard({
 
       {/* Task Description excerpt */}
       {task.description && (
-        <p className="text-[11px] text-slate-500 dark:text-dark-text-muted line-clamp-2 mb-3">
+        <p className="text-[11px] text-muted-foreground line-clamp-2 mb-3">
           {task.description}
         </p>
       )}
@@ -159,13 +159,13 @@ export default function TaskCard({
           {task.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-dark-surface text-slate-500 dark:text-dark-text-muted"
+              className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-muted/70 text-muted-foreground"
             >
               #{tag}
             </span>
           ))}
           {task.tags.length > 3 && (
-            <span className="text-[9px] font-mono text-slate-400">
+            <span className="text-[9px] font-mono text-muted-foreground">
               +{task.tags.length - 3}
             </span>
           )}
@@ -173,9 +173,9 @@ export default function TaskCard({
       )}
 
       {/* Footer: Due date & Subtask progress */}
-      <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-dark-border/60 text-[11px] text-slate-400">
+      <div className="flex items-center justify-between pt-2.5 border-t border-border text-[11px] text-muted-foreground">
         <div className="flex items-center gap-1.5">
-          <Calendar className="w-3 h-3 text-slate-400" />
+          <Calendar className="w-3 h-3 text-muted-foreground" />
           <span className={isOverdue ? 'text-rose-500 font-semibold' : ''}>
             {task.dueDate}
           </span>
@@ -198,8 +198,8 @@ export default function TaskCard({
 
       {/* Mobile-Friendly Quick Move Buttons */}
       {onStatusChange && (
-        <div className="md:hidden pt-2.5 mt-2.5 border-t border-slate-100 dark:border-dark-border/40 flex items-center justify-between gap-1">
-          <span className="text-[10px] text-slate-400 flex items-center gap-1 font-medium">
+        <div className="md:hidden pt-2.5 mt-2.5 border-t border-border flex items-center justify-between gap-1">
+          <span className="text-[10px] text-muted-foreground flex items-center gap-1 font-medium">
             <ArrowRightLeft className="w-3 h-3 text-brand-500" /> Move:
           </span>
           <div className="flex items-center gap-1 flex-wrap justify-end">
@@ -213,7 +213,7 @@ export default function TaskCard({
                     e.stopPropagation()
                     onStatusChange(task.id, s)
                   }}
-                  className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-dark-surface hover:bg-brand-500/10 hover:text-brand-500 text-slate-600 dark:text-dark-text-secondary border border-slate-200/80 dark:border-dark-border transition-colors font-semibold text-[9px]"
+                  className="px-2 py-0.5 rounded-lg bg-muted/70 hover:bg-brand-500/10 hover:text-brand-500 text-muted-foreground border border-border transition-colors font-semibold text-[9px]"
                 >
                   {s === 'In Progress' ? 'Progress' : s}
                 </button>

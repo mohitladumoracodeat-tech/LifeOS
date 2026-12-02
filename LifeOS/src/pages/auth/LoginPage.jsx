@@ -118,7 +118,7 @@ export default function LoginPage() {
           <span className="flex-shrink mx-3 text-[11px] uppercase tracking-wider text-forest-500/60 dark:text-dark-text-muted font-semibold font-mono">
             Or Quick Access
           </span>
-          <div className="flex-grow border-t border-slate-200 dark:border-dark-border" />
+          <div className="flex-grow border-t border-border" />
         </div>
 
         <Button

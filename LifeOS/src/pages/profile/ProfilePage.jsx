@@ -22,7 +22,6 @@ import {
   Calendar,
   Sun,
   Moon,
-  Laptop,
   CloudSun,
 } from 'lucide-react'
 import Card from '../../components/ui/Card'
@@ -85,7 +84,7 @@ const TIMEZONE_OPTIONS = [
 
 export default function ProfilePage() {
   const { user, updateLocalUser, resetPassword } = useAuth()
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme, weatherAuto, toggleWeatherAuto, weatherData } = useTheme()
 
   const [activeTab, setActiveTab] = useState('identity')
   const [loading, setLoading] = useState(true)
@@ -98,7 +97,7 @@ export default function ProfilePage() {
   const [username, setUsername] = useState('')
   const [bio, setBio] = useState('')
   const [avatarUrl, setAvatarUrl] = useState('')
-  const [themePref, setThemePref] = useState(theme || 'dark')
+  const [themePref, setThemePref] = useState(theme || 'light')
   const [weekStart, setWeekStart] = useState('monday')
   const [timezone, setTimezone] = useState('UTC')
   const [notificationsEnabled, setNotificationsEnabled] = useState(true)
@@ -117,7 +116,13 @@ export default function ProfilePage() {
       setUsername(data.username || (data.email ? data.email.split('@')[0] : 'operator'))
       setBio(data.bio || '')
       setAvatarUrl(data.avatarUrl || user?.avatar || '')
-      setThemePref(data.themePreference || theme || 'dark')
+      const resolvedPref =
+        data.themePreference === 'dark'
+          ? 'dark'
+          : data.themePreference === 'light'
+            ? 'light'
+            : theme || 'light'
+      setThemePref(resolvedPref)
       setWeekStart(data.weekStart || 'monday')
       setTimezone(data.timezone || 'UTC')
       setNotificationsEnabled(data.notificationsEnabled !== false)
@@ -199,7 +204,7 @@ export default function ProfilePage() {
         username: username.trim(),
         bio: bio.trim(),
         avatarUrl: avatarUrl.trim(),
-        themePreference: themePref,
+        themePreference: theme,
         weekStart,
         timezone,
         notificationsEnabled,
@@ -310,17 +315,17 @@ export default function ProfilePage() {
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-dark-border/80">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-dark-text-primary tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
               Operator Profile
             </h1>
             <Badge variant="primary" size="sm" glow>
               Online
             </Badge>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-dark-text-secondary mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Manage your personal vector identity, telemetry settings, and system preferences.
           </p>
         </div>
@@ -378,7 +383,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Name & Username */}
-            <h2 className="text-lg font-bold text-slate-900 dark:text-dark-text-primary tracking-tight">
+            <h2 className="text-lg font-bold text-foreground tracking-tight">
               {displayName || 'LifeOS Operator'}
             </h2>
             <p className="text-xs text-brand-500 font-mono font-medium mt-0.5">
@@ -386,7 +391,7 @@ export default function ProfilePage() {
             </p>
 
             {/* Email & Role Badge */}
-            <p className="text-xs text-slate-400 dark:text-dark-text-muted mt-2 truncate">
+            <p className="text-xs text-muted-foreground mt-2 truncate">
               {user?.email || profileData?.email || 'operator@lifeos.internal'}
             </p>
 
@@ -400,25 +405,25 @@ export default function ProfilePage() {
             </div>
 
             {/* Quick Metrics */}
-            <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-dark-border/60">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/60 dark:border-dark-border/40 text-center">
+            <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-border">
+              <div className="p-3 rounded-xl bg-muted/70 border border-border text-center">
                 <div className="flex items-center justify-center gap-1.5 text-amber-500 mb-1">
                   <Flame className="w-4 h-4" />
                   <span className="text-xs font-bold font-mono">
                     {profileData?.streak || 28} Days
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
                   Productivity Streak
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/60 dark:border-dark-border/40 text-center">
+              <div className="p-3 rounded-xl bg-muted/70 border border-border text-center">
                 <div className="flex items-center justify-center gap-1.5 text-brand-500 mb-1">
                   <Award className="w-4 h-4" />
                   <span className="text-xs font-bold font-mono">Level 8</span>
                 </div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
                   Matrix XP (2,450)
                 </p>
               </div>
@@ -426,18 +431,18 @@ export default function ProfilePage() {
 
             {/* Bio Display */}
             {bio && (
-              <div className="mt-4 p-3 rounded-xl bg-slate-50/70 dark:bg-dark-surface/40 text-left border border-slate-200/40 dark:border-white/5">
-                <p className="text-xs text-slate-600 dark:text-dark-text-secondary italic">
+              <div className="mt-4 p-3 rounded-xl bg-muted/70 text-left border border-border">
+                <p className="text-xs text-muted-foreground italic">
                   "{bio}"
                 </p>
               </div>
             )}
 
             {/* Account Metadata */}
-            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-dark-border/60 text-[11px] text-slate-400 dark:text-dark-text-muted space-y-1 text-left">
+            <div className="mt-4 pt-4 border-t border-border text-[11px] text-muted-foreground space-y-1 text-left">
               <div className="flex items-center justify-between">
                 <span>Member Since:</span>
-                <span className="font-mono text-slate-600 dark:text-slate-300">
+                <span className="font-mono text-muted-foreground dark:text-slate-300">
                   {profileData?.createdAt
                     ? new Date(profileData.createdAt).toLocaleDateString()
                     : 'Nov 2026'}
@@ -445,7 +450,7 @@ export default function ProfilePage() {
               </div>
               <div className="flex items-center justify-between">
                 <span>Last Synchronized:</span>
-                <span className="font-mono text-slate-600 dark:text-slate-300">
+                <span className="font-mono text-muted-foreground dark:text-slate-300">
                   {profileData?.updatedAt
                     ? new Date(profileData.updatedAt).toLocaleTimeString()
                     : 'Just now'}
@@ -460,7 +465,7 @@ export default function ProfilePage() {
               <AlertTriangle className="w-4 h-4 shrink-0 text-amber-500" />
               <span>Cloud Storage Notice</span>
             </div>
-            <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-[11px] leading-relaxed text-muted-foreground dark:text-slate-300">
               Firebase Storage bucket (<code className="font-mono text-[10px]">life-os-e9fbf.firebasestorage.app</code>) is currently pending setup in the Firebase Console. You can configure your avatar via URL or choose from curated presets.
             </p>
           </div>
@@ -469,14 +474,14 @@ export default function ProfilePage() {
         {/* Right Column: Interactive Configuration Tabs */}
         <div className="lg:col-span-8 space-y-6">
           {/* Tab Navigation */}
-          <div className="flex items-center gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border overflow-x-auto">
+          <div className="flex items-center gap-2 p-1 rounded-2xl bg-muted/70 border border-border overflow-x-auto">
             <button
               type="button"
               onClick={() => setActiveTab('identity')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'identity'
-                  ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
-                  : 'text-slate-500 dark:text-dark-text-secondary hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-card text-brand-600 dark:text-brand-300 shadow-sm border border-border'
+                  : 'text-muted-foreground hover:text-foreground dark:hover:text-white'
               }`}
             >
               <User className="w-4 h-4" />
@@ -488,8 +493,8 @@ export default function ProfilePage() {
               onClick={() => setActiveTab('preferences')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'preferences'
-                  ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
-                  : 'text-slate-500 dark:text-dark-text-secondary hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-card text-brand-600 dark:text-brand-300 shadow-sm border border-border'
+                  : 'text-muted-foreground hover:text-foreground dark:hover:text-white'
               }`}
             >
               <Palette className="w-4 h-4" />
@@ -501,8 +506,8 @@ export default function ProfilePage() {
               onClick={() => setActiveTab('security')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'security'
-                  ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-300 shadow-sm border border-slate-200/60 dark:border-white/10'
-                  : 'text-slate-500 dark:text-dark-text-secondary hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-card text-brand-600 dark:text-brand-300 shadow-sm border border-border'
+                  : 'text-muted-foreground hover:text-foreground dark:hover:text-white'
               }`}
             >
               <Shield className="w-4 h-4" />
@@ -568,7 +573,7 @@ export default function ProfilePage() {
                     error={formErrors.bio}
                     placeholder="Describe your current focus vectors, philosophy, and personal targets..."
                   />
-                  <div className="flex justify-between items-center mt-1 text-[11px] text-slate-400">
+                  <div className="flex justify-between items-center mt-1 text-[11px] text-muted-foreground">
                     <span>Brief description for your operator dashboard profile.</span>
                     <span className={bio.length > 500 ? 'text-rose-500 font-bold' : ''}>
                       {bio.length}/500
@@ -577,9 +582,9 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Avatar Configuration */}
-                <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+                <div className="space-y-3 pt-4 border-t border-border">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold tracking-wide text-slate-700 dark:text-dark-text-secondary">
+                    <label className="block text-xs font-semibold tracking-wide text-foreground/90">
                       Avatar Representation
                     </label>
                     <span className="text-[11px] text-brand-500 font-medium">
@@ -599,7 +604,7 @@ export default function ProfilePage() {
                           className={`relative group rounded-xl overflow-hidden p-0.5 border-2 transition-all ${
                             isSelected
                               ? 'border-brand-500 ring-2 ring-brand-500/30 scale-105'
-                              : 'border-slate-200 dark:border-dark-border hover:border-brand-400'
+                              : 'border-border hover:border-brand-400'
                           }`}
                           title={preset.label}
                         >
@@ -643,37 +648,28 @@ export default function ProfilePage() {
               icon={Palette}
               className="p-6 space-y-6"
             >
-              {/* Theme Preference */}
-              <div className="space-y-3">
-                <label className="block text-xs font-semibold tracking-wide text-slate-700 dark:text-dark-text-secondary">
+              {/* Theme Preference: 2 Primary Themes + Independent Weather Auto */}
+              <div className="space-y-4">
+                <label className="block text-xs font-semibold tracking-wide text-foreground">
                   Interface Theme
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
-                    {
-                      id: 'dark',
-                      name: 'Cyber Dark',
-                      desc: 'Deep obsidian matrix theme (Default)',
-                    },
                     {
                       id: 'light',
                       name: 'Clean Light',
-                      desc: 'High clarity luminous daylight UI',
+                      desc: 'Organic Natural Warm Canvas (#F5F3ED)',
+                      icon: Sun,
                     },
                     {
-                      id: 'system',
-                      name: 'System Sync',
-                      desc: 'Synchronize with OS display settings',
-                    },
-                    {
-                      id: 'weather',
-                      name: 'Weather Auto',
-                      desc: 'Adapts to real weather & time of day',
+                      id: 'dark',
+                      name: 'Forest Dark',
+                      desc: 'Deep Forest Obsidian Canvas (#111B18)',
+                      icon: Moon,
                     },
                   ].map((t) => {
-                    const isSelected = themePref === t.id
-                    const IconMap = { dark: Moon, light: Sun, system: Laptop, weather: CloudSun }
-                    const TIcon = IconMap[t.id] || Sun
+                    const isSelected = theme === t.id
+                    const TIcon = t.icon
                     return (
                       <button
                         key={t.id}
@@ -684,8 +680,8 @@ export default function ProfilePage() {
                         }}
                         className={`p-4 rounded-xl border text-left transition-all ${
                           isSelected
-                            ? 'bg-brand-500/10 border-brand-500 ring-2 ring-brand-500/20 text-brand-600 dark:text-brand-300'
-                            : 'bg-white dark:bg-dark-surface/80 border-slate-200/80 dark:border-dark-border text-slate-700 dark:text-dark-text-secondary hover:border-slate-300 dark:hover:border-white/20'
+                            ? 'bg-primary/15 border-primary ring-2 ring-primary/20 text-primary'
+                            : 'bg-card border-border text-foreground hover:bg-muted'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -693,19 +689,59 @@ export default function ProfilePage() {
                             <TIcon className="w-4 h-4" />
                             <span className="font-semibold text-sm">{t.name}</span>
                           </div>
-                          {isSelected && <CheckCircle2 className="w-4 h-4 text-brand-500" />}
+                          {isSelected && <CheckCircle2 className="w-4 h-4 text-primary" />}
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-dark-text-muted mt-1">
+                        <p className="text-[11px] text-muted-foreground mt-1">
                           {t.desc}
                         </p>
                       </button>
                     )
                   })}
                 </div>
+
+                {/* Independent Weather Auto ON/OFF Toggle */}
+                <div className="p-4 rounded-xl border border-border bg-muted/40 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <CloudSun className={`w-5 h-5 shrink-0 ${weatherAuto ? 'text-accent' : 'text-muted-foreground'}`} />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-foreground flex items-center gap-2">
+                        <span>Weather Auto Overlay</span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                            weatherAuto ? 'bg-accent/15 text-accent' : 'bg-muted text-muted-foreground'
+                          }`}
+                        >
+                          {weatherAuto ? 'ON' : 'OFF'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground truncate">
+                        {weatherAuto && weatherData
+                          ? `Active: ${weatherData.weatherCondition} · ${weatherData.timeOfDay}`
+                          : 'Adapts palette tints to local weather & solar time without switching Light/Dark.'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={weatherAuto}
+                    aria-label="Toggle Weather Auto"
+                    onClick={toggleWeatherAuto}
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
+                      weatherAuto ? 'bg-accent' : 'bg-muted-foreground/30'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition duration-200 ${
+                        weatherAuto ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
               </div>
 
               {/* Timezone & Week Start */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-border">
                 <Select
                   label="Local Timezone"
                   icon={Clock}
@@ -729,20 +765,20 @@ export default function ProfilePage() {
               </div>
 
               {/* Notification Alerts */}
-              <div className="pt-4 border-t border-slate-100 dark:border-dark-border/60">
-                <label className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/70 dark:border-dark-border/50 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-dark-surface transition-colors">
+              <div className="pt-4 border-t border-border">
+                <label className="flex items-start gap-3 p-3.5 rounded-xl bg-muted/70 border border-border cursor-pointer hover:bg-muted/60 dark:hover:bg-dark-surface transition-colors">
                   <input
                     type="checkbox"
                     checked={notificationsEnabled}
                     onChange={(e) => setNotificationsEnabled(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4"
+                    className="mt-0.5 rounded border-border text-brand-600 focus:ring-brand-500 w-4 h-4"
                   />
                   <div>
-                    <span className="text-xs font-semibold text-slate-800 dark:text-dark-text-primary flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       <Bell className="w-3.5 h-3.5 text-brand-500" />
                       Enable System & Routine Push Notifications
                     </span>
-                    <p className="text-[11px] text-slate-500 dark:text-dark-text-muted mt-0.5">
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
                       Receive alerts for scheduled routines, hydration prompts, and goal milestones.
                     </p>
                   </div>
@@ -761,15 +797,15 @@ export default function ProfilePage() {
             >
               <div className="space-y-4">
                 {/* Firebase UID Info */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/70 dark:border-dark-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-muted/70 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold text-slate-700 dark:text-dark-text-secondary">
+                    <p className="text-xs font-semibold text-foreground/90">
                       Firebase Authentication UID
                     </p>
                     <p className="text-xs font-mono text-brand-500 break-all mt-0.5">
                       {user?.uid || 'Unknown'}
                     </p>
-                    <p className="text-[10px] text-slate-400 mt-1">
+                    <p className="text-[10px] text-muted-foreground mt-1">
                       Cryptographic primary identifier. Used strictly for Cloud Firestore private access control.
                     </p>
                   </div>
@@ -779,12 +815,12 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Authentication Provider */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/70 dark:border-dark-border/50 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-muted/70 border border-border flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-semibold text-slate-700 dark:text-dark-text-secondary">
+                    <p className="text-xs font-semibold text-foreground/90">
                       Identity Provider
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       Firebase Email & Password Auth
                     </p>
                   </div>
@@ -794,12 +830,12 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Password Reset Action */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface/60 border border-slate-200/70 dark:border-dark-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-muted/70 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold text-slate-700 dark:text-dark-text-secondary">
+                    <p className="text-xs font-semibold text-foreground/90">
                       Security Credentials
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       Dispatch a secure password reset token to your registered email address.
                     </p>
                   </div>
@@ -819,7 +855,7 @@ export default function ProfilePage() {
                     <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
                     <span>Hardened Perimeter Active</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="text-[11px] leading-relaxed text-muted-foreground dark:text-slate-300">
                     All profile updates pass through strict Zod schema sanitization on the Node.js backend. Client UID tampering is strictly blocked at the middleware gateway.
                   </p>
                 </div>

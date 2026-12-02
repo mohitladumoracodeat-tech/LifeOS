@@ -210,11 +210,11 @@ export default function HabitDetailsPage() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Top Header & Breadcrumbs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200/80 dark:border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-border">
         <div className="flex items-center gap-3">
           <Link
             to="/habits"
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-surface transition"
+            className="p-2 rounded-xl text-muted-foreground hover:text-foreground dark:hover:text-white hover:bg-muted/60 dark:hover:bg-dark-surface transition"
             title="Back to Habits"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -231,7 +231,7 @@ export default function HabitDetailsPage() {
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-dark-text-primary tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
                   {habit.name}
                 </h1>
                 {isPaused && (
@@ -245,7 +245,7 @@ export default function HabitDetailsPage() {
                   </Badge>
                 )}
               </div>
-              <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 {habit.category} • {habit.frequency} Target • Goal: {habit.target}
               </p>
             </div>
@@ -371,10 +371,10 @@ export default function HabitDetailsPage() {
       <Card className="p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-dark-text-primary">
+            <h3 className="text-base font-bold text-foreground">
               Today's Logging Vector
             </h3>
-            <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Target: {targetVal} {habit.unit} per day
             </p>
           </div>
@@ -388,7 +388,7 @@ export default function HabitDetailsPage() {
               onClick={() => handleLogProgress(-1)}
               aria-label="Decrease today count"
             />
-            <span className="font-mono text-lg font-bold min-w-[60px] text-center text-slate-900 dark:text-white">
+            <span className="font-mono text-lg font-bold min-w-[60px] text-center text-foreground dark:text-white">
               {currentVal} / {targetVal}
             </span>
             <Button
@@ -423,15 +423,15 @@ export default function HabitDetailsPage() {
       <Card className="p-6 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-dark-text-primary flex items-center gap-2">
+            <h3 className="text-base font-bold text-foreground flex items-center gap-2">
               <FileText className="w-4 h-4 text-brand-500" />
               <span>Behavioral Notes & Qualitative Reflections</span>
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Document cues, friction points, physiological observations, and mental state.
             </p>
           </div>
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-muted-foreground">
             {habit.notes?.length || 0} Notes Logged
           </span>
         </div>
@@ -443,7 +443,7 @@ export default function HabitDetailsPage() {
             onChange={(e) => setNewNoteText(e.target.value)}
             placeholder="Record insights or observations about this habit..."
             rows={2}
-            className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200/80 dark:border-dark-border text-slate-900 dark:text-dark-text-primary focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+            className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-muted/70 border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-brand-500/30"
           />
           <div className="flex justify-end">
             <Button
@@ -462,27 +462,27 @@ export default function HabitDetailsPage() {
         {/* Notes List */}
         <div className="space-y-2.5 pt-2">
           {(!habit.notes || habit.notes.length === 0) ? (
-            <p className="text-xs text-slate-400 text-center py-4 italic">
+            <p className="text-xs text-muted-foreground text-center py-4 italic">
               No behavioral notes recorded yet.
             </p>
           ) : (
             habit.notes.map((note) => (
               <div
                 key={note.id}
-                className="p-3.5 rounded-xl bg-slate-50/70 dark:bg-dark-surface/60 border border-slate-200/80 dark:border-dark-border flex items-start justify-between gap-3 text-xs"
+                className="p-3.5 rounded-xl bg-muted/70 border border-border flex items-start justify-between gap-3 text-xs"
               >
                 <div className="space-y-1">
                   <span className="font-mono text-[11px] font-semibold text-brand-500">
                     {note.date || new Date(note.createdAt).toLocaleDateString()}
                   </span>
-                  <p className="text-slate-800 dark:text-dark-text-secondary leading-relaxed">
+                  <p className="text-foreground dark:text-dark-text-secondary leading-relaxed">
                     {note.text}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleDeleteNote(note.id)}
-                  className="p-1 text-slate-400 hover:text-rose-500 transition shrink-0"
+                  className="p-1 text-muted-foreground hover:text-rose-500 transition shrink-0"
                   title="Delete Note"
                   aria-label="Delete Note"
                 >

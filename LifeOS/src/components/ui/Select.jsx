@@ -24,7 +24,7 @@ const Select = forwardRef(function Select(
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-xs font-semibold tracking-wide text-slate-700 dark:text-dark-text-secondary"
+          className="block text-xs font-semibold tracking-wide text-foreground/90"
         >
           {label}
           {required && <span className="text-rose-500 ml-1 font-bold">*</span>}
@@ -32,7 +32,7 @@ const Select = forwardRef(function Select(
       )}
       <div className="relative rounded-xl">
         {Icon && (
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-dark-text-muted">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
             <Icon className="w-4 h-4" />
           </div>
         )}
@@ -61,20 +61,20 @@ const Select = forwardRef(function Select(
             <option
               key={opt.value}
               value={opt.value}
-              className="bg-white dark:bg-dark-card text-slate-900 dark:text-white"
+              className="bg-card text-foreground dark:text-white"
             >
               {opt.label}
             </option>
           ))}
         </select>
-        <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400 dark:text-dark-text-muted">
+        <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-muted-foreground">
           <ChevronDown className="w-4 h-4" />
         </div>
       </div>
       {error ? (
         <p className="text-xs text-rose-500 dark:text-rose-400 font-medium">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-slate-500 dark:text-dark-text-muted">{helperText}</p>
+        <p className="text-xs text-muted-foreground">{helperText}</p>
       ) : null}
     </div>
   )

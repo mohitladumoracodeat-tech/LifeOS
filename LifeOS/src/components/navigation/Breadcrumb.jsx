@@ -38,11 +38,11 @@ export default function Breadcrumb() {
 
   if (pathnames.length === 0 || (pathnames.length === 1 && pathnames[0] === 'dashboard')) {
     return (
-      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-dark-text-muted">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Home className="w-3.5 h-3.5 text-brand-500" />
         <span>Command Center</span>
         <ChevronRight className="w-3.5 h-3.5 opacity-40" />
-        <span className="text-slate-900 dark:text-dark-text-primary font-semibold">
+        <span className="text-foreground font-semibold">
           Dashboard
         </span>
       </div>
@@ -53,7 +53,7 @@ export default function Breadcrumb() {
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium">
       <Link
         to="/dashboard"
-        className="flex items-center gap-1 text-slate-400 hover:text-brand-500 dark:text-dark-text-muted dark:hover:text-brand-400 transition-colors"
+        className="flex items-center gap-1 text-muted-foreground hover:text-brand-500 dark:text-dark-text-muted dark:hover:text-brand-400 transition-colors"
       >
         <Home className="w-3.5 h-3.5" />
       </Link>
@@ -66,13 +66,13 @@ export default function Breadcrumb() {
           <div key={to} className="flex items-center gap-1.5">
             <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-dark-border" />
             {isLast ? (
-              <span className="font-semibold text-slate-900 dark:text-dark-text-primary capitalize truncate max-w-[150px]">
+              <span className="font-semibold text-foreground capitalize truncate max-w-[150px]">
                 {title}
               </span>
             ) : (
               <Link
                 to={to}
-                className="text-slate-500 dark:text-dark-text-secondary hover:text-brand-500 dark:hover:text-brand-400 transition-colors capitalize truncate max-w-[120px]"
+                className="text-muted-foreground hover:text-brand-500 dark:hover:text-brand-400 transition-colors capitalize truncate max-w-[120px]"
               >
                 {title}
               </Link>

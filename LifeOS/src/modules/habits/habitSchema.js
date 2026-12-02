@@ -2,11 +2,14 @@ import { z } from 'zod'
 
 export const habitCategoryEnum = [
   'Health',
-  'Mindfulness',
-  'Productivity',
   'Fitness',
-  'Sleep',
+  'Personal',
   'Learning',
+  'Career',
+  'Productivity',
+  'Other',
+  'Mindfulness',
+  'Sleep',
   'Discipline',
 ]
 

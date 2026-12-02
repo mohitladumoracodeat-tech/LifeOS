@@ -112,7 +112,7 @@ export default function HabitLogModal({
               max="1000"
               value={value}
               onChange={(e) => setValue(Math.max(0, Number(e.target.value) || 0))}
-              className="w-24 text-center font-mono text-2xl font-bold bg-white dark:bg-dark-card border border-forest-500/20 dark:border-dark-border rounded-xl py-1 text-forest-500 dark:text-white"
+              className="w-24 text-center font-mono text-2xl font-bold bg-card border border-forest-500/20 dark:border-dark-border rounded-xl py-1 text-forest-500 dark:text-white"
             />
 
             <Button
@@ -155,7 +155,7 @@ export default function HabitLogModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
           <Button type="button" variant="ghost" onClick={onClose} disabled={isSubmitting}>
             Cancel
           </Button>

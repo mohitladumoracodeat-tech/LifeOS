@@ -1,0 +1,267 @@
+{
+  "passed": [
+    {
+      "label": "ThemeContext supports only light & dark primary themes",
+      "detail": ""
+    },
+    {
+      "label": "ThemeContext has zero OS prefers-color-scheme detection",
+      "detail": ""
+    },
+    {
+      "label": "ThemeContext migrates deprecated system value to light",
+      "detail": ""
+    },
+    {
+      "label": "ThemeContext exposes independent weatherAuto ON/OFF state",
+      "detail": ""
+    },
+    {
+      "label": "Weather Auto never overrides primary Light/Dark theme",
+      "detail": ""
+    },
+    {
+      "label": "ThemeSwitcher removed System Sync completely",
+      "detail": ""
+    },
+    {
+      "label": "ThemeSwitcher has Light, Dark, and Weather Auto ON/OFF",
+      "detail": ""
+    },
+    {
+      "label": "SettingsPage removed System theme completely",
+      "detail": ""
+    },
+    {
+      "label": "SettingsPage has independent Weather Auto ON/OFF switch",
+      "detail": ""
+    },
+    {
+      "label": "ProfilePage removed System Sync completely",
+      "detail": ""
+    },
+    {
+      "label": "ProfilePage has independent Weather Auto ON/OFF switch",
+      "detail": ""
+    },
+    {
+      "label": "Light Background #F5F3ED",
+      "detail": ""
+    },
+    {
+      "label": "Light Surface #FFFDF8",
+      "detail": ""
+    },
+    {
+      "label": "Light Text #1B2A26",
+      "detail": ""
+    },
+    {
+      "label": "Light Primary #6B7F6B",
+      "detail": ""
+    },
+    {
+      "label": "Light Accent #B76E4D",
+      "detail": ""
+    },
+    {
+      "label": "Dark Background #111B18",
+      "detail": ""
+    },
+    {
+      "label": "Dark Surface #1B2A26",
+      "detail": ""
+    },
+    {
+      "label": "Dark Text #E8E2D9",
+      "detail": ""
+    },
+    {
+      "label": "Dark Primary #829783",
+      "detail": ""
+    },
+    {
+      "label": "Dark Accent #C17A59",
+      "detail": ""
+    },
+    {
+      "label": "Semantic Success #66856A",
+      "detail": ""
+    },
+    {
+      "label": "Semantic Warning #C18B49",
+      "detail": ""
+    },
+    {
+      "label": "Semantic Danger #B85D55",
+      "detail": ""
+    },
+    {
+      "label": "Semantic Info #66899A",
+      "detail": ""
+    },
+    {
+      "label": "Semantic Neutral #8C9188",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette winter × morning (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette winter × afternoon (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette winter × sunset (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette winter × night (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette monsoon × morning (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette monsoon × afternoon (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette monsoon × sunset (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette monsoon × night (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette sunny × morning (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette sunny × afternoon (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette sunny × sunset (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "Weather palette sunny × night (Light & Dark)",
+      "detail": ""
+    },
+    {
+      "label": "WMO 71 -> winter",
+      "detail": ""
+    },
+    {
+      "label": "WMO 61 warm -> monsoon",
+      "detail": ""
+    },
+    {
+      "label": "WMO 3 -> cloudy",
+      "detail": ""
+    },
+    {
+      "label": "WMO 0 -> sunny",
+      "detail": ""
+    },
+    {
+      "label": "Solar time fallback valid",
+      "detail": ""
+    },
+    {
+      "label": "Live/fallback telemetry valid",
+      "detail": "monsoon"
+    },
+    {
+      "label": "Corrupted cache safely recovered",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Dashboard Light (1440px)",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Tasks Light (1440px)",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Settings Theme Selector (1440px)",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Responsive 320px",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Responsive 375px",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Responsive 768px",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Responsive 1024px",
+      "detail": ""
+    },
+    {
+      "label": "Screenshot: Responsive 1440px",
+      "detail": ""
+    }
+  ],
+  "failed": [],
+  "screenshots": [
+    {
+      "name": "dashboard_light",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\dashboard_light.png",
+      "bytes": 19462,
+      "viewport": "1440x900"
+    },
+    {
+      "name": "tasks_light",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\tasks_light.png",
+      "bytes": 386803,
+      "viewport": "1440x900"
+    },
+    {
+      "name": "settings_theme_selector",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\settings_theme_selector.png",
+      "bytes": 386853,
+      "viewport": "1440x900"
+    },
+    {
+      "name": "responsive_320",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\responsive_320.png",
+      "bytes": 63979,
+      "viewport": "320x568"
+    },
+    {
+      "name": "responsive_375",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\responsive_375.png",
+      "bytes": 80621,
+      "viewport": "375x667"
+    },
+    {
+      "name": "responsive_768",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\responsive_768.png",
+      "bytes": 143145,
+      "viewport": "768x1024"
+    },
+    {
+      "name": "responsive_1024",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\responsive_1024.png",
+      "bytes": 303547,
+      "viewport": "1024x768"
+    },
+    {
+      "name": "responsive_1440",
+      "path": "D:\\MOHIT\\life-os\\LifeOS\\scratch\\final_visual_proof\\responsive_1440.png",
+      "bytes": 386853,
+      "viewport": "1440x900"
+    }
+  ]
+}

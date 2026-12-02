@@ -24,7 +24,7 @@ const Input = forwardRef(function Input(
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-xs font-semibold tracking-wide text-slate-700 dark:text-dark-text-secondary"
+          className="block text-xs font-semibold tracking-wide text-foreground/90"
         >
           {label}
           {required && <span className="text-rose-500 ml-1 font-bold">*</span>}
@@ -32,7 +32,7 @@ const Input = forwardRef(function Input(
       )}
       <div className="relative rounded-xl transition-all duration-200">
         {Icon && (
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-dark-text-muted">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
             <Icon className="w-4 h-4" />
           </div>
         )}
@@ -66,8 +66,8 @@ const Input = forwardRef(function Input(
             onClick={onSuffixClick}
             disabled={disabled}
             className={`absolute inset-y-0 right-0 pr-3.5 flex items-center ${
-              onSuffixClick ? 'cursor-pointer hover:text-slate-600 dark:hover:text-white' : 'pointer-events-none'
-            } text-slate-400 dark:text-dark-text-muted`}
+              onSuffixClick ? 'cursor-pointer hover:text-muted-foreground dark:hover:text-white' : 'pointer-events-none'
+            } text-muted-foreground`}
           >
             <SuffixIcon className="w-4 h-4" />
           </button>
@@ -76,7 +76,7 @@ const Input = forwardRef(function Input(
       {error ? (
         <p className="text-xs text-rose-500 dark:text-rose-400 font-medium">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-slate-500 dark:text-dark-text-muted">{helperText}</p>
+        <p className="text-xs text-muted-foreground">{helperText}</p>
       ) : null}
     </div>
   )

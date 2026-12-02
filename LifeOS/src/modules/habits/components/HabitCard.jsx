@@ -50,7 +50,7 @@ export default function HabitCard({
 
   return (
     <Card
-      className={`p-5 flex flex-col justify-between hover:border-terracotta-500/40 transition-all duration-200 group relative border-stone-200/80 dark:border-forest-700/60 bg-white/80 dark:bg-forest-900/40 ${
+      className={`p-5 flex flex-col justify-between hover:border-terracotta-500/40 transition-all duration-200 group relative border-stone-200/80 dark:border-forest-700/60 bg-card/90 dark:bg-forest-900/40 ${
         isArchived ? 'opacity-65 grayscale-[30%]' : isPaused ? 'opacity-75' : ''
       }`}
       glow={isCompleted && !isArchived}

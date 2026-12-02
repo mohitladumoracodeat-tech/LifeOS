@@ -5,14 +5,18 @@ export const routineFrequencyEnum = ['Daily', 'Weekdays', 'Weekends', 'Weekly', 
 export const routineDaysEnum = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 export const routineStatusEnum = ['Pending', 'In Progress', 'Completed', 'Paused', 'Inactive']
 export const routineCategoryEnum = [
+  'Health',
+  'Fitness',
+  'Personal',
+  'Learning',
+  'Career',
+  'Productivity',
+  'Other',
   'Circadian',
   'Deep Work',
   'Execution',
   'Recovery',
   'Wellness',
-  'Productivity',
-  'Fitness',
-  'Learning',
 ]
 
 export const routineColors = [

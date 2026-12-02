@@ -362,7 +362,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                   PRO
                 </span>
               </div>
-              <p className="text-[10.5px] font-medium text-slate-500 dark:text-ivory-400 truncate">
+              <p className="text-[10.5px] font-medium text-muted-foreground dark:text-ivory-400 truncate">
                 Personal Life System
               </p>
             </div>
@@ -373,7 +373,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
         <button
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.06] transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50"
+          className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.06] transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50"
           title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           aria-label={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         >
@@ -388,7 +388,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
         <button
           type="button"
           onClick={() => setIsMobileOpen?.(false)}
-          className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.06] transition-colors"
+          className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg text-muted-foreground hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.06] transition-colors"
           aria-label="Close navigation drawer"
         >
           <X className="w-4 h-4" />
@@ -401,7 +401,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
           <div key={group.id} className="space-y-1">
             {/* Group Label */}
             {!isCollapsed ? (
-              <h4 className="px-3 text-[10px] font-bold tracking-wider text-slate-500 dark:text-ivory-400 uppercase font-mono">
+              <h4 className="px-3 text-[10px] font-bold tracking-wider text-muted-foreground dark:text-ivory-400 uppercase font-mono">
                 {group.label}
               </h4>
             ) : (
@@ -425,7 +425,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                       isCollapsed ? 'justify-center px-0' : ''
                     }`}
                   >
-                    <Icon className="w-4 h-4 text-slate-400 dark:text-ivory-400 group-hover:text-forest-500 dark:group-hover:text-ivory-200 transition-colors shrink-0" />
+                    <Icon className="w-4 h-4 text-muted-foreground dark:text-ivory-400 group-hover:text-forest-500 dark:group-hover:text-ivory-200 transition-colors shrink-0" />
                     {!isCollapsed && <span className="truncate">{item.name}</span>}
                   </button>
                 )
@@ -462,7 +462,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                             ? 'text-brand-700 dark:text-brand-400'
                             : item.glow
                             ? 'text-terracotta-500 dark:text-terracotta-400'
-                            : 'text-slate-400 dark:text-ivory-400 group-hover:text-forest-500 dark:group-hover:text-ivory-200'
+                            : 'text-muted-foreground dark:text-ivory-400 group-hover:text-forest-500 dark:group-hover:text-ivory-200'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -485,7 +485,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                       <button
                         type="button"
                         onClick={(e) => toggleSubmenu(item.path, e)}
-                        className="absolute right-2 p-1 text-slate-400 hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.08] rounded-md transition-colors"
+                        className="absolute right-2 p-1 text-muted-foreground hover:text-forest-500 dark:text-ivory-400 dark:hover:text-ivory-200 hover:bg-ivory-200/50 dark:hover:bg-white/[0.08] rounded-md transition-colors"
                         title={isSubmenuOpen ? 'Collapse Submenu' : 'Expand Submenu'}
                         aria-label="Toggle Submenu"
                       >
@@ -500,7 +500,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
                   {/* Nested Sub-navigation list */}
                   {!isCollapsed && hasSubItems && isSubmenuOpen && (
-                    <div className="ml-5 pl-3.5 border-l border-slate-200/80 dark:border-white/[0.08] space-y-1 py-1 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className="ml-5 pl-3.5 border-l border-border dark:border-white/[0.08] space-y-1 py-1 animate-in fade-in slide-in-from-top-1 duration-150">
                       {item.subItems.map((sub) => {
                         const isSubActive = location.pathname === sub.path
                         return (
@@ -510,7 +510,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                             className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
                               isSubActive
                                 ? 'text-brand-800 dark:text-brand-300 bg-brand-50/70 dark:bg-brand-500/10 font-bold'
-                                : 'text-slate-600 dark:text-ivory-400 hover:text-forest-500 dark:hover:text-ivory-100 hover:bg-ivory-100/50 dark:hover:bg-white/[0.03]'
+                                : 'text-muted-foreground dark:text-ivory-400 hover:text-forest-500 dark:hover:text-ivory-100 hover:bg-ivory-100/50 dark:hover:bg-white/[0.03]'
                             }`}
                           >
                             <span
@@ -544,7 +544,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
       {/* 3. Floating System Status Pill */}
       {!isCollapsed && (
-        <div className="mx-2.5 mb-2 px-3 py-2 rounded-xl bg-ivory-100/70 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between text-[11px]">
+        <div className="mx-2.5 mb-2 px-3 py-2 rounded-xl bg-ivory-100/70 dark:bg-white/[0.03] border border-border dark:border-white/[0.06] flex items-center justify-between text-[11px]">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />
@@ -559,15 +559,15 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
       )}
 
       {/* 4. Bottom User Profile Section */}
-      <div className="p-2.5 border-t border-slate-200/80 dark:border-white/[0.08] shrink-0">
+      <div className="p-2.5 border-t border-border dark:border-white/[0.08] shrink-0">
         {!isCollapsed ? (
-          <div className="p-2 rounded-xl bg-ivory-50/80 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-2">
+          <div className="p-2 rounded-xl bg-ivory-50/80 dark:bg-white/[0.02] border border-border dark:border-white/[0.06] flex items-center justify-between gap-2">
             <NavLink
               to="/profile"
               className="flex items-center gap-2.5 min-w-0 group flex-1"
               title="View Profile"
             >
-              <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-slate-200 dark:border-white/10">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-border">
                 {user?.avatar ? (
                   <img
                     src={user.avatar}
@@ -583,10 +583,10 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
               </div>
 
               <div className="min-w-0 flex-1">
-                <h5 className="text-xs font-bold text-slate-800 dark:text-ivory-200 truncate group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">
+                <h5 className="text-xs font-bold text-foreground dark:text-ivory-200 truncate group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">
                   {user?.displayName || user?.name || 'LifeOS Operator'}
                 </h5>
-                <p className="text-[10px] text-slate-500 dark:text-ivory-400 truncate font-mono">
+                <p className="text-[10px] text-muted-foreground dark:text-ivory-400 truncate font-mono">
                   {user?.email || 'operator@lifeos.internal'}
                 </p>
               </div>
@@ -595,7 +595,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="p-1.5 text-slate-400 hover:text-terracotta-600 dark:text-ivory-400 dark:hover:text-terracotta-400 hover:bg-terracotta-50 dark:hover:bg-terracotta-500/10 rounded-lg transition-colors shrink-0"
+              className="p-1.5 text-muted-foreground hover:text-terracotta-600 dark:text-ivory-400 dark:hover:text-terracotta-400 hover:bg-terracotta-50 dark:hover:bg-terracotta-500/10 rounded-lg transition-colors shrink-0"
               title="Sign Out"
               aria-label="Sign Out"
             >
@@ -607,7 +607,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             <Tooltip content={user?.displayName || 'User Profile'} position="right">
               <NavLink
                 to="/profile"
-                className="relative block w-8 h-8 rounded-full overflow-hidden border border-slate-200 dark:border-white/10 hover:ring-2 hover:ring-brand-500 transition-all"
+                className="relative block w-8 h-8 rounded-full overflow-hidden border border-border hover:ring-2 hover:ring-brand-500 transition-all"
               >
                 {user?.avatar ? (
                   <img
@@ -628,7 +628,7 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="p-2 text-slate-400 hover:text-terracotta-600 dark:text-ivory-400 dark:hover:text-terracotta-400 hover:bg-terracotta-50 dark:hover:bg-terracotta-500/10 rounded-lg transition-colors"
+                className="p-2 text-muted-foreground hover:text-terracotta-600 dark:text-ivory-400 dark:hover:text-terracotta-400 hover:bg-terracotta-50 dark:hover:bg-terracotta-500/10 rounded-lg transition-colors"
                 aria-label="Sign Out"
               >
                 <LogOut className="w-4 h-4" />

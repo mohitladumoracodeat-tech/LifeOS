@@ -120,7 +120,7 @@ export default function QuickAddModal({ isOpen, onClose, initialTab = 'task' }) 
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg text-[11px] font-semibold transition-all ${
                   isActive
-                    ? 'bg-white dark:bg-dark-card text-brand-600 dark:text-brand-400 shadow-sm border border-forest-500/15 dark:border-white/10'
+                    ? 'bg-card text-brand-600 dark:text-brand-400 shadow-sm border border-forest-500/15 dark:border-white/10'
                     : 'text-forest-500/70 dark:text-dark-text-muted hover:text-forest-600 dark:hover:text-white'
                 }`}
               >

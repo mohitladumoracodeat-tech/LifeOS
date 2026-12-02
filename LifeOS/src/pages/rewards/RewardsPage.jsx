@@ -26,7 +26,7 @@ export default function RewardsPage() {
       unlocked: true,
       xp: '+400 XP',
       icon: Zap,
-      color: 'text-indigo-400 bg-indigo-500/10',
+      color: 'text-primary bg-primary/10',
     },
     {
       id: 'b-3',

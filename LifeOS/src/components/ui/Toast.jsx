@@ -35,13 +35,13 @@ export default function Toast({
       aria-live="polite"
       className={`flex items-start gap-3 p-4 rounded-2xl border backdrop-blur-xl shadow-floating dark:shadow-floating-dark animate-in slide-in-from-top-4 duration-200 ${
         borderColors[type] || borderColors.info
-      } bg-white/95 dark:bg-dark-card/95 text-slate-900 dark:text-dark-text-primary max-w-sm`}
+      } bg-card/95 text-foreground max-w-sm`}
     >
       <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${iconColors[type] || iconColors.info}`} />
       <div className="flex-1 min-w-0">
         {title && <h5 className="text-xs font-bold truncate">{title}</h5>}
         {message && (
-          <p className="text-xs text-slate-500 dark:text-dark-text-muted mt-0.5 leading-relaxed">
+          <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
             {message}
           </p>
         )}
@@ -50,7 +50,7 @@ export default function Toast({
         <button
           type="button"
           onClick={onClose}
-          className="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors shrink-0 p-0.5"
+          className="text-muted-foreground hover:text-muted-foreground dark:hover:text-white transition-colors shrink-0 p-0.5"
           aria-label="Dismiss notification"
         >
           <X className="w-4 h-4" />

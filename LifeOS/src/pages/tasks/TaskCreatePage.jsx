@@ -35,7 +35,7 @@ export default function TaskCreatePage() {
       <div className="flex items-center justify-between">
         <Link
           to="/tasks"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-500 dark:text-dark-text-muted dark:hover:text-brand-400 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-brand-500 dark:text-dark-text-muted dark:hover:text-brand-400 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Tasks Matrix
         </Link>

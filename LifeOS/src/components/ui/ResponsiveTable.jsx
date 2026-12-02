@@ -10,7 +10,7 @@ export default function ResponsiveTable({
   className = '',
 }) {
   return (
-    <div className={`w-full overflow-hidden rounded-2xl border border-forest-500/15 dark:border-dark-border bg-white/90 dark:bg-dark-card shadow-subtle ${className}`}>
+    <div className={`w-full overflow-hidden rounded-2xl border border-forest-500/15 dark:border-dark-border bg-card/90 dark:bg-dark-card shadow-subtle ${className}`}>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
@@ -31,7 +31,7 @@ export default function ResponsiveTable({
                 <tr key={rIdx} className="animate-pulse">
                   {columns.map((col, cIdx) => (
                     <td key={cIdx} className="py-3.5 px-4">
-                      <div className="h-4 bg-slate-200/70 dark:bg-dark-surface rounded-lg" />
+                      <div className="h-4 bg-muted rounded-lg" />
                     </td>
                   ))}
                 </tr>
@@ -49,14 +49,14 @@ export default function ResponsiveTable({
                   onClick={() => onRowClick?.(row)}
                   className={`transition-colors duration-150 ${
                     onRowClick
-                      ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-dark-surface/50'
-                      : 'hover:bg-slate-50/50 dark:hover:bg-dark-surface/30'
+                      ? 'cursor-pointer hover:bg-muted/60 dark:hover:bg-dark-surface/50'
+                      : 'hover:bg-muted/60 dark:hover:bg-dark-surface/30'
                   }`}
                 >
                   {columns.map((col, cIdx) => (
                     <td
                       key={col.key || cIdx}
-                      className={`py-3.5 px-4 text-slate-800 dark:text-dark-text-primary ${col.cellClassName || ''}`}
+                      className={`py-3.5 px-4 text-foreground ${col.cellClassName || ''}`}
                     >
                       {col.render ? col.render(row, rowIdx) : row[col.key]}
                     </td>

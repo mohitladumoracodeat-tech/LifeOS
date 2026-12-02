@@ -74,7 +74,7 @@ export function DropdownItem({
       } ${className}`}
     >
       <div className="flex items-center gap-2.5 min-w-0">
-        {Icon && <Icon className="w-4 h-4 text-slate-400 dark:text-dark-text-muted shrink-0" />}
+        {Icon && <Icon className="w-4 h-4 text-muted-foreground shrink-0" />}
         <span className="truncate">{children}</span>
       </div>
       {badge && <span className="ml-auto shrink-0 pl-2">{badge}</span>}
@@ -83,5 +83,5 @@ export function DropdownItem({
 }
 
 export function DropdownDivider() {
-  return <div className="h-px my-1.5 bg-slate-100 dark:bg-dark-border/70" />
+  return <div className="h-px my-1.5 bg-muted/60 dark:bg-dark-border/70" />
 }

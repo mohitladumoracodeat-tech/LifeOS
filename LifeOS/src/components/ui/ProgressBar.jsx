@@ -32,14 +32,14 @@ export default function ProgressBar({
     <div className={`w-full space-y-1.5 ${className}`}>
       {(showLabel || label) && (
         <div className="flex items-center justify-between text-xs font-medium">
-          <span className="text-slate-600 dark:text-dark-text-secondary">{label}</span>
-          <span className="text-slate-900 dark:text-dark-text-primary font-semibold font-mono">
+          <span className="text-muted-foreground">{label}</span>
+          <span className="text-foreground font-semibold font-mono">
             {percentage}%
           </span>
         </div>
       )}
       <div
-        className={`w-full bg-ivory-100 dark:bg-dark-surface rounded-full overflow-hidden border border-slate-200/60 dark:border-dark-border/40 ${
+        className={`w-full bg-ivory-100 dark:bg-dark-surface rounded-full overflow-hidden border border-border ${
           sizeStyles[size] || sizeStyles.md
         }`}
       >

@@ -72,7 +72,7 @@ export default function ResetPasswordPage() {
         </Button>
       </form>
 
-      <div className="mt-6 pt-5 border-t border-slate-100 dark:border-dark-border text-center text-xs text-slate-500 dark:text-dark-text-muted">
+      <div className="mt-6 pt-5 border-t border-border text-center text-xs text-muted-foreground">
         Remember your password?{' '}
         <Link to="/login" className="font-semibold text-brand-500 hover:text-brand-600">
           Sign In

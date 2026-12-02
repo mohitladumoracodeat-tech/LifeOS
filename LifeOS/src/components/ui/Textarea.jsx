@@ -21,7 +21,7 @@ const Textarea = forwardRef(function Textarea(
       {label && (
         <label
           htmlFor={textareaId}
-          className="block text-xs font-semibold tracking-wide text-slate-700 dark:text-dark-text-secondary"
+          className="block text-xs font-semibold tracking-wide text-foreground/90"
         >
           {label}
           {required && <span className="text-rose-500 ml-1 font-bold">*</span>}
@@ -51,7 +51,7 @@ const Textarea = forwardRef(function Textarea(
       {error ? (
         <p className="text-xs text-rose-500 dark:text-rose-400 font-medium">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-slate-500 dark:text-dark-text-muted">{helperText}</p>
+        <p className="text-xs text-muted-foreground">{helperText}</p>
       ) : null}
     </div>
   )

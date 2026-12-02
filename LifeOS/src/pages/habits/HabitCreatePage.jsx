@@ -87,19 +87,19 @@ export default function HabitCreatePage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10">
+      <div className="flex items-center justify-between pb-3 border-b border-border">
         <div className="flex items-center gap-3">
           <Link
             to="/habits"
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-surface transition"
+            className="p-2 rounded-xl text-muted-foreground hover:text-foreground dark:hover:text-white hover:bg-muted/60 dark:hover:bg-dark-surface transition"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-dark-text-primary tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
               Establish Habit Pattern
             </h1>
-            <p className="text-xs text-slate-500 dark:text-dark-text-muted">
+            <p className="text-xs text-muted-foreground">
               Define target frequency, metrics, and circadian behavioral triggers.
             </p>
           </div>
@@ -160,7 +160,7 @@ export default function HabitCreatePage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 bg-white dark:bg-dark-card p-1 rounded-xl border border-forest-500/15 dark:border-dark-border">
+              <div className="flex items-center gap-1.5 bg-card p-1 rounded-xl border border-forest-500/15 dark:border-dark-border">
                 {habitFrequencyEnum.map((f) => (
                   <button
                     key={f}
@@ -194,7 +194,7 @@ export default function HabitCreatePage() {
                         className={`w-9 h-9 rounded-xl text-xs font-bold border transition ${
                           isSelected
                             ? 'bg-forest-500 text-white border-forest-500 shadow-xs'
-                            : 'bg-white dark:bg-dark-card text-forest-500/70 dark:text-dark-text-muted border-forest-500/15 dark:border-dark-border hover:border-forest-500/30'
+                            : 'bg-card text-forest-500/70 dark:text-dark-text-muted border-forest-500/15 dark:border-dark-border hover:border-forest-500/30'
                         }`}
                       >
                         {day.label}
@@ -208,7 +208,7 @@ export default function HabitCreatePage() {
 
           <div className="p-4 rounded-xl bg-ivory-100/50 dark:bg-dark-surface/50 border border-forest-500/10 dark:border-dark-border space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
+              <label className="block text-xs font-semibold text-foreground/90 mb-2">
                 Color Accent
               </label>
               <div className="flex flex-wrap gap-2.5">
@@ -220,7 +220,7 @@ export default function HabitCreatePage() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
                       selectedColor === c.id
                         ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                        : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-600 dark:text-dark-text-muted hover:border-slate-300'
+                        : 'border-border bg-card text-muted-foreground hover:border-border'
                     }`}
                   >
                     <span className={`w-2.5 h-2.5 rounded-full ${c.text.replace('text-', 'bg-')}`} />
@@ -231,7 +231,7 @@ export default function HabitCreatePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-dark-text-secondary mb-2">
+              <label className="block text-xs font-semibold text-foreground/90 mb-2">
                 Symbol Icon
               </label>
               <div className="flex flex-wrap gap-2">
@@ -246,7 +246,7 @@ export default function HabitCreatePage() {
                       className={`p-2.5 rounded-xl border transition ${
                         isSelected
                           ? 'border-brand-500 bg-brand-500/15 text-brand-600 dark:text-brand-300 ring-2 ring-brand-500/30'
-                          : 'border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                          : 'border-border bg-card text-muted-foreground hover:text-foreground dark:hover:text-white'
                       }`}
                       title={iconName}
                     >
@@ -262,7 +262,7 @@ export default function HabitCreatePage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-dark-border/60">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <Button type="button" variant="ghost" onClick={() => navigate('/habits')} disabled={isSubmitting}>
               Cancel
             </Button>
