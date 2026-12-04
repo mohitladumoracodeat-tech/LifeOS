@@ -25,7 +25,6 @@ const routeNameMap = {
   water: 'Hydration',
   sleep: 'Sleep Telemetry',
   exercise: 'Workouts',
-  analytics: 'Analytics & Insights',
   rewards: 'Rewards & XP',
   assistant: 'AI Neural Assistant',
   profile: 'User Profile',

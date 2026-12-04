@@ -21,7 +21,6 @@ import {
   Compass,
   Wallet,
   BellRing,
-  TrendingUp,
   Award,
   ChevronLeft,
   ChevronRight,
@@ -58,7 +57,6 @@ export default function Navbar() {
     { name: 'Notes', path: '/notes', icon: FileText },
     { name: 'Focus', path: '/focus', icon: Compass },
     { name: 'AI Assistant', path: '/assistant', icon: Sparkles },
-    { name: 'Analytics', path: '/analytics', icon: TrendingUp },
     { name: 'Settings & Profile', path: '/settings', icon: Settings },
   ]
 

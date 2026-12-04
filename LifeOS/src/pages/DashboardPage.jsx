@@ -709,14 +709,6 @@ export default function DashboardPage() {
           title="Weekly Progress"
           subtitle="7-day execution & consistency summary"
           icon={TrendingUp}
-          action={
-            <Link
-              to="/analytics"
-              className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
-            >
-              Analytics <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          }
         >
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">

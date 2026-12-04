@@ -37,7 +37,6 @@ const ExercisePage = lazy(() => import('../pages/health/ExercisePage'))
 const RemindersPage = lazy(() => import('../pages/reminders/RemindersPage'))
 const NotificationsPage = lazy(() => import('../pages/notifications/NotificationsPage'))
 const AssistantPage = lazy(() => import('../pages/assistant/AssistantPage'))
-const AnalyticsPage = lazy(() => import('../pages/analytics/AnalyticsPage'))
 const RewardsPage = lazy(() => import('../pages/rewards/RewardsPage'))
 const ProfilePage = lazy(() => import('../pages/profile/ProfilePage'))
 const SettingsPage = lazy(() => import('../pages/settings/SettingsPage'))
@@ -124,9 +123,8 @@ export default function AppRoutes() {
           <Route path="/health/sleep" element={<SleepPage />} />
           <Route path="/health/exercise" element={<ExercisePage />} />
 
-          {/* Intelligence & Analytics */}
+          {/* Intelligence */}
           <Route path="/assistant" element={<AssistantPage />} />
-          <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/rewards" element={<RewardsPage />} />
 
           {/* Profile & Settings */}

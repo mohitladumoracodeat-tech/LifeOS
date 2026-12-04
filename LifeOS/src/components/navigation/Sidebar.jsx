@@ -15,7 +15,6 @@ import {
   Compass,
   Wallet,
   Sparkles,
-  TrendingUp,
   Award,
   Settings,
   LifeBuoy,
@@ -264,11 +263,6 @@ export default function Sidebar({ isMobileOpen, setIsMobileOpen }) {
             badge: 'AI',
             badgeVariant: 'terracotta',
             glow: true,
-          },
-          {
-            name: 'Analytics',
-            path: '/analytics',
-            icon: TrendingUp,
           },
           {
             name: 'Rewards',

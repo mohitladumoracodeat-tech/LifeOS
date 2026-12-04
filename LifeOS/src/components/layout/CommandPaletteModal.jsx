@@ -56,7 +56,6 @@ export default function CommandPaletteModal({ isOpen, onClose, initialQuery = ''
     { name: 'Focus Matrix & Pomodoro', path: '/focus', category: 'Wellness', icon: Command },
     { name: 'Finance Core & Ledgers', path: '/finance', category: 'Lifestyle', icon: Wallet },
     { name: 'Neural AI Assistant', path: '/assistant', category: 'Intelligence', icon: Sparkles },
-    { name: 'Analytics & Insights', path: '/analytics', category: 'Intelligence', icon: Command },
     { name: 'Rewards & Achievements', path: '/rewards', category: 'Intelligence', icon: Command },
     { name: 'User Profile & Identity', path: '/profile', category: 'System', icon: Command },
     { name: 'System Settings', path: '/settings', category: 'System', icon: Command },

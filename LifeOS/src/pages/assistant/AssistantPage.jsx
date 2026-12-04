@@ -654,7 +654,7 @@ export default function AssistantPage() {
         </aside>
 
         {/* CENTER MAIN AREA */}
-        <main className="lg:col-span-6 space-y-4">
+        <main className="lg:col-span-6 flex flex-col h-full space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
             <div>
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
@@ -1207,7 +1207,7 @@ export default function AssistantPage() {
         </main>
 
         {/* RIGHT SIDEBAR: AI Telemetry, AI Modes & Usage */}
-        <aside className="lg:col-span-3 space-y-5">
+        <aside className="lg:col-span-3 flex flex-col gap-5 h-full">
           <Card className="bg-card/85 border-border/60" bodyClassName="!p-2">
             <style>{`
               .ai-live-glow { filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.55)); }
@@ -1263,9 +1263,8 @@ export default function AssistantPage() {
 
           <Card className="bg-card/85 border-border/60">
             <div className="flex flex-col items-center gap-3">
-              <div className="relative w-44 h-44" role="img" aria-label={`Chat history storage used: ${chatStorageUsage.available ? `${chatStoragePercent.toFixed(2)} percent` : 'unavailable'}`}>
+              <div className="relative w-28 h-28" role="img" aria-label={`Chat history storage used: ${chatStorageUsage.available ? `${chatStoragePercent.toFixed(2)} percent` : 'unavailable'}`}>
                 <svg viewBox="0 0 180 180" className="w-full h-full -rotate-90">
-                  <circle cx="90" cy="90" r="77" fill="none" stroke="#d6a64a" strokeWidth="2" />
                   <circle cx="90" cy="90" r="67" fill="none" stroke="#6b5b39" strokeWidth="7" />
                   <circle
                     cx="90"
@@ -1282,13 +1281,12 @@ export default function AssistantPage() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Used</span>
-                  <span className="text-3xl font-semibold font-mono text-foreground">
+                  <span className="text-base font-semibold font-mono text-foreground">
                     {chatStorageUsage.available ? `${chatStoragePercent.toFixed(2)}%` : '--'}
                   </span>
                 </div>
               </div>
               <div className="text-center">
-                <div className="text-sm font-semibold text-foreground">Chat History Storage</div>
                 <div className="mt-1 text-xs text-muted-foreground">
                   {chatStorageUsage.available
                     ? `${formatStorageSize(chatStorageUsage.bytes)} of ~5 MB`
@@ -1322,7 +1320,7 @@ export default function AssistantPage() {
                   onClick={handleToggleVoiceInput}
                   title={speechSupported ? 'Voice Input' : 'Voice Input unsupported'}
                   aria-label="Voice Input"
-                  className={`w-11 h-11 shrink-0 flex items-center justify-center rounded-xl border transition-colors ${isRecording
+                  className={`w-20 h-11 shrink-0 flex items-center justify-center rounded-xl border transition-colors ${isRecording
                       ? 'border-primary/50 bg-primary/15 text-primary'
                       : 'border-border/60 bg-muted/20 text-muted-foreground hover:text-foreground hover:bg-muted/40'
                     }`}
@@ -1332,7 +1330,7 @@ export default function AssistantPage() {
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="w-16 h-11 shrink-0 flex flex-col items-center justify-center gap-0.5 rounded-xl bg-primary/20 border border-primary/30 text-primary text-xs disabled:opacity-50"
+                  className="w-20 h-11 shrink-0 flex items-center justify-center gap-1 rounded-xl bg-primary/20 border border-primary/30 text-primary text-xs disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send</span>
