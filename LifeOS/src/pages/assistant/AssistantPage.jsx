@@ -807,7 +807,7 @@ export default function AssistantPage() {
                       className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
                     >
                       <div className="text-[10px] font-mono text-muted-foreground uppercase mb-1">
-                        {m.sender === 'user' ? 'You' : m.isRealAI ? 'Cloud AI' : 'Local Insights'}
+                        {m.sender === 'user' ? 'You' : m.isRealAI ? 'GEMINI AI' : 'Local Insights'}
                       </div>
                       <div
                         className={`max-w-[85%] rounded-2xl p-3.5 text-sm leading-relaxed whitespace-pre-line ${m.sender === 'user'

@@ -279,7 +279,6 @@ export function calculateStreaks(history = {}, frequency = 'Daily', customDays =
 function normalizeHabit(habit) {
   if (!habit || typeof habit !== 'object') return null
 
-  const canonicalName = (habit.name || habit.title || 'Unnamed Habit').trim()
   const targetValue = Number(habit.targetValue) || 1
   const unit = habit.unit || (targetValue > 1 ? 'times' : 'goal')
   const history = typeof habit.history === 'object' && habit.history !== null ? { ...habit.history } : {}
@@ -287,7 +286,7 @@ function normalizeHabit(habit) {
 
   // Check today's completion status from history or completedToday flag
   let completedToday = Boolean(habit.completedToday)
-  let currentValueToday = Number(habit.currentValueToday) || Number(habit.currentValue) || 0
+  let currentValueToday = Number(habit.currentValueToday) || 0
 
   if (history[todayStr]) {
     completedToday = Boolean(history[todayStr].completed)
@@ -307,23 +306,18 @@ function normalizeHabit(habit) {
     habit.customDays
   )
 
-  const hasHistory = history && Object.keys(history).length > 0
-  const finalStreak = hasHistory ? currentStreak : (habit.streak !== undefined ? Number(habit.streak) || 0 : currentStreak)
-  const legacyBest = Number(habit.bestStreak) || 0
-  const legacyLongest = Number(habit.longestStreak) || 0
-  const finalLongest = Math.max(legacyBest, legacyLongest, Number(habit.streak) || 0, longestStreak)
+  const finalStreak = habit.streak !== undefined ? Math.max(habit.streak, currentStreak) : currentStreak
+  const finalLongest = habit.longestStreak !== undefined ? Math.max(habit.longestStreak, finalStreak, longestStreak) : Math.max(finalStreak, longestStreak)
 
   return {
     id: habit.id || `hb-${Date.now().toString(36)}`,
-    name: canonicalName,
-    title: canonicalName,
+    name: habit.name || 'Unnamed Habit',
     description: habit.description || '',
     category: habit.category || 'Productivity',
     target: habit.target || `${targetValue} ${unit}`,
     targetValue,
     unit,
     currentValueToday,
-    currentValue: currentValueToday,
     completedToday,
     frequency: habit.frequency || 'Daily',
     frequencyType: habit.frequencyType || habit.frequency || 'Daily',
@@ -332,9 +326,7 @@ function normalizeHabit(habit) {
     color: habit.color || 'amber',
     streak: finalStreak,
     longestStreak: finalLongest,
-    bestStreak: finalLongest,
     isPaused: Boolean(habit.isPaused),
-    isArchived: Boolean(habit.isArchived),
     history,
     notes: Array.isArray(habit.notes) ? habit.notes : [],
     createdAt: habit.createdAt || new Date().toISOString(),
@@ -409,7 +401,7 @@ function getAuthTokenOrUser() {
     if (auth?.currentUser) return auth.currentUser
     const token = localStorage.getItem('lifeos_auth_token')
     if (token) return { uid: 'token_user', token }
-  } catch {}
+  } catch { }
   return null
 }
 
@@ -517,27 +509,15 @@ export const habitService = {
       ...current,
       completedToday: nextCompleted,
       currentValueToday: nextValue,
-      currentValue: nextValue,
       streak: currentStreak,
       longestStreak: Math.max(current.longestStreak || 0, longestStreak),
-      bestStreak: Math.max(current.longestStreak || 0, longestStreak),
       history: updatedHistory,
       updatedAt: new Date().toISOString(),
     }
 
-    const normalized = normalizeHabit(updated)
-    const user = getAuthTokenOrUser()
-    if (user) {
-      try {
-        await api.patch(`/habits/${id}`, normalized)
-      } catch (err) {
-        console.warn(`[habitService] Cloud toggleHabitToday fallback for ${id}:`, err.message)
-      }
-    }
-
-    habits[index] = normalized
+    habits[index] = normalizeHabit(updated)
     saveStoredHabits(habits)
-    return Promise.resolve(normalized)
+    return Promise.resolve(habits[index])
   },
 
   /**
@@ -578,27 +558,15 @@ export const habitService = {
       ...current,
       completedToday: isToday ? isCompleted : current.completedToday,
       currentValueToday: isToday ? nextValue : current.currentValueToday,
-      currentValue: isToday ? nextValue : current.currentValueToday,
       streak: currentStreak,
       longestStreak: Math.max(current.longestStreak || 0, longestStreak),
-      bestStreak: Math.max(current.longestStreak || 0, longestStreak),
       history,
       updatedAt: new Date().toISOString(),
     }
 
-    const normalized = normalizeHabit(updated)
-    const user = getAuthTokenOrUser()
-    if (user) {
-      try {
-        await api.patch(`/habits/${id}`, normalized)
-      } catch (err) {
-        console.warn(`[habitService] Cloud logHabitProgress fallback for ${id}:`, err.message)
-      }
-    }
-
-    habits[index] = normalized
+    habits[index] = normalizeHabit(updated)
     saveStoredHabits(habits)
-    return Promise.resolve(normalized)
+    return Promise.resolve(habits[index])
   },
 
   /**
@@ -615,7 +583,7 @@ export const habitService = {
 
     // Rapid duplicate submission prevention
     const recentDuplicate = habits.find(
-      (h) => (h.name === name || h.title === name) && new Date(now) - new Date(h.createdAt || 0) < 1500
+      (h) => h.name === name && new Date(now) - new Date(h.createdAt || 0) < 1500
     )
     if (recentDuplicate) {
       return Promise.resolve(recentDuplicate)
@@ -628,14 +596,12 @@ export const habitService = {
     const newHabit = normalizeHabit({
       id: generateUniqueId(habits),
       name,
-      title: name,
       description: (habitData.description || '').trim(),
       category: habitData.category || 'Productivity',
       target,
       targetValue,
       unit,
       currentValueToday: 0,
-      currentValue: 0,
       completedToday: false,
       frequency: habitData.frequency || 'Daily',
       frequencyType: habitData.frequencyType || habitData.frequency || 'Daily',
@@ -644,29 +610,12 @@ export const habitService = {
       color: habitData.color || 'amber',
       streak: 0,
       longestStreak: 0,
-      bestStreak: 0,
       isPaused: false,
-      isArchived: false,
       history: {},
       notes: [],
       createdAt: now,
       updatedAt: now,
     })
-
-    const user = getAuthTokenOrUser()
-    if (user) {
-      try {
-        const response = await api.post('/habits', newHabit)
-        if (response.data?.data?.habit) {
-          const cloudHabit = normalizeHabit(response.data.data.habit)
-          const updatedList = [cloudHabit, ...habits.filter((h) => h.id !== cloudHabit.id)]
-          saveStoredHabits(updatedList)
-          return Promise.resolve(cloudHabit)
-        }
-      } catch (err) {
-        console.warn('[habitService] Cloud createHabit fallback:', err.message)
-      }
-    }
 
     const updatedList = [newHabit, ...habits]
     saveStoredHabits(updatedList)
@@ -691,50 +640,9 @@ export const habitService = {
     }
 
     const normalized = normalizeHabit(merged)
-    const user = getAuthTokenOrUser()
-    if (user) {
-      try {
-        const response = await api.patch(`/habits/${id}`, normalized)
-        if (response.data?.data?.habit) {
-          const cloud = normalizeHabit(response.data.data.habit)
-          habits[index] = cloud
-          saveStoredHabits(habits)
-          return Promise.resolve(cloud)
-        }
-      } catch (err) {
-        console.warn(`[habitService] Cloud updateHabit fallback for ${id}:`, err.message)
-      }
-    }
-
     habits[index] = normalized
     saveStoredHabits(habits)
     return Promise.resolve(normalized)
-  },
-
-  /**
-   * Archive a habit. Preserves all history, logs, and streaks.
-   */
-  async archiveHabit(id) {
-    return this.updateHabit(id, { isArchived: true })
-  },
-
-  /**
-   * Restore an archived habit.
-   */
-  async restoreHabit(id) {
-    return this.updateHabit(id, { isArchived: false })
-  },
-
-  /**
-   * Toggle archive status of a habit.
-   */
-  async toggleArchiveHabit(id) {
-    const habits = getStoredHabits()
-    const habit = habits.find((h) => h.id === id)
-    if (!habit) {
-      return Promise.reject(new Error(`Habit "${id}" not found.`))
-    }
-    return this.updateHabit(id, { isArchived: !habit.isArchived })
   },
 
   /**
@@ -864,17 +772,15 @@ export const habitService = {
    * Calculate live stats for Habits.
    */
   calculateStats(habits = []) {
-    const unarchived = habits.filter((h) => !h.isArchived)
-    const total = unarchived.length
-    const archived = habits.filter((h) => h.isArchived).length
-    const active = unarchived.filter((h) => !h.isPaused).length
-    const paused = unarchived.filter((h) => h.isPaused).length
-    const completedToday = unarchived.filter((h) => !h.isPaused && h.completedToday).length
-    const activeStreak = unarchived.reduce((max, h) => Math.max(max, h.streak || 0), 0)
-    const longestStreak = unarchived.reduce((max, h) => Math.max(max, h.longestStreak || 0, h.streak || 0), 0)
+    const total = habits.length
+    const active = habits.filter((h) => !h.isPaused).length
+    const paused = habits.filter((h) => h.isPaused).length
+    const completedToday = habits.filter((h) => !h.isPaused && h.completedToday).length
+    const activeStreak = habits.reduce((max, h) => Math.max(max, h.streak || 0), 0)
+    const longestStreak = habits.reduce((max, h) => Math.max(max, h.longestStreak || 0, h.streak || 0), 0)
     const completionRate = active > 0 ? Math.round((completedToday / active) * 100) : 0
 
-    // Weekly and Monthly completions across all unarchived habits
+    // Weekly and Monthly completions across all habits
     const today = new Date()
     const todayStr = getLocalDateString(today)
     let totalCompletionsThisWeek = 0
@@ -886,7 +792,7 @@ export const habitService = {
     startOfWeek.setDate(today.getDate() - dayOfWeek)
     const startOfWeekStr = getLocalDateString(startOfWeek)
 
-    unarchived.forEach((h) => {
+    habits.forEach((h) => {
       const history = h.history || {}
       Object.entries(history).forEach(([dateStr, entry]) => {
         if (entry && entry.completed) {
@@ -902,7 +808,6 @@ export const habitService = {
 
     return {
       total,
-      archived,
       active,
       paused,
       completedToday,

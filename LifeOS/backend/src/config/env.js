@@ -24,6 +24,9 @@ const envSchema = z.object({
   FIREBASE_SERVICE_ACCOUNT_KEY: z.string().optional(),
   FIREBASE_SERVICE_ACCOUNT_BASE64: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
+  AI_TIMEOUT_MS: z.coerce.number().default(20000),
+  AI_ENABLE_WEB_SEARCH: z.coerce.boolean().default(true),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().default(900000), // 15 mins
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().default(defaultRateLimitMax),
 })

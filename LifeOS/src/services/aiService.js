@@ -195,16 +195,27 @@ export const aiService = {
   // --- Primary AI Query (POST /ai/query) with Honest Local Insights Fallback ---
   async queryAssistant(prompt, context = {}) {
     const settings = this.getSettings()
-    if (auth?.currentUser) {
+    const p = (prompt || '').toLowerCase()
+    const needsLifeOSContext =
+      /task|goal|habit|routine|focus|calendar|event|note|journal|schedule|plan|my |today|week/.test(p)
+
+    const hasToken =
+      Boolean(auth?.currentUser) ||
+      (typeof localStorage !== 'undefined' && Boolean(localStorage.getItem('lifeos_auth_token')))
+
+    if (hasToken) {
       try {
-        const res = await api.post('/ai/query', {
-          prompt,
-          context: {
-            ...context,
-            responseStyle: settings.responseStyle,
-            language: settings.language,
-          },
-        })
+        let minimalContext = { ...context, responseStyle: settings.responseStyle, language: settings.language }
+        if (needsLifeOSContext) {
+          const snap = await this.getLiveSnapshot()
+          minimalContext = {
+            ...minimalContext,
+            pendingTasks: snap.tasks.filter((t) => !t.completed).slice(0, 8).map((t) => ({ title: t.title, priority: t.priority, dueDate: t.dueDate })),
+            activeGoals: snap.goals.filter((g) => g.status !== 'Completed').slice(0, 5).map((g) => ({ title: g.title, progress: g.progress })),
+            focusTodayMinutes: snap.focusStats.dailyMinutes || 0,
+          }
+        }
+        const res = await api.post('/ai/query', { prompt, context: minimalContext })
         if (res.data?.status === 'success' && res.data?.data) {
           this.incrementUsage(true)
           return {
@@ -220,12 +231,22 @@ export const aiService = {
 
     // Honest Local Insights calculated from real persisted data (NOT an AI model)
     this.incrementUsage(false)
+    if (!needsLifeOSContext) {
+      return {
+        reply:
+          `[Cloud AI Offline — General-Purpose AI Unavailable]\n` +
+          `General-purpose questions (e.g., "${prompt}") and live web search require the backend \`POST /ai/query\` service with a configured AI provider API key.\n` +
+          `You can still ask about your local LifeOS Tasks, Goals, Habits, Focus, and Calendar.`,
+        suggestions: ['Summarize my pending tasks', 'Check my goal progress', 'Review today’s focus & habits'],
+        isRealAI: false,
+        provider: 'Local Insights (API Offline)',
+      }
+    }
+
     const snap = await this.getLiveSnapshot()
     const pendingTasks = snap.tasks.filter((t) => !t.completed)
     const highPriorityTasks = pendingTasks.filter((t) => t.priority === 'High')
     const activeGoals = snap.goals.filter((g) => g.status !== 'Completed')
-
-    const p = (prompt || '').toLowerCase()
     let reply = ''
     let suggestions = [
       'Summarize my pending tasks',

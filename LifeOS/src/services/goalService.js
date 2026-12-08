@@ -85,7 +85,7 @@ function getSafeStorage() {
   try {
     if (typeof window !== 'undefined' && window.localStorage) return window.localStorage
     if (typeof localStorage !== 'undefined') return localStorage
-  } catch {}
+  } catch { }
   return null
 }
 
@@ -157,7 +157,7 @@ export const goalService = {
         if (response.data?.status === 'success' && response.data?.data?.goal) {
           return response.data.data.goal
         }
-      } catch {}
+      } catch { }
     }
     return existing || null
   },

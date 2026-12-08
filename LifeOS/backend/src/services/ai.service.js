@@ -2,148 +2,200 @@ import { env } from '../config/env.js'
 import { TaskService } from './task.service.js'
 import { HabitService } from './habit.service.js'
 import { GoalService } from './goal.service.js'
-import { FinanceService } from './finance.service.js'
+
+class ProviderError extends Error {
+  constructor(message, { status = 500, isAuth = false, isSafety = false } = {}) {
+    super(message)
+    this.status = status
+    this.isAuth = isAuth
+    this.isSafety = isSafety
+  }
+}
+
+function classifyPrompt(promptLower) {
+  const hasPersonal =
+    /\b(my|mine|me|i)\b.*\b(task|tasks|goal|goals|habit|habits|routine|routines|focus|calendar|event|events|schedule|note|notes|journal|progress|streak)\b/.test(
+      promptLower
+    ) || /\b(pending tasks|my tasks|my goals|my habits|my schedule|my routine)\b/.test(promptLower)
+
+  const hasGeneral =
+    /\b(suggest|recommend|explain|compare|how to|how can i|what is|best|create|plan|roadmap)\b/.test(
+      promptLower
+    )
+
+  if (hasPersonal && hasGeneral) return 'hybrid'
+  if (hasPersonal) return 'personal'
+  return 'general'
+}
+
+function needsWebSearch(promptLower) {
+  return /\b(latest|current|price|prices|2025|2026|2027|news|compare|comparison|under ₹|under rs|best car|best laptop|best phone|release)\b/.test(
+    promptLower
+  )
+}
+
+async function fetchWithTimeout(url, options, timeoutMs) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await fetch(url, { ...options, signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function callGemini(systemPrompt, userPrompt, useSearch, searchNotice = '') {
+  const apiKey = (env.GEMINI_API_KEY || '').trim()
+  if (!apiKey) {
+    throw new ProviderError('GEMINI_API_KEY is not configured.', { status: 503 })
+  }
+
+  const body = {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+    generationConfig: { maxOutputTokens: 1200 },
+  }
+  if (useSearch && env.AI_ENABLE_WEB_SEARCH) {
+    body.tools = [{ google_search: {} }]
+  }
+
+  const res = await fetchWithTimeout(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    },
+    env.AI_TIMEOUT_MS
+  )
+
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    // If Google Search grounding is unavailable/quota-limited (400/429), retry without grounding and report honestly
+    if ((res.status === 400 || res.status === 429) && useSearch && body.tools) {
+      return callGemini(
+        systemPrompt,
+        userPrompt,
+        false,
+        `Live web search grounding unavailable (HTTP ${res.status}); answered using model knowledge.`
+      )
+    }
+    const isAuth = res.status === 401 || res.status === 403
+    throw new ProviderError(data?.error?.message || `Gemini HTTP ${res.status}`, {
+      status: res.status,
+      isAuth,
+    })
+  }
+
+  const candidate = data?.candidates?.[0]
+  if (candidate?.finishReason === 'SAFETY') {
+    throw new ProviderError('Response blocked by Gemini safety policy.', {
+      status: 400,
+      isSafety: true,
+    })
+  }
+
+  const text = candidate?.content?.parts?.map((p) => p.text).filter(Boolean).join('\n')
+  if (!text) {
+    throw new ProviderError('Empty response from Gemini.', { status: 502 })
+  }
+
+  const chunks = candidate?.groundingMetadata?.groundingChunks || []
+  const sources = chunks
+    .map((c) => c.web)
+    .filter((w) => w?.uri)
+    .map((w) => ({ title: w.title || w.uri, url: w.uri }))
+
+  return {
+    reply: searchNotice ? `${text}\n\n_${searchNotice}_` : text,
+    provider: `Google Gemini (${env.GEMINI_MODEL})`,
+    isRealAI: true,
+    sources,
+    searchUsed: sources.length > 0,
+  }
+}
 
 export class AIService {
   static async queryAssistant(uid, prompt, context = {}) {
     const p = (prompt || '').trim()
     const pLower = p.toLowerCase()
-    
-    // 1. Aggregate live telemetry for context
+    const route = classifyPrompt(pLower)
+    const useSearch = needsWebSearch(pLower)
+
     let tasks = []
     let habits = []
     let goals = []
-    let financialSummary = null
+
+    if (route === 'personal' || route === 'hybrid') {
+      try {
+        const [t, h, g] = await Promise.all([
+          TaskService.getUserTasks(uid),
+          HabitService.getUserHabits(uid),
+          GoalService.getUserGoals(uid),
+        ])
+        tasks = Array.isArray(t) ? t : []
+        habits = Array.isArray(h) ? h : []
+        goals = Array.isArray(g) ? g : []
+      } catch {
+        // proceed with empty personal context if Firestore read fails
+      }
+    }
+
+    const pendingTasks = tasks.filter((t) => t.status !== 'completed' && !t.completed)
+    const completedTasks = tasks.filter((t) => t.status === 'completed' || t.completed)
+
+    const style = context.responseStyle || 'balanced'
+    const language = context.language || 'English'
+
+    let systemPrompt =
+      `You are LifeOS AI, a helpful general-purpose and personal productivity assistant. ` +
+      `Respond in ${language} with a ${style} style. Use clean Markdown and tables when comparing products.`
+
+    if (route === 'personal' || route === 'hybrid') {
+      systemPrompt +=
+        `\nAuthenticated User LifeOS Context:` +
+        `\n- Pending Tasks (${pendingTasks.length}): ${pendingTasks.slice(0, 8).map((t) => `${t.title} [${t.priority || 'Medium'}]`).join(', ') || 'None'}` +
+        `\n- Completed Tasks: ${completedTasks.length}` +
+        `\n- Habits (${habits.length}): ${habits.slice(0, 6).map((h) => `${h.title} (streak: ${h.streak || 0}d)`).join(', ') || 'None'}` +
+        `\n- Goals (${goals.length}): ${goals.slice(0, 5).map((g) => `${g.title} (${g.progress || 0}%)`).join(', ') || 'None'}`
+    }
 
     try {
-      tasks = await TaskService.getUserTasks(uid)
-      habits = await HabitService.getUserHabits(uid)
-      goals = await GoalService.getUserGoals(uid)
-      financialSummary = await FinanceService.getFinancialSummary(uid)
-    } catch {
-      // fallback
-    }
-
-    const pendingTasks = tasks.filter((t) => t.status !== 'completed')
-    const completedTasks = tasks.filter((t) => t.status === 'completed')
-
-    // 2. If GEMINI_API_KEY is configured on the server, call the real Gemini LLM
-    if (env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim()) {
-      try {
-        const systemPrompt = `You are LifeOS Neural Assistant, a high-performance executive personal life and productivity coach.
-User Context:
-- Active tasks: ${pendingTasks.length} (${pendingTasks.map(t => t.title).slice(0, 5).join(', ')})
-- Completed tasks: ${completedTasks.length}
-- Habit count: ${habits.length}
-- Goals: ${goals.map(g => `${g.title} (${g.progress}%)`).slice(0, 3).join(', ')}
-- Net Balance: $${financialSummary?.netBalance || 0}
-Be concise, strategic, executive, and actionable.`
-
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${env.GEMINI_API_KEY}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [
-                {
-                  parts: [
-                    { text: systemPrompt },
-                    { text: `User query: ${p}` },
-                  ],
-                },
-              ],
-            }),
-          }
-        )
-
-        const data = await response.json()
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text
-        if (text) {
-          return {
-            reply: text,
-            provider: 'Google Gemini 1.5 Flash',
-            isRealAI: true,
-            suggestions: ['What else should I focus on?', 'Prioritize my schedule', 'Summarize my metrics'],
-            metrics: { activeTasks: pendingTasks.length, habitCount: habits.length },
-          }
-        }
-      } catch (geminiError) {
-        console.warn('[AIService] Gemini API call failed, falling back to heuristic engine:', geminiError.message)
-      }
-    }
-
-    // 3. Fallback when GEMINI_API_KEY is not configured: Transparent local heuristics with explicit provider flag
-    const providerInfo = {
-      provider: 'Local Telemetry Engine',
-      isRealAI: false,
-      notice: 'GEMINI_API_KEY not configured in backend/.env. Using local deterministic productivity heuristics.',
-    }
-
-    if (pLower.includes('summar') || pLower.includes('status') || pLower.includes('overview') || pLower.includes('today')) {
+      const result = await callGemini(systemPrompt, p, useSearch)
       return {
-        ...providerInfo,
-        reply: `Here is your LifeOS executive telemetry briefing (Local Engine):\n\n` +
-          `• **Tasks Matrix**: ${pendingTasks.length} active tasks queued, ${completedTasks.length} completed.\n` +
-          `• **Habit Streaks**: ${habits.length} habits tracked. Highest streak: ${Math.max(0, ...habits.map(h => h.streak || 0))} days.\n` +
-          `• **Goal Horizon**: ${goals.length} active OKR targets. Average progress: ${Math.round(goals.reduce((acc, g) => acc + (g.progress || 0), 0) / (goals.length || 1))}%\n` +
-          `• **Financial Vector**: Net balance $${financialSummary?.netBalance?.toLocaleString() || '0.00'} with savings rate ${financialSummary?.savingsRate || 0}%.`,
-        suggestions: ['Prioritize high-impact tasks', 'Log a focus session', 'Review monthly budget'],
-        metrics: {
-          pendingTasks: pendingTasks.length,
-          activeGoals: goals.length,
-          habitCount: habits.length,
+        ...result,
+        route,
+        suggestions:
+          route === 'general'
+            ? ['Compare top options', 'Explain further', 'Create a learning plan']
+            : ['Prioritize my pending tasks', 'Review my goal progress', 'Plan today’s schedule'],
+      }
+    } catch (err) {
+      // Preserve honest Local Insights for personal/hybrid, or honest unavailable notice for general
+      if (route === 'general') {
+        return {
+          reply:
+            `[Google Gemini Unavailable]\n` +
+            `Could not answer "${p}" right now: ${err.message}`,
+          provider: 'AI Unavailable',
+          isRealAI: false,
+          route,
+          sources: [],
+          suggestions: ['What are my pending tasks?', 'How are my goals progressing?'],
         }
       }
-    }
 
-    if (pLower.includes('task') || pLower.includes('priorit') || pLower.includes('plan')) {
-      const highPriority = pendingTasks.filter((t) => t.priority === 'urgent' || t.priority === 'high')
       return {
-        ...providerInfo,
-        reply: `Based on your cognitive load algorithm (Local Engine), here are your top critical focus targets:\n\n` +
-          (highPriority.length > 0 
-            ? highPriority.slice(0, 3).map((t, i) => `${i + 1}. **${t.title}** (Priority: ${t.priority.toUpperCase()})`).join('\n')
-            : `1. All urgent tasks are cleared. Focus on proactive milestones or deep work sprint.`),
-        suggestions: ['Start 25m Focus Timer', 'Break task into subtasks', 'Mark progress on Goals'],
-      }
-    }
-
-    if (pLower.includes('goal') || pLower.includes('okr')) {
-      return {
-        ...providerInfo,
-        reply: `Your strategic goal vectors are progressing well across ${goals.length} horizons:\n\n` +
-          goals.slice(0, 3).map(g => `• **${g.title}**: ${g.progress}% (${g.category})`).join('\n') +
-          `\n\nRecommendation: Schedule a 30m milestone sprint today to advance ${goals[0]?.title || 'your primary goal'}.`,
-        suggestions: ['View Goal Details', 'Create new Milestone', 'Align daily habits with goals'],
-      }
-    }
-
-    if (pLower.includes('finance') || pLower.includes('money') || pLower.includes('budget') || pLower.includes('expense')) {
-      return {
-        ...providerInfo,
-        reply: `Financial telemetry report (Local Engine):\n\n` +
-          `• Net Balance: **$${financialSummary?.netBalance?.toLocaleString() || '0.00'}**\n` +
-          `• Total Income: $${financialSummary?.totalIncome?.toLocaleString() || '0.00'}\n` +
-          `• Operational Burn: $${financialSummary?.totalExpenses?.toLocaleString() || '0.00'}\n` +
-          `• Savings Efficiency: **${financialSummary?.savingsRate || 0}%**`,
-        suggestions: ['Record an Expense', 'Set Envelope Budget', 'Review Savings Vault'],
-      }
-    }
-
-    // Default intelligent assistant response
-    return {
-      ...providerInfo,
-      reply: `LifeOS Neural Assistant online. I have analyzed your system telemetry across ${tasks.length} tasks, ${habits.length} habits, and ${goals.length} goals.\n\n*Note: Running in deterministic telemetry mode. To connect Gemini LLM, set GEMINI_API_KEY in backend/.env.*`,
-      suggestions: [
-        'Give me an executive summary',
-        'What should I prioritize right now?',
-        'Analyze my goal progress',
-        'Review financial burn rate'
-      ],
-      metrics: {
-        activeTasks: pendingTasks.length,
-        systemHealth: 'Optimal (98.4%)',
+        reply:
+          `[Local Insights — Cloud AI Offline]\n` +
+          `• Pending Tasks: ${pendingTasks.length} (${completedTasks.length} completed)\n` +
+          `• Habits Tracked: ${habits.length}\n` +
+          `• Goals: ${goals.slice(0, 3).map((g) => `${g.title} (${g.progress || 0}%)`).join(', ') || 'None'}`,
+        provider: 'Local Telemetry Engine',
+        isRealAI: false,
+        route,
+        sources: [],
+        suggestions: ['What are my pending tasks?', 'How are my goals progressing?'],
       }
     }
   }
